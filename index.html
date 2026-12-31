@@ -33,7 +33,7 @@
   <script src="./tailwindcss.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -591,6 +591,88 @@
       background-color: rgba(245, 197, 66, 0.28);
       border-color: var(--gold);
     }
+
+    /* Quran Reader & Shia Hijri Calendar (Mosque Luxury Emerald & Gold) */
+    .quran-text {
+      font-family: "Amiri", "Traditional Arabic", "Scheherazade New", "Tajawal", serif;
+      line-height: 2.35;
+      text-align: justify;
+      text-align-last: center;
+      direction: rtl;
+    }
+    .quran-reader-light {
+      background: linear-gradient(180deg, #fffdf5 0%, #fcf7e6 100%);
+      color: #0b241b;
+      border: 1.5px solid rgba(212, 152, 24, 0.55);
+      box-shadow: inset 0 0 0 4px rgba(245, 197, 66, 0.12), 0 12px 28px -16px rgba(2, 58, 42, 0.25);
+    }
+    .quran-reader-dark {
+      background: linear-gradient(180deg, #052b1f 0%, #031c14 100%);
+      color: #f8f2e2;
+      border: 1.5px solid rgba(245, 197, 66, 0.45);
+      box-shadow: inset 0 0 0 4px rgba(245, 197, 66, 0.08), 0 12px 28px -16px rgba(0, 0, 0, 0.65);
+    }
+    .ayah-span {
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 1px 3px;
+      transition: background-color 0.15s ease;
+    }
+    .ayah-span:hover {
+      background-color: rgba(245, 197, 66, 0.18);
+    }
+    .ayah-bookmarked {
+      background-color: rgba(245, 197, 66, 0.34) !important;
+      box-shadow: 0 0 0 1px rgba(207, 147, 18, 0.55);
+    }
+    .ayah-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.55em;
+      height: 1.55em;
+      padding: 0 0.28em;
+      margin: 0 0.2em;
+      border-radius: 999px;
+      font-family: "Tajawal", sans-serif;
+      font-size: 0.58em;
+      font-weight: 700;
+      vertical-align: middle;
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      background-color: var(--gold-soft);
+    }
+    .hijri-day-cell {
+      aspect-ratio: 1 / 1.05;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .hijri-day-cell:active {
+      transform: scale(0.95);
+    }
+    .occ-joy {
+      background-color: rgba(5, 150, 105, 0.13);
+      border-color: rgba(5, 150, 105, 0.38);
+      color: #065f46;
+    }
+    :root[data-theme="dark"] .occ-joy {
+      color: #5ef2b6;
+      border-color: rgba(74, 245, 170, 0.38);
+    }
+    .occ-sorrow {
+      background-color: rgba(127, 29, 29, 0.10);
+      border-color: rgba(185, 28, 28, 0.32);
+      color: #7f1d1d;
+    }
+    :root[data-theme="dark"] .occ-sorrow {
+      background-color: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.36);
+      color: #fca5a5;
+    }
+    .occ-blessed {
+      background-color: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--foreground);
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
@@ -749,50 +831,47 @@
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav aria-label="التنقل الرئيسي" class="nav-strip rounded-2xl p-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="today" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 11 3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+      <!-- Navigation Tabs (all 7 visible without hidden horizontal scroll) -->
+      <nav aria-label="التنقل الرئيسي" class="nav-strip rounded-2xl p-1.5 flex flex-wrap sm:flex-nowrap items-center justify-center gap-1">
+        <button type="button" data-tab="today" class="nav-tab btn-press flex-1 min-w-[22%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
           </svg>
           <span>اليوم</span>
         </button>
-        <button type="button" data-tab="campaigns" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        <button type="button" data-tab="quran" class="nav-tab btn-press flex-1 min-w-[22%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>القرآن</span>
+        </button>
+        <button type="button" data-tab="calendar" class="nav-tab btn-press flex-1 min-w-[22%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+          </svg>
+          <span>التقويم</span>
+        </button>
+        <button type="button" data-tab="campaigns" class="nav-tab btn-press flex-1 min-w-[22%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
           </svg>
           <span>الحملات</span>
         </button>
-        <button type="button" data-tab="calc" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="16" height="20" x="4" y="2" rx="2"/>
-            <line x1="8" x2="16" y1="6" y2="6"/>
-            <path d="M16 14v4"/>
-            <path d="M16 10h.01"/>
-            <path d="M12 10h.01"/>
-            <path d="M8 10h.01"/>
-            <path d="M12 14h.01"/>
-            <path d="M8 14h.01"/>
-            <path d="M12 18h.01"/>
-            <path d="M8 18h.01"/>
+        <button type="button" data-tab="calc" class="nav-tab btn-press flex-1 min-w-[28%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M16 14v4"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>
           </svg>
           <span>الحاسبة</span>
         </button>
-        <button type="button" data-tab="plan" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 3v18h18"/>
-            <path d="m19 9-5 5-4-4-3 3"/>
+        <button type="button" data-tab="plan" class="nav-tab btn-press flex-1 min-w-[28%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
           </svg>
           <span>الخطة</span>
         </button>
-        <button type="button" data-tab="log" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
+        <button type="button" data-tab="log" class="nav-tab btn-press flex-1 min-w-[28%] sm:min-w-0 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
           </svg>
           <span>السجل</span>
         </button>
@@ -818,6 +897,22 @@
             <button type="button" id="btn-today-verse-modal" class="btn-press px-2.5 py-1.5 rounded-xl soft-gold text-[var(--gold)] text-xs font-semibold">تأمل</button>
           </div>
         </div>
+
+        <!-- Compact Today Hijri Date & Occasion Strip -->
+        <button type="button" id="today-hijri-chip" class="btn-press w-full text-right card-surface rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2.5 hover:border-[var(--gold)]">
+          <div class="min-w-0 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl prayer-icon-medallion flex items-center justify-center shrink-0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <div id="today-hijri-date-label" class="text-xs sm:text-sm font-bold text-[var(--foreground)] truncate">—</div>
+              <div id="today-hijri-occ-label" class="text-[11px] text-[var(--gold)] truncate">عرض التقويم الهجري والمناسبات</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-[var(--primary)] shrink-0">التقويم ←</span>
+        </button>
 
         <!-- Hero Overview Card -->
         <div class="islamic-hero rounded-2xl p-4 sm:p-6 relative overflow-hidden">
@@ -936,6 +1031,150 @@
 
         <!-- Prayer Cards Grid -->
         <div id="prayers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- TAB: QURAN READER & PROGRESS TRACKER -->
+      <section id="tab-quran" class="tab-panel hidden fade-in space-y-4">
+        <!-- Quran Progress Hero Card -->
+        <div class="islamic-hero rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">القرآن الكريم</h2>
+              <p class="text-xs text-[#d1eee2]">اقرأ السور مباشرةً وسجّل علامة الوقف وتقدم الختمة — محفوظ سحابياً ومحلياً</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="quran-khatma-badge" class="px-2.5 py-1 rounded-full bg-[#f5c542]/20 border border-[#f5c542]/50 text-[#ffe07d] text-xs font-bold tabular-nums">الختمات: 0</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#e6f5ee] font-semibold">تقدم قراءة السور</span>
+              <span class="tabular-nums text-[#ffe07d] font-bold"><span id="quran-done-count">0</span> / 114 سورة (<span id="quran-done-pct">0%</span>)</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-white/15 overflow-hidden">
+              <div id="quran-progress-bar" class="bar-fill h-full rounded-full" style="width: 0%; background: linear-gradient(90deg, #d49416, #ffe388);"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-quran-resume" class="btn-press flex-1 min-w-[160px] py-2 px-3.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5" style="background: linear-gradient(135deg, #ffe388 0%, #f5c542 50%, #d49416 100%); color: #022d20;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span id="quran-resume-label">ابدأ القراءة — سورة الفاتحة</span>
+            </button>
+            <button type="button" id="btn-quran-new-khatma" class="btn-press px-3 py-2 rounded-xl bg-white/10 border border-[#f5c542]/45 text-white text-xs font-semibold">بدء ختمة جديدة</button>
+          </div>
+        </div>
+
+        <!-- Surah Index View -->
+        <div id="quran-index-view" class="card-surface rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="quran-search-input" type="search" placeholder="ابحث باسم السورة أو رقمها (مثال: يس أو 36)..." class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <div class="inline-flex rounded-xl bg-[var(--content)] border border-[var(--border)] p-0.5 text-xs shrink-0 self-start sm:self-auto">
+              <button type="button" data-qfilter="all" class="qfilter-btn btn-press px-2.5 py-1.5 rounded-lg font-semibold">الكل</button>
+              <button type="button" data-qfilter="M" class="qfilter-btn btn-press px-2.5 py-1.5 rounded-lg font-semibold">مكية</button>
+              <button type="button" data-qfilter="D" class="qfilter-btn btn-press px-2.5 py-1.5 rounded-lg font-semibold">مدنية</button>
+              <button type="button" data-qfilter="done" class="qfilter-btn btn-press px-2.5 py-1.5 rounded-lg font-semibold">المختومة</button>
+            </div>
+          </div>
+          <div id="quran-surah-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Surah Reader View -->
+        <div id="quran-reader-view" class="hidden space-y-3">
+          <div class="card-surface rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="btn-quran-back" class="btn-press px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">→ الفهرس</button>
+            <div class="min-w-0 text-center flex-1">
+              <div id="quran-reader-title" class="text-sm sm:text-base font-extrabold text-[var(--foreground)] truncate">—</div>
+              <div id="quran-reader-meta" class="text-[11px] text-[var(--gold)] font-semibold">—</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="btn-quran-font-dec" class="btn-press w-8 h-8 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]" title="تصغير الخط" aria-label="تصغير الخط">A-</button>
+              <button type="button" id="btn-quran-font-inc" class="btn-press w-8 h-8 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]" title="تكبير الخط" aria-label="تكبير الخط">A+</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl soft-gold ring-gold-soft px-3 py-2 text-[11px] text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span>اضغط على أي آية لوضع <strong>علامة الوقف</strong> والرجوع لها لاحقاً</span>
+            <span id="quran-reader-cache-pill" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--gold-border)] font-semibold text-[var(--gold)]">—</span>
+          </div>
+
+          <div id="quran-reader-box" class="quran-reader-light rounded-2xl p-4 sm:p-6 space-y-4">
+            <div id="quran-reader-bismillah" class="text-center font-bold text-xl sm:text-2xl pb-2 border-b border-[var(--gold-border)]" style="font-family: 'Amiri', serif; color: var(--gold);">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div id="quran-reader-loading" class="hidden py-10 text-center text-sm text-[var(--muted-foreground)]">جاري تحميل السورة...</div>
+            <div id="quran-reader-error" class="hidden py-8 text-center space-y-2 text-xs text-[var(--error)]">
+              <div>تعذّر تحميل نص السورة — تأكد من الاتصال بالإنترنت في أول مرة تفتح فيها السورة (وبعدها تُحفظ تلقائياً دون إنترنت).</div>
+              <button type="button" id="btn-quran-retry" class="btn-press px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">إعادة المحاولة</button>
+            </div>
+            <div id="quran-reader-ayahs" class="quran-text" style="font-size: 22px;"></div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="btn-quran-prev-surah" class="btn-press px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">السورة السابقة</button>
+            <button type="button" id="btn-quran-toggle-done" class="btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">✓ تم قراءة السورة</button>
+            <button type="button" id="btn-quran-next-surah" class="btn-press px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">السورة التالية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: HIJRI CALENDAR & SHIA ISLAMIC OCCASIONS -->
+      <section id="tab-calendar" class="tab-panel hidden fade-in space-y-4">
+        <!-- Today Hijri Hero Banner -->
+        <div class="islamic-hero rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#f5c542]/20 border border-[#f5c542]/50 text-[#ffe07d] text-[11px] font-bold">التاريخ الهجري اليوم</span>
+              <h2 id="cal-hero-hijri" class="text-xl sm:text-2xl font-extrabold text-white">—</h2>
+              <p id="cal-hero-greg" class="text-xs text-[#d1eee2]">—</p>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-[#f5c542]/38 p-2 space-y-1 text-center shrink-0">
+              <div class="text-[10px] text-[#ffe07d] font-semibold">ضبط الهلال</div>
+              <div class="flex items-center gap-1">
+                <button type="button" id="btn-hijri-offset-dec" class="btn-press w-7 h-7 rounded-lg bg-white/10 border border-[#f5c542]/40 text-white font-bold text-sm">−</button>
+                <span id="hijri-offset-label" class="w-8 text-xs font-extrabold tabular-nums text-white" dir="ltr">0</span>
+                <button type="button" id="btn-hijri-offset-inc" class="btn-press w-7 h-7 rounded-lg bg-white/10 border border-[#f5c542]/40 text-white font-bold text-sm">+</button>
+              </div>
+            </div>
+          </div>
+          <div id="cal-today-occasions" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Monthly Interactive Hijri Calendar Grid -->
+        <div class="card-surface rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="btn-cal-prev-month" class="btn-press px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">السابق</button>
+            <div class="text-center min-w-0">
+              <div id="cal-month-title" class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">—</div>
+              <button type="button" id="btn-cal-go-today" class="btn-press text-[11px] font-semibold text-[var(--gold)] hover:underline">العودة إلى اليوم</button>
+            </div>
+            <button type="button" id="btn-cal-next-month" class="btn-press px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)]">التالي</button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span> ولادة / عيد</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#b91c1c]"></span> استشهاد / حزن</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#d99a12]"></span> مناسبة مباركة</span>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[var(--gold)] pb-1 border-b border-[var(--card-border)]">
+            <div>ح</div><div>ن</div><div>ث</div><div>ر</div><div>خ</div><div>ج</div><div>س</div>
+          </div>
+          <div id="cal-days-grid" class="grid grid-cols-7 gap-1"></div>
+
+          <!-- Selected Day Details -->
+          <div id="cal-selected-day-box" class="rounded-xl bg-[var(--content)] border border-[var(--gold-border)] p-3 space-y-1.5"></div>
+        </div>
+
+        <!-- Month Occasions List -->
+        <div class="card-surface rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="cal-month-occ-heading" class="text-sm font-extrabold text-[var(--foreground)]">مناسبات هذا الشهر</h3>
+            <span id="cal-month-occ-count" class="px-2 py-0.5 rounded-full soft-gold text-[var(--gold)] text-[11px] font-bold tabular-nums">0</span>
+          </div>
+          <div id="cal-month-occ-list" class="space-y-2"></div>
+          <p class="text-[11px] text-[var(--muted-foreground)] pt-1 leading-relaxed">يمكنك ضبط فارق الهلال (±1 أو ±2 يوم) من الأعلى ليطابق رؤية الهلال المعتمدة في منطقتك / مرجعيتك الدينية.</p>
+        </div>
       </section>
 
       <!-- TAB 1B: GROUP CAMPAIGNS -->
@@ -2348,6 +2587,10 @@
           renderCalcPreview();
         } else if (tab === "campaigns") {
           renderCampaigns();
+        } else if (tab === "quran") {
+          renderQuranTab();
+        } else if (tab === "calendar") {
+          renderHijriCalendar();
         }
       }
 
@@ -3528,6 +3771,9 @@
       function renderAll(pulsedKey) {
         renderToday(pulsedKey);
         if (activeTab === "campaigns") renderCampaigns();
+        if (activeTab === "quran") renderQuranTab();
+        if (activeTab === "calendar") renderHijriCalendar();
+        if (typeof renderHijriTodayChip === "function") renderHijriTodayChip();
         if (activeTab === "calc") renderCalcPreview();
         if (activeTab === "plan") renderPlan();
         if (activeTab === "log") renderLog();
@@ -4723,7 +4969,9 @@
             history: Array.isArray(state.history) ? state.history.slice(0, 500) : [],
             campaigns: Array.isArray(state.campaigns) ? state.campaigns : [],
             activeCampaignId: state.activeCampaignId || null,
-            activeParticipantName: state.activeParticipantName || fbUser.displayName || ""
+            activeParticipantName: state.activeParticipantName || fbUser.displayName || "",
+            quranProgress: state.quranProgress || { completedSurahs: [], bookmark: null, khatmaCount: 0, fontSize: 22 },
+            hijriOffset: Number(state.hijriOffset) || 0
           }
         };
       }
@@ -5388,6 +5636,14 @@
           parsed.activeCampaignId = parsed.campaigns.length ? parsed.campaigns[0].id : null;
         }
         if (typeof parsed.activeParticipantName !== "string") parsed.activeParticipantName = "";
+        if (!parsed.quranProgress || typeof parsed.quranProgress !== "object") {
+          parsed.quranProgress = { completedSurahs: [], bookmark: null, khatmaCount: 0, fontSize: 22 };
+        } else {
+          if (!Array.isArray(parsed.quranProgress.completedSurahs)) parsed.quranProgress.completedSurahs = [];
+          parsed.quranProgress.khatmaCount = Math.max(0, Number(parsed.quranProgress.khatmaCount) || 0);
+          parsed.quranProgress.fontSize = Math.max(16, Math.min(36, Number(parsed.quranProgress.fontSize) || 22));
+        }
+        parsed.hijriOffset = Math.max(-2, Math.min(2, Math.round(Number(parsed.hijriOffset) || 0)));
         parsed.isDemo = false;
         return parsed;
       }
@@ -5642,6 +5898,611 @@
         document.getElementById("backup-reminder-banner").classList.add("hidden");
       });
 
+      // ============================================================
+      // SHIA HIJRI CALENDAR & DAILY OCCASIONS (مثل حقيبة المؤمن)
+      // ============================================================
+      const HIJRI_MONTHS_AR = [
+        "", "محرّم", "صفر", "ربيع الأول", "ربيع الثاني",
+        "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان",
+        "رمضان", "شوّال", "ذو القعدة", "ذو الحجة"
+      ];
+      const WEEKDAYS_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+      // Comprehensive curated Ahl al-Bayt (عليهم السلام) & Shia Islamic occasions
+      // format: [month, day, title, type: 'joy'|'sorrow'|'blessed', note]
+      const SHIA_OCCASIONS = [
+        [1, 1, "رأس السنة الهجرية", "blessed", "بداية العام الهجري الجديد وموسم الأحزان الحسينية"],
+        [1, 2, "وصول الإمام الحسين (ع) إلى كربلاء", "sorrow", "نزول ركب الإمام الحسين (ع) أرض كربلاء"],
+        [1, 7, "منع الماء عن الإمام الحسين (ع)", "sorrow", "تطويق نهر الفرات ومنع الماء عن آل بيت النبوة"],
+        [1, 9, "تاسوعاء — يوم أبي الفضل العباس (ع)", "sorrow", "يوم الوفاء والإيثار لأبي الفضل العباس (ع)"],
+        [1, 10, "عاشوراء — استشهاد الإمام الحسين (ع)", "sorrow", "واقعة الطف الأليمة واستشهاد سيد الشهداء وأصحابه"],
+        [1, 17, "تحويل القبلة إلى الكعبة المكرّمة", "blessed", "ذكرى تحويل القبلة نحو البيت الحرام"],
+        [1, 25, "استشهاد الإمام علي بن الحسين السجّاد (ع)", "sorrow", "ذكرى شهادة زين العابدين (ع) (الأشهر)"],
+        [2, 7, "ولادة الإمام موسى الكاظم (ع) (رواية)", "joy", "ولادة باب الحوائج الإمام الكاظم (ع) على رواية"],
+        [2, 20, "أربعينية الإمام الحسين (ع)", "sorrow", "ذكرى مرور أربعين يوماً على استشهاد الإمام الحسين (ع)"],
+        [2, 28, "استشهاد الرسول الأعظم (ص) والإمام الحسن (ع)", "sorrow", "ذكرى رحيل النبي الأكرم محمد (ص) وشهادة الإمام الحسن المجتبى (ع)"],
+        [2, 30, "استشهاد الإمام علي بن موسى الرضا (ع)", "sorrow", "آخر يوم من شهر صفر (29 أو 30 حسب هلال الشهر)"],
+        [3, 8, "استشهاد الإمام الحسن العسكري (ع)", "sorrow", "ذكرى شهادة الإمام الحادي عشر الحسن العسكري (ع)"],
+        [3, 9, "بداية إمامة الإمام المهدي (عج)", "joy", "يوم فرحة الزهراء (ع) وتنصيب صاحب العصر والزمان (عج)"],
+        [3, 12, "ذكرى المولد النبوي (بداية أسبوع الوحدة)", "joy", "انطلاق أسبوع الوحدة الإسلامية المبارك"],
+        [3, 17, "ولادة الرسول الأعظم (ص) والإمام الصادق (ع)", "joy", "أسعد الله أيامكم بمولد سيد الكائنات والإمام جعفر الصادق (ع)"],
+        [4, 8, "ولادة الإمام الحسن العسكري (ع)", "joy", "ذكرى مولد الإمام الحادي عشر الحسن العسكري (ع)"],
+        [4, 10, "وفاة السيدة فاطمة المعصومة (ع)", "sorrow", "ذكرى رحيل كريمة أهل البيت (ع)"],
+        [5, 5, "ولادة السيدة زينب الكبرى (ع)", "joy", "ذكرى مولد عقيلة بني هاشم (ع) — يوم الممرضة"],
+        [5, 13, "استشهاد السيدة فاطمة الزهراء (ع) — الرواية الأولى", "sorrow", "بداية الأيام الفاطمية الأولى"],
+        [6, 3, "استشهاد السيدة فاطمة الزهراء (ع) — الرواية الثانية", "sorrow", "شهادة سيدة نساء العالمين (ع) (الأشهر)"],
+        [6, 13, "وفاة السيدة أم البنين (ع)", "sorrow", "ذكرى رحيل أم أبي الفضل العباس (ع)"],
+        [6, 20, "ولادة السيدة فاطمة الزهراء (ع)", "joy", "ذكرى مولد الصدّيقة الكبرى (ع) — يوم المرأة المسلمة"],
+        [7, 1, "ولادة الإمام محمد الباقر (ع)", "joy", "بداية شهر رجب الأصب ومولد باقر علوم الأولين والآخرين"],
+        [7, 3, "استشهاد الإمام علي الهادي (ع)", "sorrow", "ذكرى شهادة الإمام العاشر علي الهادي (ع)"],
+        [7, 10, "ولادة الإمام محمد الجواد (ع)", "joy", "ذكرى مولد باب المراد الإمام التقي الجواد (ع)"],
+        [7, 13, "ولادة الإمام علي بن أبي طالب (ع)", "joy", "مولد أمير المؤمنين في جوف الكعبة — بداية الأيام البيض"],
+        [7, 15, "وفاة السيدة زينب الكبرى (ع) ويوم أم داود", "sorrow", "ذكرى رحيل العقيلة زينب (ع) واستحباب أعمال النصف من رجب"],
+        [7, 25, "استشهاد الإمام موسى الكاظم (ع)", "sorrow", "ذكرى شهادة راهب آل محمد باب الحوائج (ع)"],
+        [7, 27, "المبعث النبوي الشريف", "joy", "ذكرى بعثة النبي الأكرم محمد (ص) رحمةً للعالمين"],
+        [8, 3, "ولادة الإمام الحسين (ع)", "joy", "مبارك مولد سيد الشهداء (ع) — يوم الحرس/الأعياد الشعبانية"],
+        [8, 4, "ولادة أبي الفضل العباس (ع)", "joy", "مبارك مولد قمر بني هاشم (ع)"],
+        [8, 5, "ولادة الإمام علي بن الحسين السجّاد (ع)", "joy", "مبارك مولد زين العابدين (ع)"],
+        [8, 11, "ولادة علي الأكبر (ع)", "joy", "مبارك مولد شبيه النبي الأكرم (ع)"],
+        [8, 15, "ولادة الإمام المهدي المنتظر (عج)", "joy", "ليلة النصف من شعبان المباركة"],
+        [9, 1, "حلول شهر رمضان المبارك", "blessed", "شهر الضيافة الإلهية والقرآن والغفران"],
+        [9, 10, "وفاة السيدة خديجة الكبرى (ع)", "sorrow", "ذكرى رحيل أم المؤمنين ونصيرة الإسلام (ع)"],
+        [9, 15, "ولادة الإمام الحسن المجتبى (ع)", "joy", "مبارك مولد سبط النبي الأكبر وكريم أهل البيت (ع)"],
+        [9, 19, "ليلة القدر الأولى وضربة الإمام علي (ع)", "sorrow", "ضربة أمير المؤمنين في محراب مسجد الكوفة وإحياء ليلة القدر"],
+        [9, 21, "استشهاد الإمام علي (ع) وليلة القدر الثانية", "sorrow", "شهادة أمير المؤمنين علي بن أبي طالب (ع)"],
+        [9, 23, "ليلة القدر الكبرى (الليلة المرجوّة)", "blessed", "خيرٌ من ألف شهر — يُستحب إحياؤها بالصلاة والقرآن والدعاء"],
+        [10, 1, "عيد الفطر المبارك", "joy", "كل عام وأنتم بخير — تقبّل الله طاعاتكم"],
+        [10, 25, "استشهاد الإمام جعفر الصادق (ع)", "sorrow", "ذكرى شهادة مؤسس المذهب الجعفري (ع)"],
+        [11, 1, "ولادة السيدة فاطمة المعصومة (ع)", "joy", "بداية عشرة الكرامة ومولد كريمة أهل البيت (ع)"],
+        [11, 11, "ولادة الإمام علي بن موسى الرضا (ع)", "joy", "مبارك مولد شمس الشموس وأنـيس النفوس (ع)"],
+        [11, 25, "يوم دحو الأرض", "blessed", "من الأيام الأربعة المباركة للصيام والعبادة"],
+        [11, 29, "استشهاد الإمام محمد الجواد (ع)", "sorrow", "ذكرى شهادة الإمام التاسع محمد التقي (ع)"],
+        [12, 7, "استشهاد الإمام محمد الباقر (ع)", "sorrow", "ذكرى شهادة الإمام الخامس محمد الباقر (ع)"],
+        [12, 8, "يوم التروية", "blessed", "خروج الإمام الحسين (ع) من مكة نحو العراق"],
+        [12, 9, "يوم عرفة واستشهاد مسلم بن عقيل (ع)", "blessed", "يوم الدعاء والمغفرة وقراءة دعاء عرفة للإمام الحسين (ع)"],
+        [12, 10, "عيد الأضحى المبارك", "joy", "عيد الله الأكبر — تقبّل الله أعمالكم"],
+        [12, 15, "ولادة الإمام علي الهادي (ع)", "joy", "مبارك مولد الإمام العاشر علي الهادي (ع)"],
+        [12, 18, "عيد الغدير الأغر", "joy", "أعظم أعياد الله — يوم تنصيب الإمام علي (ع) في غدير خم"],
+        [12, 24, "يوم المباهلة النبوية", "joy", "يوم مباهلة النبي وأهل بيته (ع) وتصّدق الإمام بالخاتم"]
+      ];
+
+      function getHijriOffset() {
+        return Math.max(-2, Math.min(2, Math.round(Number(state.hijriOffset) || 0)));
+      }
+
+      function gregorianToHijri(dateObj, offsetOverride) {
+        const off = offsetOverride !== undefined ? offsetOverride : getHijriOffset();
+        const adj = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + off);
+        let fmt;
+        try {
+          fmt = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { day: "numeric", month: "numeric", year: "numeric" });
+        } catch (e) {
+          fmt = new Intl.DateTimeFormat("en-u-ca-islamic", { day: "numeric", month: "numeric", year: "numeric" });
+        }
+        const parts = fmt.formatToParts(adj);
+        const day = parseInt((parts.find(x => x.type === "day") || { value: "1" }).value, 10);
+        const month = parseInt((parts.find(x => x.type === "month") || { value: "1" }).value, 10);
+        const year = parseInt((parts.find(x => x.type === "year") || { value: "1448" }).value, 10);
+        return { day, month, year, gregorian: new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()) };
+      }
+
+      function getHijriMonthDays(hYear, hMonth) {
+        // Build list of all real Gregorian dates corresponding to this (hYear, hMonth)
+        const today = new Date();
+        const todayH = gregorianToHijri(today);
+        const diffMonths = (hYear - todayH.year) * 12 + (hMonth - todayH.month);
+        const approxStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() + Math.round(diffMonths * 29.53) - todayH.day);
+        const days = [];
+        for (let i = -20; i <= 45; i++) {
+          const g = new Date(approxStart.getFullYear(), approxStart.getMonth(), approxStart.getDate() + i);
+          const h = gregorianToHijri(g);
+          if (h.year === hYear && h.month === hMonth) {
+            days.push({ hDay: h.day, hMonth: h.month, hYear: h.year, gDate: g });
+          }
+        }
+        return days;
+      }
+
+      function getOccasionsForHijriDate(hMonth, hDay, monthLength) {
+        const list = SHIA_OCCASIONS.filter(o => o[0] === hMonth && o[1] === hDay);
+        // Handle end of Safar (29th vs 30th) cleanly for Imam Ridha (ع)
+        if (hMonth === 2 && hDay === 29 && monthLength === 29) {
+          const lastSafar = SHIA_OCCASIONS.filter(o => o[0] === 2 && o[1] === 30);
+          return list.concat(lastSafar);
+        }
+        return list;
+      }
+
+      let calViewYear = null;
+      let calViewMonth = null;
+      let calSelectedDay = null;
+
+      function ensureCalViewInit() {
+        if (calViewYear === null || calViewMonth === null) {
+          const t = gregorianToHijri(new Date());
+          calViewYear = t.year;
+          calViewMonth = t.month;
+          calSelectedDay = t.day;
+        }
+      }
+
+      function renderHijriTodayChip() {
+        const dEl = document.getElementById("today-hijri-date-label");
+        const oEl = document.getElementById("today-hijri-occ-label");
+        if (!dEl || !oEl) return;
+        const todayG = new Date();
+        const t = gregorianToHijri(todayG);
+        const mDays = getHijriMonthDays(t.year, t.month).length || 30;
+        const occs = getOccasionsForHijriDate(t.month, t.day, mDays);
+        dEl.textContent = `${WEEKDAYS_AR[todayG.getDay()]} ${t.day} ${HIJRI_MONTHS_AR[t.month]} ${t.year} هـ`;
+        if (occs.length > 0) {
+          oEl.textContent = occs.map(x => x[2]).join(" • ");
+        } else {
+          oEl.textContent = formatArabicDate(todayG) + " — عرض التقويم والمناسبات";
+        }
+      }
+
+      function occasionTypeBadge(type) {
+        if (type === "joy") return { cls: "occ-joy", label: "ولادة / عيد" };
+        if (type === "sorrow") return { cls: "occ-sorrow", label: "استشهاد / ذكرى حزن" };
+        return { cls: "occ-blessed", label: "مناسبة مباركة" };
+      }
+
+      function renderHijriCalendar() {
+        ensureCalViewInit();
+        const todayG = new Date();
+        const todayH = gregorianToHijri(todayG);
+        const offset = getHijriOffset();
+        const offLbl = document.getElementById("hijri-offset-label");
+        if (offLbl) offLbl.textContent = offset > 0 ? `+${offset}` : String(offset);
+
+        const heroH = document.getElementById("cal-hero-hijri");
+        const heroG = document.getElementById("cal-hero-greg");
+        if (heroH) heroH.textContent = `${todayH.day} ${HIJRI_MONTHS_AR[todayH.month]} ${todayH.year} هـ`;
+        if (heroG) heroG.textContent = `${WEEKDAYS_AR[todayG.getDay()]} • ${formatArabicDate(todayG)}`;
+
+        const todayMonthLen = getHijriMonthDays(todayH.year, todayH.month).length || 30;
+        const todayOccs = getOccasionsForHijriDate(todayH.month, todayH.day, todayMonthLen);
+        const todayOccWrap = document.getElementById("cal-today-occasions");
+        if (todayOccWrap) {
+          todayOccWrap.innerHTML = todayOccs.length
+            ? todayOccs.map(o => `<div class="rounded-xl bg-white/12 border border-[#f5c542]/45 px-3 py-2 text-xs text-white font-semibold">${escapeHtml(o[2])} <span class="block text-[11px] text-[#d1eee2] font-normal mt-0.5">${escapeHtml(o[4])}</span></div>`).join("")
+            : `<div class="text-xs text-[#d1eee2]">لا توجد مناسبة كبرى مسجّلة اليوم — تقبّل الله أعمالكم وصلواتكم.</div>`;
+        }
+
+        const mTitle = document.getElementById("cal-month-title");
+        if (mTitle) mTitle.textContent = `${HIJRI_MONTHS_AR[calViewMonth]} ${calViewYear} هـ`;
+
+        const days = getHijriMonthDays(calViewYear, calViewMonth);
+        const mLen = days.length || 30;
+        if (calSelectedDay > mLen) calSelectedDay = mLen;
+        if (calSelectedDay < 1) calSelectedDay = 1;
+
+        const grid = document.getElementById("cal-days-grid");
+        if (grid && days.length) {
+          const firstWeekday = days[0].gDate.getDay(); // 0=Sun..6=Sat
+          let cells = "";
+          for (let i = 0; i < firstWeekday; i++) {
+            cells += `<div></div>`;
+          }
+          days.forEach(d => {
+            const isToday = d.hYear === todayH.year && d.hMonth === todayH.month && d.hDay === todayH.day;
+            const isSel = d.hDay === calSelectedDay;
+            const occs = getOccasionsForHijriDate(d.hMonth, d.hDay, mLen);
+            const dots = occs.slice(0, 2).map(o => {
+              const c = o[3] === "joy" ? "#059669" : (o[3] === "sorrow" ? "#b91c1c" : "#d99a12");
+              return `<span class="w-1.5 h-1.5 rounded-full" style="background:${c};"></span>`;
+            }).join("");
+            const cls = isSel
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--gold)] shadow-sm"
+              : (isToday ? "soft-gold border-[var(--gold)] text-[var(--foreground)] font-extrabold" : "bg-[var(--content)] border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--gold)]");
+            cells += `<button type="button" data-cal-day="${d.hDay}" class="hijri-day-cell rounded-xl border flex flex-col items-center justify-center gap-0.5 p-0.5 ${cls}">
+              <span class="text-xs sm:text-sm font-bold tabular-nums leading-none">${d.hDay}</span>
+              <span class="text-[9px] opacity-70 tabular-nums leading-none">${d.gDate.getDate()}</span>
+              <span class="flex items-center gap-0.5 h-1.5">${dots}</span>
+            </button>`;
+          });
+          grid.innerHTML = cells;
+        }
+
+        const selBox = document.getElementById("cal-selected-day-box");
+        const selDayObj = days.find(d => d.hDay === calSelectedDay) || days[0];
+        if (selBox && selDayObj) {
+          const occs = getOccasionsForHijriDate(calViewMonth, selDayObj.hDay, mLen);
+          selBox.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold text-[var(--foreground)]">${WEEKDAYS_AR[selDayObj.gDate.getDay()]} ${selDayObj.hDay} ${HIJRI_MONTHS_AR[calViewMonth]} ${calViewYear} هـ</span>
+              <span class="text-[11px] text-[var(--muted-foreground)]">${formatArabicDate(selDayObj.gDate)}</span>
+            </div>
+            ${occs.length
+              ? occs.map(o => {
+                  const b = occasionTypeBadge(o[3]);
+                  return `<div class="rounded-lg border px-2.5 py-2 text-xs ${b.cls}">
+                    <div class="font-bold">${escapeHtml(o[2])}</div>
+                    <div class="text-[11px] opacity-85 mt-0.5">${escapeHtml(o[4])}</div>
+                  </div>`;
+                }).join("")
+              : `<div class="text-xs text-[var(--muted-foreground)]">لا توجد مناسبة كبرى مسجّلة في هذا اليوم.</div>`
+            }`;
+        }
+
+        // Month occasions list
+        const monthOccs = [];
+        for (let d = 1; d <= mLen; d++) {
+          getOccasionsForHijriDate(calViewMonth, d, mLen).forEach(o => monthOccs.push({ day: d, occ: o }));
+        }
+        const heading = document.getElementById("cal-month-occ-heading");
+        const cntEl = document.getElementById("cal-month-occ-count");
+        const listEl = document.getElementById("cal-month-occ-list");
+        if (heading) heading.textContent = `مناسبات شهر ${HIJRI_MONTHS_AR[calViewMonth]}`;
+        if (cntEl) cntEl.textContent = `${monthOccs.length} مناسبة`;
+        if (listEl) {
+          listEl.innerHTML = monthOccs.length
+            ? monthOccs.map(item => {
+                const b = occasionTypeBadge(item.occ[3]);
+                return `<button type="button" data-cal-day="${item.day}" class="btn-press w-full text-right rounded-xl border px-3 py-2.5 flex items-start gap-3 ${b.cls}">
+                  <span class="w-9 h-9 rounded-xl bg-white/60 dark:bg-black/20 border border-current/20 flex flex-col items-center justify-center shrink-0 tabular-nums">
+                    <span class="text-sm font-extrabold leading-none">${item.day}</span>
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs sm:text-sm font-bold">${escapeHtml(item.occ[2])}</span>
+                    <span class="block text-[11px] opacity-85 mt-0.5">${escapeHtml(item.occ[4])}</span>
+                  </span>
+                  <span class="text-[10px] font-bold shrink-0 px-2 py-0.5 rounded-full border border-current/25">${b.label}</span>
+                </button>`;
+              }).join("")
+            : `<div class="text-xs text-[var(--muted-foreground)] py-2">لا توجد مناسبات مسجّلة في هذا الشهر.</div>`;
+        }
+      }
+
+      // Hijri Calendar Listeners
+      document.getElementById("today-hijri-chip").addEventListener("click", () => switchTab("calendar"));
+      document.getElementById("btn-cal-prev-month").addEventListener("click", () => {
+        ensureCalViewInit();
+        calViewMonth -= 1;
+        if (calViewMonth < 1) { calViewMonth = 12; calViewYear -= 1; }
+        calSelectedDay = 1;
+        renderHijriCalendar();
+      });
+      document.getElementById("btn-cal-next-month").addEventListener("click", () => {
+        ensureCalViewInit();
+        calViewMonth += 1;
+        if (calViewMonth > 12) { calViewMonth = 1; calViewYear += 1; }
+        calSelectedDay = 1;
+        renderHijriCalendar();
+      });
+      document.getElementById("btn-cal-go-today").addEventListener("click", () => {
+        const t = gregorianToHijri(new Date());
+        calViewYear = t.year;
+        calViewMonth = t.month;
+        calSelectedDay = t.day;
+        renderHijriCalendar();
+      });
+      document.getElementById("btn-hijri-offset-dec").addEventListener("click", () => {
+        state.hijriOffset = Math.max(-2, getHijriOffset() - 1);
+        saveState();
+        renderHijriTodayChip();
+        renderHijriCalendar();
+        showToast(`تم ضبط فارق الهلال إلى ${state.hijriOffset > 0 ? "+" + state.hijriOffset : state.hijriOffset} يوم`);
+      });
+      document.getElementById("btn-hijri-offset-inc").addEventListener("click", () => {
+        state.hijriOffset = Math.min(2, getHijriOffset() + 1);
+        saveState();
+        renderHijriTodayChip();
+        renderHijriCalendar();
+        showToast(`تم ضبط فارق الهلال إلى ${state.hijriOffset > 0 ? "+" + state.hijriOffset : state.hijriOffset} يوم`);
+      });
+      document.getElementById("tab-calendar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cal-day]");
+        if (!btn) return;
+        calSelectedDay = parseInt(btn.dataset.calDay, 10) || 1;
+        renderHijriCalendar();
+      });
+
+      // ============================================================
+      // FULL QURAN READER (114 Surahs + IndexedDB Offline Cache + Cloud Progress)
+      // ============================================================
+      // Compact [number, name, 'M'ec/'D'med, ayahs]
+      const QURAN_SURAHS = [[1,"سُورَةُ ٱلْفَاتِحَةِ","M",7],[2,"سُورَةُ البَقَرَةِ","D",286],[3,"سُورَةُ آلِ عِمۡرَانَ","D",200],[4,"سُورَةُ النِّسَاءِ","D",176],[5,"سُورَةُ المَائـِدَةِ","D",120],[6,"سُورَةُ الأَنۡعَامِ","M",165],[7,"سُورَةُ الأَعۡرَافِ","M",206],[8,"سُورَةُ الأَنفَالِ","D",75],[9,"سُورَةُ التَّوۡبَةِ","D",129],[10,"سُورَةُ يُونُسَ","M",109],[11,"سُورَةُ هُودٍ","M",123],[12,"سُورَةُ يُوسُفَ","M",111],[13,"سُورَةُ الرَّعۡدِ","D",43],[14,"سُورَةُ إِبۡرَاهِيمَ","M",52],[15,"سُورَةُ الحِجۡرِ","M",99],[16,"سُورَةُ النَّحۡلِ","M",128],[17,"سُورَةُ الإِسۡرَاءِ","M",111],[18,"سُورَةُ الكَهۡفِ","M",110],[19,"سُورَةُ مَرۡيَمَ","M",98],[20,"سُورَةُ طه","M",135],[21,"سُورَةُ الأَنبِيَاءِ","M",112],[22,"سُورَةُ الحَجِّ","D",78],[23,"سُورَةُ المُؤۡمِنُونَ","M",118],[24,"سُورَةُ النُّورِ","D",64],[25,"سُورَةُ الفُرۡقَانِ","M",77],[26,"سُورَةُ الشُّعَرَاءِ","M",227],[27,"سُورَةُ النَّمۡلِ","M",93],[28,"سُورَةُ القَصَصِ","M",88],[29,"سُورَةُ العَنكَبُوتِ","M",69],[30,"سُورَةُ الرُّومِ","M",60],[31,"سُورَةُ لُقۡمَانَ","M",34],[32,"سُورَةُ السَّجۡدَةِ","M",30],[33,"سُورَةُ الأَحۡزَابِ","D",73],[34,"سُورَةُ سَبَإٍ","M",54],[35,"سُورَةُ فَاطِرٍ","M",45],[36,"سُورَةُ يسٓ","M",83],[37,"سُورَةُ الصَّافَّاتِ","M",182],[38,"سُورَةُ صٓ","M",88],[39,"سُورَةُ الزُّمَرِ","M",75],[40,"سُورَةُ غَافِرٍ","M",85],[41,"سُورَةُ فُصِّلَتۡ","M",54],[42,"سُورَةُ الشُّورَىٰ","M",53],[43,"سُورَةُ الزُّخۡرُفِ","M",89],[44,"سُورَةُ الدُّخَانِ","M",59],[45,"سُورَةُ الجَاثِيَةِ","M",37],[46,"سُورَةُ الأَحۡقَافِ","M",35],[47,"سُورَةُ مُحَمَّدٍ","D",38],[48,"سُورَةُ الفَتۡحِ","D",29],[49,"سُورَةُ الحُجُرَاتِ","D",18],[50,"سُورَةُ قٓ","M",45],[51,"سُورَةُ الذَّارِيَاتِ","M",60],[52,"سُورَةُ الطُّورِ","M",49],[53,"سُورَةُ النَّجۡمِ","M",62],[54,"سُورَةُ القَمَرِ","M",55],[55,"سُورَةُ الرَّحۡمَٰن","D",78],[56,"سُورَةُ الوَاقِعَةِ","M",96],[57,"سُورَةُ الحَدِيدِ","D",29],[58,"سُورَةُ المُجَادلَةِ","D",22],[59,"سُورَةُ الحَشۡرِ","D",24],[60,"سُورَةُ المُمۡتَحنَةِ","D",13],[61,"سُورَةُ الصَّفِّ","D",14],[62,"سُورَةُ الجُمُعَةِ","D",11],[63,"سُورَةُ المُنَافِقُونَ","D",11],[64,"سُورَةُ التَّغَابُنِ","D",18],[65,"سُورَةُ الطَّلَاقِ","D",12],[66,"سُورَةُ التَّحۡرِيمِ","D",12],[67,"سُورَةُ المُلۡكِ","M",30],[68,"سُورَةُ القَلَمِ","M",52],[69,"سُورَةُ الحَاقَّةِ","M",52],[70,"سُورَةُ المَعَارِجِ","M",44],[71,"سُورَةُ نُوحٍ","M",28],[72,"سُورَةُ الجِنِّ","M",28],[73,"سُورَةُ المُزَّمِّلِ","M",20],[74,"سُورَةُ المُدَّثِّرِ","M",56],[75,"سُورَةُ القِيَامَةِ","M",40],[76,"سُورَةُ الإِنسَانِ","D",31],[77,"سُورَةُ المُرۡسَلَاتِ","M",50],[78,"سُورَةُ النَّبَإِ","M",40],[79,"سُورَةُ النَّازِعَاتِ","M",46],[80,"سُورَةُ عَبَسَ","M",42],[81,"سُورَةُ التَّكۡوِيرِ","M",29],[82,"سُورَةُ الانفِطَارِ","M",19],[83,"سُورَةُ المُطَفِّفِينَ","M",36],[84,"سُورَةُ الانشِقَاقِ","M",25],[85,"سُورَةُ البُرُوجِ","M",22],[86,"سُورَةُ الطَّارِقِ","M",17],[87,"سُورَةُ الأَعۡلَىٰ","M",19],[88,"سُورَةُ الغَاشِيَةِ","M",26],[89,"سُورَةُ الفَجۡرِ","M",30],[90,"سُورَةُ البَلَدِ","M",20],[91,"سُورَةُ الشَّمۡسِ","M",15],[92,"سُورَةُ اللَّيۡلِ","M",21],[93,"سُورَةُ الضُّحَىٰ","M",11],[94,"سُورَةُ الشَّرۡحِ","M",8],[95,"سُورَةُ التِّينِ","M",8],[96,"سُورَةُ العَلَقِ","M",19],[97,"سُورَةُ القَدۡرِ","M",5],[98,"سُورَةُ البَيِّنَةِ","D",8],[99,"سُورَةُ الزَّلۡزَلَةِ","D",8],[100,"سُورَةُ العَادِيَاتِ","M",11],[101,"سُورَةُ القَارِعَةِ","M",11],[102,"سُورَةُ التَّكَاثُرِ","M",8],[103,"سُورَةُ العَصۡرِ","M",3],[104,"سُورَةُ الهُمَزَةِ","M",9],[105,"سُورَةُ الفِيلِ","M",5],[106,"سُورَةُ قُرَيۡشٍ","M",4],[107,"سُورَةُ المَاعُونِ","M",7],[108,"سُورَةُ الكَوۡثَرِ","M",3],[109,"سُورَةُ الكَافِرُونَ","M",6],[110,"سُورَةُ النَّصۡرِ","D",3],[111,"سُورَةُ المَسَدِ","M",5],[112,"سُورَةُ الإِخۡلَاصِ","M",4],[113,"سُورَةُ الفَلَقِ","M",5],[114,"سُورَةُ النَّاسِ","M",6]];
+
+      function getQuranProgress() {
+        if (!state.quranProgress || typeof state.quranProgress !== "object") {
+          state.quranProgress = { completedSurahs: [], bookmark: null, khatmaCount: 0, fontSize: 22 };
+        }
+        if (!Array.isArray(state.quranProgress.completedSurahs)) state.quranProgress.completedSurahs = [];
+        state.quranProgress.khatmaCount = Math.max(0, Number(state.quranProgress.khatmaCount) || 0);
+        state.quranProgress.fontSize = Math.max(16, Math.min(36, Number(state.quranProgress.fontSize) || 22));
+        return state.quranProgress;
+      }
+
+      let quranFilter = "all";
+      let quranSearchQuery = "";
+      let activeSurahNum = null;
+
+      function renderQuranTab() {
+        const qp = getQuranProgress();
+        const doneCount = qp.completedSurahs.length;
+        const pct = Math.round((doneCount / 114) * 100);
+        const doneEl = document.getElementById("quran-done-count");
+        const pctEl = document.getElementById("quran-done-pct");
+        const barEl = document.getElementById("quran-progress-bar");
+        const khEl = document.getElementById("quran-khatma-badge");
+        const resLbl = document.getElementById("quran-resume-label");
+        if (doneEl) doneEl.textContent = String(doneCount);
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (khEl) khEl.textContent = `الختمات: ${qp.khatmaCount}`;
+        if (resLbl) {
+          if (qp.bookmark && qp.bookmark.surah) {
+            resLbl.textContent = `متابعة: ${qp.bookmark.surahName} — آية ${qp.bookmark.ayah}`;
+          } else {
+            resLbl.textContent = "ابدأ القراءة — سورة الفاتحة";
+          }
+        }
+
+        // Apply reader theme mode matching app light/dark theme
+        const rBox = document.getElementById("quran-reader-box");
+        if (rBox) {
+          const isDark = getTheme() === "dark";
+          rBox.classList.toggle("quran-reader-dark", isDark);
+          rBox.classList.toggle("quran-reader-light", !isDark);
+        }
+
+        document.querySelectorAll(".qfilter-btn").forEach(btn => {
+          const active = btn.dataset.qfilter === quranFilter;
+          btn.classList.toggle("bg-[var(--primary)]", active);
+          btn.classList.toggle("text-[var(--primary-foreground)]", active);
+          btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+        });
+
+        if (activeSurahNum === null) {
+          document.getElementById("quran-index-view").classList.remove("hidden");
+          document.getElementById("quran-reader-view").classList.add("hidden");
+          renderQuranSurahGrid();
+        } else {
+          document.getElementById("quran-index-view").classList.add("hidden");
+          document.getElementById("quran-reader-view").classList.remove("hidden");
+          updateQuranReaderDoneBtn();
+        }
+      }
+
+      function normalizeArabicSearch(s) {
+        return String(s || "")
+          .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+          .replace(/ٱ/g, "ا")
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      }
+
+      function renderQuranSurahGrid() {
+        const grid = document.getElementById("quran-surah-grid");
+        if (!grid) return;
+        const qp = getQuranProgress();
+        const q = normalizeArabicSearch(quranSearchQuery);
+        const filtered = QURAN_SURAHS.filter(s => {
+          if (quranFilter === "M" && s[2] !== "M") return false;
+          if (quranFilter === "D" && s[2] !== "D") return false;
+          if (quranFilter === "done" && !qp.completedSurahs.includes(s[0])) return false;
+          if (q) {
+            const nameNorm = normalizeArabicSearch(s[1]);
+            return String(s[0]) === q || nameNorm.includes(q);
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full py-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد سور مطابقة للبحث.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(s => {
+          const isDone = qp.completedSurahs.includes(s[0]);
+          const isBookmarked = qp.bookmark && qp.bookmark.surah === s[0];
+          const typeLabel = s[2] === "M" ? "مكية" : "مدنية";
+          return `<button type="button" data-open-surah="${s[0]}" class="btn-press text-right rounded-xl px-3 py-2.5 border flex items-center justify-between gap-2 ${isDone ? "soft-success border-[var(--success)]/40" : "bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--gold)]"}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg ${isDone ? "bg-[var(--success)] text-white" : "prayer-icon-medallion"} text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">${s[0]}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-[var(--foreground)] truncate">${escapeHtml(s[1])}</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">${typeLabel} • ${s[3]} آية</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${isBookmarked ? `<span class="text-[11px] px-1.5 py-0.5 rounded-full soft-gold text-[var(--gold)] font-bold">وقوف</span>` : ""}
+              ${isDone ? `<span class="text-xs font-bold text-[var(--success)]">✓</span>` : ""}
+            </div>
+          </button>`;
+        }).join("");
+      }
+
+      function updateQuranReaderDoneBtn() {
+        const btn = document.getElementById("btn-quran-toggle-done");
+        if (!btn || !activeSurahNum) return;
+        const done = getQuranProgress().completedSurahs.includes(activeSurahNum);
+        btn.textContent = done ? "تمت القراءة ✓ (إلغاء)" : "✓ تم قراءة السورة";
+        btn.className = done
+          ? "btn-press px-4 py-2 rounded-xl soft-success ring-success-soft text-[var(--success)] text-xs font-bold"
+          : "btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold";
+      }
+
+      async function openSurahReader(num, scrollToAyah) {
+        const meta = QURAN_SURAHS.find(s => s[0] === num);
+        if (!meta) return;
+        activeSurahNum = num;
+        renderQuranTab();
+
+        document.getElementById("quran-reader-title").textContent = meta[1];
+        document.getElementById("quran-reader-meta").textContent = `${meta[2] === "M" ? "مكية" : "مدنية"} • ${meta[3]} آية • سورة رقم ${meta[0]}`;
+        document.getElementById("quran-reader-bismillah").classList.toggle("hidden", num === 1 || num === 9);
+        document.getElementById("btn-quran-prev-surah").disabled = num <= 1;
+        document.getElementById("btn-quran-next-surah").disabled = num >= 114;
+
+        const loadingEl = document.getElementById("quran-reader-loading");
+        const errEl = document.getElementById("quran-reader-error");
+        const ayahsEl = document.getElementById("quran-reader-ayahs");
+        const cachePill = document.getElementById("quran-reader-cache-pill");
+        ayahsEl.innerHTML = "";
+        errEl.classList.add("hidden");
+        loadingEl.classList.remove("hidden");
+        ayahsEl.style.fontSize = `${getQuranProgress().fontSize}px`;
+
+        const cacheKey = `quran_surah_${num}`;
+        let ayahs = null;
+        try {
+          const cached = await idbGet(cacheKey);
+          if (cached) {
+            ayahs = JSON.parse(cached);
+            if (cachePill) cachePill.textContent = "محفوظة دون إنترنت ✓";
+          }
+        } catch (e) {}
+
+        if (!ayahs) {
+          try {
+            const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-simple`);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const payload = await res.json();
+            if (!payload || !payload.data || !Array.isArray(payload.data.ayahs)) throw new Error("Invalid data");
+            ayahs = payload.data.ayahs.map(a => ({ n: a.numberInSurah, t: String(a.text || "").replace(/^\uFEFF/, "") }));
+            idbSet(cacheKey, JSON.stringify(ayahs));
+            if (cachePill) cachePill.textContent = "حُفظت للقراءة دون إنترنت ✓";
+          } catch (e) {
+            loadingEl.classList.add("hidden");
+            errEl.classList.remove("hidden");
+            if (cachePill) cachePill.textContent = "غير محمّلة بعد";
+            return;
+          }
+        }
+
+        loadingEl.classList.add("hidden");
+        const qp = getQuranProgress();
+        const bmAyah = qp.bookmark && qp.bookmark.surah === num ? qp.bookmark.ayah : null;
+
+        ayahsEl.innerHTML = ayahs.map(a => {
+          let txt = a.t;
+          if (num !== 1 && num !== 9 && a.n === 1) {
+            txt = txt.replace(/^بِسْمِ\s+اللَّهِ\s+الرَّحْمَٰنِ\s+الرَّحِيمِ\s*/, "");
+          }
+          const isBm = bmAyah === a.n;
+          return `<span data-ayah-num="${a.n}" class="ayah-span ${isBm ? "ayah-bookmarked" : ""}">${escapeHtml(txt)}<span class="ayah-num-badge">${a.n}</span></span> `;
+        }).join("");
+
+        updateQuranReaderDoneBtn();
+        if (scrollToAyah) {
+          setTimeout(() => {
+            const target = ayahsEl.querySelector(`[data-ayah-num="${scrollToAyah}"]`);
+            if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 120);
+        } else {
+          const rv = document.getElementById("quran-reader-view");
+          if (rv && rv.scrollIntoView) rv.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      // Quran Event Listeners
+      document.getElementById("quran-search-input").addEventListener("input", (e) => {
+        quranSearchQuery = e.target.value;
+        renderQuranSurahGrid();
+      });
+      document.querySelectorAll(".qfilter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          quranFilter = btn.dataset.qfilter;
+          renderQuranTab();
+        });
+      });
+      document.getElementById("quran-surah-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-open-surah]");
+        if (!btn) return;
+        openSurahReader(parseInt(btn.dataset.openSurah, 10), null);
+      });
+      document.getElementById("btn-quran-resume").addEventListener("click", () => {
+        const qp = getQuranProgress();
+        if (qp.bookmark && qp.bookmark.surah) {
+          openSurahReader(qp.bookmark.surah, qp.bookmark.ayah);
+        } else {
+          openSurahReader(1, null);
+        }
+      });
+      document.getElementById("btn-quran-back").addEventListener("click", () => {
+        activeSurahNum = null;
+        renderQuranTab();
+      });
+      document.getElementById("btn-quran-retry").addEventListener("click", () => {
+        if (activeSurahNum) openSurahReader(activeSurahNum, null);
+      });
+      document.getElementById("btn-quran-prev-surah").addEventListener("click", () => {
+        if (activeSurahNum && activeSurahNum > 1) openSurahReader(activeSurahNum - 1, null);
+      });
+      document.getElementById("btn-quran-next-surah").addEventListener("click", () => {
+        if (activeSurahNum && activeSurahNum < 114) openSurahReader(activeSurahNum + 1, null);
+      });
+      document.getElementById("btn-quran-font-dec").addEventListener("click", () => {
+        const qp = getQuranProgress();
+        qp.fontSize = Math.max(16, qp.fontSize - 2);
+        document.getElementById("quran-reader-ayahs").style.fontSize = `${qp.fontSize}px`;
+        saveState();
+      });
+      document.getElementById("btn-quran-font-inc").addEventListener("click", () => {
+        const qp = getQuranProgress();
+        qp.fontSize = Math.min(36, qp.fontSize + 2);
+        document.getElementById("quran-reader-ayahs").style.fontSize = `${qp.fontSize}px`;
+        saveState();
+      });
+      document.getElementById("quran-reader-ayahs").addEventListener("click", (e) => {
+        const sp = e.target.closest("[data-ayah-num]");
+        if (!sp || !activeSurahNum) return;
+        const n = parseInt(sp.dataset.ayahNum, 10);
+        const meta = QURAN_SURAHS.find(s => s[0] === activeSurahNum);
+        const qp = getQuranProgress();
+        qp.bookmark = { surah: activeSurahNum, ayah: n, surahName: meta ? meta[1] : `سورة ${activeSurahNum}`, ts: Date.now() };
+        document.querySelectorAll(".ayah-bookmarked").forEach(el => el.classList.remove("ayah-bookmarked"));
+        sp.classList.add("ayah-bookmarked");
+        saveState();
+        renderQuranTab();
+        showToast(`تم حفظ علامة الوقف عند آية ${n}`);
+      });
+      document.getElementById("btn-quran-toggle-done").addEventListener("click", () => {
+        if (!activeSurahNum) return;
+        const qp = getQuranProgress();
+        const idx = qp.completedSurahs.indexOf(activeSurahNum);
+        if (idx >= 0) {
+          qp.completedSurahs.splice(idx, 1);
+          showToast("تم إلغاء تعليم السورة كمقروءة");
+        } else {
+          qp.completedSurahs.push(activeSurahNum);
+          if (qp.completedSurahs.length === 114) {
+            qp.khatmaCount += 1;
+            showToast("مبارك! أتممت ختمة كاملة للقرآن الكريم تقبّل الله منك");
+          } else {
+            showToast("تقبّل الله قراءتك — تم تسجيل السورة كمقروءة ✓");
+          }
+        }
+        saveState();
+        renderQuranTab();
+      });
+      document.getElementById("btn-quran-new-khatma").addEventListener("click", () => {
+        openConfirm(
+          "بدء ختمة جديدة؟",
+          "سيتم تصفير علامات قراءة السور للبدء بختمة جديدة (مع الاحتفاظ بعدد الختمات السابقة المكتملة).",
+          () => {
+            const qp = getQuranProgress();
+            qp.completedSurahs = [];
+            qp.bookmark = null;
+            saveState();
+            activeSurahNum = null;
+            renderQuranTab();
+            showToast("تمت تهيئة ختمة جديدة — بالتوفيق والبركة");
+          },
+          "بدء ختمة جديدة"
+        );
+      });
+      window.addEventListener("themechange", () => {
+        if (activeTab === "quran") renderQuranTab();
+      });
+
       // Boot
             syncThemeSwitchUI();
       syncAlarmSummary();
@@ -5653,6 +6514,7 @@
       renderAll();
       initSafetyLayer();
       initFirebase();
+      renderHijriTodayChip();
     })();
   </script>
 </body>
