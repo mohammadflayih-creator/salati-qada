@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="salati||صلاتي">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#0f4e3c"/>
+      <stop offset="65%" stop-color="#083024"/>
+      <stop offset="100%" stop-color="#051c15"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edd080"/>
+      <stop offset="55%" stop-color="#d4af5a"/>
+      <stop offset="100%" stop-color="#b5872a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M118 292 C118 228 160 202 190 198 C202 152 232 132 256 108 C280 132 310 152 322 198 C352 202 394 228 394 292" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Prayer rug perspective -->
+  <polygon points="150,334 260,296 368,334 258,376" fill="#0d4a38" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="150" y1="334" x2="136" y2="339" stroke="url(#gold)" stroke-width="4"/>
+  <line x1="368" y1="334" x2="382" y2="339" stroke="url(#gold)" stroke-width="4"/>
+  <!-- Minimalist kneeling person in dua -->
+  <path d="M250 188 C264 188 274 200 272 216 C270 228 262 236 252 236 C239 236 232 225 232 211 C232 198 240 188 250 188 Z" fill="url(#gold)"/>
+  <path d="M226 244 C242 238 262 240 274 252 L298 242 C304 239 310 245 306 252 L286 276 L296 308 C302 324 290 338 266 338 L224 338 C206 338 202 322 210 306 L218 266 C216 254 220 246 226 244 Z" fill="url(#gold)"/>
+  <circle cx="256" cy="66" r="8" fill="#edd080"/>
+</svg>
