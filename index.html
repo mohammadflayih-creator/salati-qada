@@ -807,6 +807,11 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mushaf-stage::-webkit-scrollbar {
+      display: none;
     }
 
     #mushaf-page-canvas {
@@ -861,13 +866,13 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      width: 1.46em;
-      height: 1.46em;
-      margin: 0 0.16em;
-      vertical-align: -0.22em;
-      font-family: "Amiri", "Tajawal", sans-serif;
-      font-size: 0.68em;
-      font-weight: 700;
+      width: 1.56em;
+      height: 1.56em;
+      margin: 0 0.14em;
+      vertical-align: -0.24em;
+      font-family: "Tajawal", "Amiri", sans-serif;
+      font-size: 0.62em;
+      font-weight: 800;
       line-height: 1;
       color: #034934;
       flex-shrink: 0;
@@ -883,7 +888,20 @@
     .ayah-marker span {
       position: relative;
       z-index: 1;
-      transform: translateY(-0.02em);
+      transform: translateY(0.02em);
+    }
+    .ayah-marker.marker-2d span {
+      font-size: 0.86em;
+      letter-spacing: -0.02em;
+    }
+    .ayah-marker.marker-3d {
+      width: 1.72em;
+      height: 1.72em;
+      vertical-align: -0.28em;
+    }
+    .ayah-marker.marker-3d span {
+      font-size: 0.72em;
+      letter-spacing: -0.05em;
     }
     .ayah-marker.marker-lg {
       width: 1.62em;
@@ -961,9 +979,13 @@
     .mushaf-illum-wing {
       height: 100%;
       width: auto;
+      max-width: 24vw;
       aspect-ratio: 112 / 96;
       flex-shrink: 0;
       display: block;
+    }
+    @media (min-width: 520px) {
+      .mushaf-illum-wing { max-width: 132px; }
     }
     .mushaf-illum-wing.left {
       transform: scaleX(-1);
@@ -976,8 +998,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6px 8px;
-      margin: 9px -6px;
+      padding: 4px 10px;
+      margin: 8px -6px;
       position: relative;
       z-index: 2;
       background: radial-gradient(ellipse at 50% 50%, #fffdf5 0%, #f8f0d8 100%);
@@ -1008,8 +1030,19 @@
       text-overflow: ellipsis;
     }
     .mushaf-illum-title.sub {
-      font-size: clamp(14.5px, 3.85vw, 22px);
-      line-height: 1.45;
+      font-size: clamp(17px, 4.5vw, 23px);
+      line-height: 1.38;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+    .mushaf-illum-title.sub-long {
+      font-size: clamp(13.5px, 3.65vw, 19px);
+      line-height: 1.32;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      text-wrap: balance;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-illum-title {
       color: #ffe899;
@@ -1182,7 +1215,7 @@
     #mushaf-ribbon-wrap {
       position: fixed;
       top: 0;
-      left: 22%;
+      left: 16%;
       z-index: 95;
       display: flex;
       flex-direction: column;
@@ -6998,9 +7031,10 @@
         return MUSHAF_MINI_WING_SVG.replace(/__SIDE__/g, side);
       }
       function buildIlluminatedBanner(text, isSub, uid) {
+        const cls = isSub === "long" ? " sub-long" : (isSub ? " sub" : "");
         return `<div class="mushaf-illum-banner">`
           + buildBannerWing("right", uid + "r")
-          + `<div class="mushaf-illum-cartouche"><div class="mushaf-illum-title${isSub ? " sub" : ""}">${escapeHtml(text)}</div></div>`
+          + `<div class="mushaf-illum-cartouche"><div class="mushaf-illum-title${cls}">${escapeHtml(text)}</div></div>`
           + buildBannerWing("left", uid + "l")
           + `</div>`;
       }
@@ -7017,7 +7051,8 @@
         return String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d.charCodeAt(0) - 48]);
       }
       function ayahMarkerHtml(num, isLarge) {
-        return `<span class="ayah-marker${isLarge ? " marker-lg" : ""}" aria-label="آية ${num}">`
+        const dCls = num >= 100 ? " marker-3d" : (num >= 10 ? " marker-2d" : "");
+        return `<span class="ayah-marker${isLarge ? " marker-lg" : ""}${dCls}" aria-label="آية ${num}">`
           + `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">`
           + `<polygon class="med-fill med-stroke" points="18,2 23,7 30,7 30,14 34,18 30,22 30,29 23,29 18,34 13,29 6,29 6,22 2,18 6,14 6,7 13,7" fill="#f6ebcb" stroke="#b8861e" stroke-width="1.6"/>`
           + `<circle class="med-inner" cx="18" cy="18" r="11.2" stroke="rgba(4,94,68,0.45)" stroke-width="0.9"/>`
@@ -7168,7 +7203,7 @@
             + `<div class="mushaf-opening-divider"></div>`
             + `<div class="mushaf-opening-verses">${verses}</div>`
             + `</div>`
-            + buildIlluminatedBanner("وَآيَاتُهَا مِائَتَانِ وَسِتٌّ وَثَمَانُونَ", true, "p2b")
+            + buildIlluminatedBanner("وَآيَاتُهَا مِائَتَانِ وَسِتٌّ وَثَمَانُونَ", "long", "p2b")
             + `</div>`;
         }
 
