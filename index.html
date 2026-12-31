@@ -735,6 +735,20 @@
         </div>
       </div>
 
+      <!-- Gentle Weekly Backup Reminder Banner (only for real non-demo data after 7+ days without backup) -->
+      <div id="backup-reminder-banner" class="hidden rounded-xl soft-gold ring-gold-soft px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--gold)] shrink-0" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span id="backup-reminder-text" class="text-[var(--foreground)]">لإبراء الذمة وحفظ تقدمك: يُنصح بأخذ نسخة احتياطية سريعة الآن.</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btn-reminder-backup-now" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">احفظ نسخة الآن</button>
+          <button type="button" id="btn-reminder-dismiss" class="btn-press px-2.5 py-1 rounded-lg card-surface text-[var(--foreground)] font-medium">لاحقاً</button>
+        </div>
+      </div>
+
       <!-- Navigation Tabs -->
       <nav aria-label="التنقل الرئيسي" class="nav-strip rounded-2xl p-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-tab="today" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
@@ -1214,28 +1228,77 @@
             </div>
           </div>
 
-          <!-- Backup Controls -->
-          <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-export" class="btn-press px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span>تصدير نسخة احتياطية</span>
-            </button>
-            <label class="btn-press cursor-pointer px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              <span>استيراد نسخة</span>
-              <input id="input-import" type="file" accept=".json,application/json" class="hidden" />
-            </label>
-            <button type="button" id="btn-reset-all" class="btn-press px-3.5 py-2 rounded-xl soft-error text-xs font-medium text-[var(--error)] mr-auto">تصفير جميع البيانات</button>
+          <!-- Data Safety, Dual Storage & Backups (Step 1) -->
+          <div id="data-safety-section" class="pt-3 border-t border-[var(--card-border)] space-y-3.5">
+            <div class="rounded-xl soft-gold ring-gold-soft p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">حماية البيانات وحفظ التقدم</div>
+                    <div id="safety-last-backup-label" class="text-[11px] text-[var(--muted-foreground)]">آخر نسخة احتياطية: لم تؤخذ بعد</div>
+                  </div>
+                </div>
+                <span id="safety-persist-pill" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--gold-border)] text-[11px] font-semibold text-[var(--foreground)]">حفظ مزدوج محلي</span>
+              </div>
+              <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                تُحفظ أعدادك حالياً داخل جهازك بنظام <strong class="text-[var(--foreground)]">حفظ مزدوج تلقائي (localStorage + IndexedDB)</strong> بدون سحابة بعد. لإبراء الذمة وحماية أرقامك من فقدان الهاتف أو مسح المتصفح، احفظ ملخص أرقامك في <strong>ملاحظاتك أو واتساب</strong> دورياً.
+              </p>
+            </div>
+
+            <!-- Human-Readable Backup (WhatsApp / Notes) + Restore Code -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" id="btn-backup-text" class="btn-press py-2.5 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span>نسخ ملخص أرقامي + كود الاستعادة</span>
+              </button>
+              <button type="button" id="btn-backup-whatsapp" class="btn-press py-2.5 px-3 rounded-xl soft-success ring-success-soft text-[var(--success)] text-xs font-bold flex items-center justify-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>إرسال نسخة لنفسي عبر واتساب</span>
+              </button>
+            </div>
+
+            <!-- File Backup + Restore Code + Reset -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-export" class="btn-press px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>تصدير ملف JSON</span>
+              </button>
+              <label class="btn-press cursor-pointer px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>استيراد ملف</span>
+                <input id="input-import" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button type="button" id="btn-open-restore-code" class="btn-press px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--gold-border)] text-xs font-semibold text-[var(--gold)]">استعادة من كود</button>
+              <button type="button" id="btn-reset-all" class="btn-press px-3 py-2 rounded-xl soft-error text-xs font-medium text-[var(--error)] mr-auto">تصفير البيانات</button>
+            </div>
+
+            <!-- Automatic Safety Snapshots -->
+            <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[var(--foreground)]">لقطات الأمان التلقائية (للاسترجاع الفوري)</span>
+                <span id="snapshots-count" class="text-[11px] tabular-nums text-[var(--muted-foreground)]">0 لقطة</span>
+              </div>
+              <div id="snapshots-list" class="space-y-1.5"></div>
+            </div>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">تُحفظ بياناتك محلياً في متصفحك تلقائياً دون الحاجة لإنترنت أو حساب.</p>
         </div>
       </section>
     </main>
@@ -1677,6 +1740,29 @@
     </div>
   </div>
 
+
+  <!-- Restore From Backup Code Modal -->
+  <div id="restore-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="restore-modal-title">
+    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="restore-modal-title" class="text-base font-bold text-[var(--foreground)]">استعادة البيانات من كود احتياطي</h3>
+          <p class="text-[11px] text-[var(--muted-foreground)]">الصق الرسالة التي حفظتها في واتساب/الملاحظات أو كود SALATI1</p>
+        </div>
+        <button type="button" data-close-modal="restore-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <textarea id="restore-code-input" rows="5" placeholder="الصق نص النسخة الاحتياطية بالكامل أو الكود الذي يبدأ بـ SALATI1: هنا..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 text-xs leading-relaxed text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+      <div id="restore-code-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
+      <p class="text-[11px] text-[var(--muted-foreground)]">سيأخذ التطبيق لقطة أمان تلقائية لحالتك الحالية قبل الاستعادة حتى لا تفقد شيئاً.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" data-close-modal="restore-modal" class="btn-press px-3.5 py-2 rounded-xl card-surface text-xs font-medium">إلغاء</button>
+        <button type="button" id="btn-confirm-restore-code" class="btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">استعادة الآن</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = "rafeeq_qada_v1";
@@ -1697,6 +1783,10 @@
       const ALARM_KEY = "rafeeq_alarm_v1";
       const ACCOUNTS_KEY = "rafeeq_accounts_v1";
       const SESSION_KEY = "rafeeq_session_v1";
+      const SNAPSHOTS_KEY = "salati_snapshots_v1";
+      const BACKUP_META_KEY = "salati_backup_meta_v1";
+      const IDB_NAME = "salati_qada_db_v1";
+      const IDB_STORE = "kv";
 
       const DAILY_MESSAGES = [
         {
@@ -1998,7 +2088,10 @@
 
       function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const json = JSON.stringify(state);
+          localStorage.setItem(STORAGE_KEY, json);
+          if (typeof idbSet === "function") idbSet(STORAGE_KEY, json);
+          if (typeof maybeTakeDailySnapshot === "function") maybeTakeDailySnapshot();
         } catch (e) {
           // Ignore storage quota / sandbox restrictions
         }
@@ -2324,6 +2417,7 @@
 
         // Demo banner
         document.getElementById("demo-banner").classList.toggle("hidden", !state.isDemo);
+        if (typeof updateBackupReminderBanner === "function") updateBackupReminderBanner();
 
         // Prayer Cards Grid
         const grid = document.getElementById("prayers-grid");
@@ -2513,6 +2607,7 @@
           showToast(replace ? "تم اعتماد أعدادك بنجاح" : "تمت إضافة الصلوات إلى رصيدك");
         };
 
+        if (replace) takeSafetySnapshot("قبل استبدال الأعداد من الحاسبة");
         if (replace && (getTotals().total > 0 && !state.isDemo)) {
           openConfirm(
             "استبدال الأرصدة الحالية؟",
@@ -2659,6 +2754,7 @@
 
       // LOG & SETTINGS
       function renderLog() {
+        if (typeof renderDataSafetyUI === "function") renderDataSafetyUI();
         renderActivityChart();
 
         // History List
@@ -3554,7 +3650,8 @@
           a.click();
           a.remove();
           URL.revokeObjectURL(url);
-          showToast("تم تصدير النسخة الاحتياطية");
+          markBackupDone("ملف JSON");
+          showToast("تم تصدير النسخة الاحتياطية وتحديث تاريخ الحفظ");
         } catch (err) {
           showToast("تعذر التصدير في هذا المتصفح");
         }
@@ -3589,9 +3686,11 @@
               parsed.activeCampaignId = parsed.campaigns.length ? parsed.campaigns[0].id : null;
             }
             if (typeof parsed.activeParticipantName !== "string") parsed.activeParticipantName = "";
+            takeSafetySnapshot("قبل استيراد ملف نسخة احتياطية");
             state = parsed;
             state.isDemo = false;
             saveState();
+            markBackupDone("استيراد ملف");
             simPace = Math.min(30, state.settings.dailyGoal);
             renderAll();
             showToast("تم استيراد النسخة الاحتياطية بنجاح");
@@ -3608,11 +3707,12 @@
           "تصفير البيانات الشخصية؟",
           "سيتم حذف أعداد وسجل صلواتك الشخصية نهائياً والبدء من الصفر (ستبقى الحملات الجماعية محفوظة).",
           () => {
+            takeSafetySnapshot("قبل تصفير البيانات الشخصية");
             state = buildEmptyState(state.settings, state.campaigns, state.activeCampaignId, state.activeParticipantName);
             saveState();
             renderAll();
             switchTab("today");
-            showToast("تم تصفير البيانات الشخصية");
+            showToast("تم تصفير البيانات الشخصية (يمكنك الاسترجاع من لقطات الأمان)");
           },
           "نعم، صفّر"
         );
@@ -3914,7 +4014,11 @@
       }
 
       function saveAlarmConfig() {
-        try { localStorage.setItem(ALARM_KEY, JSON.stringify(alarmConfig)); } catch (e) {}
+        try {
+          const json = JSON.stringify(alarmConfig);
+          localStorage.setItem(ALARM_KEY, json);
+          if (typeof idbSet === "function") idbSet(ALARM_KEY, json);
+        } catch (e) {}
       }
 
       function setSwitchState(btnId, checked) {
@@ -4495,7 +4599,11 @@
       }
 
       function saveAccounts(list) {
-        try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list)); } catch (e) {}
+        try {
+          const json = JSON.stringify(list);
+          localStorage.setItem(ACCOUNTS_KEY, json);
+          if (typeof idbSet === "function") idbSet(ACCOUNTS_KEY, json);
+        } catch (e) {}
       }
 
       function getCurrentAccount() {
@@ -4698,6 +4806,7 @@
         saveState();
         document.getElementById("auth-register-form").reset();
         closeModal("auth-modal");
+          closeModal("restore-modal");
         renderAccountUI();
         switchTab("campaigns");
         showToast(`أهلاً بك ${newAcc.name} — تم إنشاء الحساب بنجاح`);
@@ -4842,7 +4951,7 @@
       }
 
       // Allow tapping modal backdrop to close cleanly on mobile
-      ["daily-modal", "alarm-modal", "support-modal", "auth-modal", "edit-modal", "confirm-modal", "campaign-modal", "campaign-share-modal"].forEach(id => {
+      ["daily-modal", "alarm-modal", "support-modal", "auth-modal", "restore-modal", "edit-modal", "confirm-modal", "campaign-modal", "campaign-share-modal"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.addEventListener("click", (ev) => {
@@ -4851,8 +4960,410 @@
         }
       });
 
+      // ============================================================
+      // DATA SAFETY LAYER (Step 1: Dual Storage + Snapshots + Readable Backup)
+      // ============================================================
+      let idbPromise = null;
+
+      function openSafetyDb() {
+        if (idbPromise) return idbPromise;
+        if (typeof indexedDB === "undefined") return Promise.resolve(null);
+        idbPromise = new Promise((resolve) => {
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return idbPromise;
+      }
+
+      function idbSet(key, val) {
+        openSafetyDb().then(db => {
+          if (!db) return;
+          try {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(val, key);
+          } catch (e) {}
+        });
+      }
+
+      function idbGet(key) {
+        return openSafetyDb().then(db => {
+          if (!db) return null;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(IDB_STORE, "readonly");
+              const req = tx.objectStore(IDB_STORE).get(key);
+              req.onsuccess = () => resolve(req.result != null ? req.result : null);
+              req.onerror = () => resolve(null);
+            } catch (e) {
+              resolve(null);
+            }
+          });
+        });
+      }
+
+      function loadBackupMeta() {
+        try {
+          const raw = localStorage.getItem(BACKUP_META_KEY);
+          return raw ? JSON.parse(raw) : { lastBackupAt: 0, lastBackupType: "", dismissedReminderDate: "" };
+        } catch (e) {
+          return { lastBackupAt: 0, lastBackupType: "", dismissedReminderDate: "" };
+        }
+      }
+
+      function saveBackupMeta(meta) {
+        try {
+          const json = JSON.stringify(meta);
+          localStorage.setItem(BACKUP_META_KEY, json);
+          idbSet(BACKUP_META_KEY, json);
+        } catch (e) {}
+      }
+
+      function markBackupDone(kind) {
+        const meta = loadBackupMeta();
+        meta.lastBackupAt = Date.now();
+        meta.lastBackupType = kind || "نسخة احتياطية";
+        saveBackupMeta(meta);
+        renderDataSafetyUI();
+        updateBackupReminderBanner();
+      }
+
+      function loadSnapshots() {
+        try {
+          const raw = localStorage.getItem(SNAPSHOTS_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSnapshots(list) {
+        try {
+          const json = JSON.stringify(list);
+          localStorage.setItem(SNAPSHOTS_KEY, json);
+          idbSet(SNAPSHOTS_KEY, json);
+        } catch (e) {}
+      }
+
+      function takeSafetySnapshot(reason) {
+        try {
+          if (!state || state.isDemo) return;
+          const t = getTotals();
+          if (t.remaining === 0 && t.done === 0) return;
+          const list = loadSnapshots();
+          const snap = {
+            id: `snap_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            ts: Date.now(),
+            date: isoDate(),
+            reason: String(reason || "حفظ تلقائي"),
+            remaining: t.remaining,
+            done: t.done,
+            payload: JSON.parse(JSON.stringify(state))
+          };
+          list.unshift(snap);
+          saveSnapshots(list.slice(0, 5));
+          if (activeTab === "log") renderDataSafetyUI();
+        } catch (e) {}
+      }
+
+      function maybeTakeDailySnapshot() {
+        try {
+          if (!state || state.isDemo) return;
+          const t = getTotals();
+          if (t.remaining === 0 && t.done === 0) return;
+          const today = isoDate();
+          const list = loadSnapshots();
+          if (list.some(s => s.date === today && s.reason === "لقطة يومية تلقائية")) return;
+          takeSafetySnapshot("لقطة يومية تلقائية");
+        } catch (e) {}
+      }
+
+      function normalizeRestoredState(parsed) {
+        if (!parsed || !parsed.prayers || !parsed.settings) {
+          throw new Error("Invalid state");
+        }
+        BASE_PRAYERS.forEach(p => {
+          if (!parsed.prayers[p.key]) parsed.prayers[p.key] = { remaining: 0, done: 0 };
+          parsed.prayers[p.key].remaining = Math.max(0, Math.floor(Number(parsed.prayers[p.key].remaining) || 0));
+          parsed.prayers[p.key].done = Math.max(0, Math.floor(Number(parsed.prayers[p.key].done) || 0));
+        });
+        if (!Array.isArray(parsed.history)) parsed.history = [];
+        parsed.settings.dailyGoal = Math.max(1, Number(parsed.settings.dailyGoal) || 5);
+        if (!parsed.settings.fajrLabel) parsed.settings.fajrLabel = "الفجر";
+        if (!Array.isArray(parsed.campaigns)) {
+          parsed.campaigns = Array.isArray(state.campaigns) ? state.campaigns : [];
+        } else {
+          parsed.campaigns = parsed.campaigns
+            .map(normalizeCampaign)
+            .filter(c => c && !(c.id === "cmp_fatim_default" && c.entries.length === 0));
+        }
+        if (!parsed.activeCampaignId || !parsed.campaigns.some(c => c.id === parsed.activeCampaignId)) {
+          parsed.activeCampaignId = parsed.campaigns.length ? parsed.campaigns[0].id : null;
+        }
+        if (typeof parsed.activeParticipantName !== "string") parsed.activeParticipantName = "";
+        parsed.isDemo = false;
+        return parsed;
+      }
+
+      function encodeBackupCode(obj) {
+        const json = JSON.stringify({ v: 1, s: obj });
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return "SALATI1:" + btoa(bin);
+      }
+
+      function decodeBackupCode(rawText) {
+        const txt = String(rawText || "").trim();
+        const m = txt.match(/SALATI1:([A-Za-z0-9+/=]+)/);
+        if (m) {
+          const bin = atob(m[1]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const decoded = JSON.parse(new TextDecoder().decode(bytes));
+          return normalizeRestoredState(decoded.s ? decoded.s : decoded);
+        }
+        // Fallback: allow pasting full JSON backup directly
+        return normalizeRestoredState(JSON.parse(txt));
+      }
+
+      function buildHumanReadableBackup() {
+        const list = activePrayers();
+        const t = getTotals();
+        const code = encodeBackupCode({
+          settings: state.settings,
+          prayers: state.prayers,
+          history: state.history.slice(0, 60),
+          campaigns: state.campaigns,
+          activeCampaignId: state.activeCampaignId,
+          activeParticipantName: state.activeParticipantName
+        });
+        const lines = [
+          "🕌 نسخة احتياطية — salati||صلاتي",
+          `📅 التاريخ: ${formatArabicDate(new Date())}`,
+          `📊 الإجمالي المتبقي: ${t.remaining} صلاة | المنجز: ${t.done} صلاة`,
+          "━━━━━━━━━━━━━━━"
+        ];
+        list.forEach(p => {
+          const item = state.prayers[p.key];
+          lines.push(`• ${p.label}: متبقي ${item.remaining} — منجز ${item.done}`);
+        });
+        if (Array.isArray(state.campaigns) && state.campaigns.length > 0) {
+          lines.push(`━━━━━━━━━━━━━━━`);
+          lines.push(`🤝 الحملات المحفوظة: ${state.campaigns.length}`);
+        }
+        lines.push("━━━━━━━━━━━━━━━");
+        lines.push("كود الاستعادة التلقائية (انسخ هذه الرسالة كما هي في التطبيق لاسترجاع كل أرقامك):");
+        lines.push(code);
+        return lines.join("\n");
+      }
+
+      function updateBackupReminderBanner() {
+        const banner = document.getElementById("backup-reminder-banner");
+        const txt = document.getElementById("backup-reminder-text");
+        if (!banner) return;
+        if (state.isDemo) {
+          banner.classList.add("hidden");
+          return;
+        }
+        const t = getTotals();
+        if (t.remaining === 0 && t.done === 0) {
+          banner.classList.add("hidden");
+          return;
+        }
+        const meta = loadBackupMeta();
+        if (meta.dismissedReminderDate === isoDate()) {
+          banner.classList.add("hidden");
+          return;
+        }
+        const daysSince = meta.lastBackupAt ? Math.floor((Date.now() - meta.lastBackupAt) / 86400000) : 999;
+        if (daysSince >= 7) {
+          if (txt) {
+            txt.textContent = meta.lastBackupAt
+              ? `مرّ ${daysSince} يوماً على آخر نسخة احتياطية — احفظ أرقامك الآن لإبراء الذمة.`
+              : "لإبراء الذمة وحفظ تقدمك من الضياع: احفظ أول نسخة احتياطية في ملاحظاتك أو واتساب.";
+          }
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      function renderDataSafetyUI() {
+        const meta = loadBackupMeta();
+        const lastEl = document.getElementById("safety-last-backup-label");
+        if (lastEl) {
+          if (!meta.lastBackupAt) {
+            lastEl.textContent = "آخر نسخة احتياطية: لم تؤخذ بعد (يُنصح بأخذ نسخة الآن)";
+          } else {
+            const days = Math.floor((Date.now() - meta.lastBackupAt) / 86400000);
+            const ago = days === 0 ? "اليوم" : (days === 1 ? "أمس" : `قبل ${days} يوم`);
+            lastEl.textContent = `آخر نسخة احتياطية: ${ago} (${meta.lastBackupType || "نسخة"})`;
+          }
+        }
+
+        const list = loadSnapshots();
+        const cntEl = document.getElementById("snapshots-count");
+        const wrap = document.getElementById("snapshots-list");
+        if (cntEl) cntEl.textContent = `${list.length} لقطة`;
+        if (wrap) {
+          if (!list.length) {
+            wrap.innerHTML = `<div class="text-[11px] text-[var(--muted-foreground)] py-1">ستظهر هنا لقطات الاسترجاع التلقائية بمجرد تسجيل بياناتك الشخصية.</div>`;
+          } else {
+            wrap.innerHTML = list.map(s => `
+              <div class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]">
+                <div class="min-w-0">
+                  <div class="font-semibold text-[var(--foreground)] truncate">${escapeHtml(s.reason)}</div>
+                  <div class="text-[var(--muted-foreground)] tabular-nums">${formatShortArabicDate(s.date)} • متبقي ${s.remaining} / منجز ${s.done}</div>
+                </div>
+                <button type="button" data-restore-snap="${escapeHtml(s.id)}" class="btn-press px-2.5 py-1 rounded-lg soft-gold text-[var(--gold)] font-bold shrink-0">استرجاع</button>
+              </div>
+            `).join("");
+          }
+        }
+      }
+
+      async function initSafetyLayer() {
+        // 1. Request persistent browser storage so Safari/Chrome avoid auto-eviction
+        const pill = document.getElementById("safety-persist-pill");
+        if (navigator.storage && typeof navigator.storage.persist === "function") {
+          try {
+            let persisted = await navigator.storage.persisted();
+            if (!persisted) persisted = await navigator.storage.persist();
+            if (pill) {
+              if (persisted) {
+                pill.textContent = "حفظ محمي من المتصفح ✓";
+                pill.className = "px-2 py-0.5 rounded-full soft-success text-[var(--success)] border border-[var(--success)]/30 text-[11px] font-semibold";
+              } else {
+                pill.textContent = "حفظ مزدوج محلي";
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 2. If localStorage was wiped while IndexedDB survived, auto-restore!
+        try {
+          const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+          if (!hasLocal) {
+            const idbRaw = await idbGet(STORAGE_KEY);
+            if (idbRaw) {
+              const recovered = normalizeRestoredState(JSON.parse(idbRaw));
+              state = recovered;
+              localStorage.setItem(STORAGE_KEY, idbRaw);
+              renderAll();
+              showToast("تمت استعادة تقدمك تلقائياً من الذاكرة الاحتياطية ✓");
+            }
+          } else {
+            // Keep IndexedDB mirrored on startup
+            idbSet(STORAGE_KEY, localStorage.getItem(STORAGE_KEY));
+          }
+          const alarmLocal = localStorage.getItem(ALARM_KEY);
+          if (alarmLocal) idbSet(ALARM_KEY, alarmLocal);
+          const accLocal = localStorage.getItem(ACCOUNTS_KEY);
+          if (accLocal) idbSet(ACCOUNTS_KEY, accLocal);
+        } catch (e) {}
+
+        renderDataSafetyUI();
+        updateBackupReminderBanner();
+      }
+
+      // Safety UI event listeners
+      document.getElementById("btn-backup-text").addEventListener("click", () => {
+        try {
+          const msg = buildHumanReadableBackup();
+          copyText(msg, "تم نسخ ملخص أرقامك وكود الاستعادة — الصقه في ملاحظاتك أو واتساب");
+          markBackupDone("ملخص نصي + كود");
+        } catch (e) {
+          showToast("تعذر إنشاء النسخة النصية");
+        }
+      });
+
+      document.getElementById("btn-backup-whatsapp").addEventListener("click", () => {
+        try {
+          const msg = buildHumanReadableBackup();
+          markBackupDone("واتساب");
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+        } catch (e) {
+          showToast("تعذر فتح واتساب");
+        }
+      });
+
+      document.getElementById("btn-open-restore-code").addEventListener("click", () => {
+        document.getElementById("restore-code-error").classList.add("hidden");
+        document.getElementById("restore-code-input").value = "";
+        const modal = document.getElementById("restore-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+
+      document.getElementById("btn-confirm-restore-code").addEventListener("click", () => {
+        const raw = document.getElementById("restore-code-input").value;
+        const errBox = document.getElementById("restore-code-error");
+        errBox.classList.add("hidden");
+        try {
+          const restored = decodeBackupCode(raw);
+          takeSafetySnapshot("قبل الاستعادة من كود احتياطي");
+          state = restored;
+          saveState();
+          simPace = Math.min(30, state.settings.dailyGoal);
+          closeModal("restore-modal");
+          renderAll();
+          switchTab("today");
+          showToast("تمت استعادة جميع بياناتك بنجاح ✓");
+        } catch (e) {
+          errBox.textContent = "الكود غير صالح — يرجى لصق الرسالة كاملة مع السطر الذي يبدأ بـ SALATI1:";
+          errBox.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("snapshots-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-restore-snap]");
+        if (!btn) return;
+        const snap = loadSnapshots().find(s => s.id === btn.dataset.restoreSnap);
+        if (!snap || !snap.payload) return;
+        openConfirm(
+          "استرجاع لقطة الأمان؟",
+          `سيتم استرجاع حالة «${snap.reason}» بتاريخ ${formatShortArabicDate(snap.date)} (متبقي ${snap.remaining} / منجز ${snap.done}).`,
+          () => {
+            takeSafetySnapshot("قبل استرجاع لقطة أمان");
+            state = normalizeRestoredState(JSON.parse(JSON.stringify(snap.payload)));
+            saveState();
+            renderAll();
+            switchTab("today");
+            showToast("تم استرجاع لقطة الأمان بنجاح ✓");
+          },
+          "استرجاع"
+        );
+      });
+
+      document.getElementById("btn-reminder-backup-now").addEventListener("click", () => {
+        switchTab("log");
+        setTimeout(() => {
+          const el = document.getElementById("data-safety-section");
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      });
+
+      document.getElementById("btn-reminder-dismiss").addEventListener("click", () => {
+        const meta = loadBackupMeta();
+        meta.dismissedReminderDate = isoDate();
+        saveBackupMeta(meta);
+        document.getElementById("backup-reminder-banner").classList.add("hidden");
+      });
+
       // Boot
-      syncThemeSwitchUI();
+            syncThemeSwitchUI();
       syncAlarmSummary();
       renderAccountUI();
       dailyMsgIndex = getRotatedMessageIndex();
@@ -4860,6 +5371,7 @@
       switchTab("today");
       renderCalcModeUI();
       renderAll();
+      initSafetyLayer();
     })();
   </script>
 </body>
