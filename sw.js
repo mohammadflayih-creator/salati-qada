@@ -1,4 +1,4 @@
-const CACHE_NAME = "salati-qada-v2";
+const CACHE_NAME = "salati-qada-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
   // Network-first for HTML navigation so updates propagate cleanly while staying offline-safe
   if (req.mode === "navigate" || req.headers.get("accept")?.includes("text/html")) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));

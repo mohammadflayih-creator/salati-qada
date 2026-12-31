@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>salati||صلاتي — متتبع قضاء الصلوات الفائتة</title>
   <meta name="description" content="salati||صلاتي — تطبيق متكامل لتنظيم ومتابعة قضاء الصلوات الفائتة وحملات القضاء الجماعية، صدقة جارية لروح المرحومة الشابة فواطم ميثم صبيح — دار الفواطم للقرآن الكريم." />
   <meta name="theme-color" id="meta-theme-color" content="#0d523e" />
@@ -16,221 +16,6 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-
-  <!-- Alarm & Notifications Modal -->
-  <div id="alarm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alarm-modal-title">
-    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl soft-gold text-[var(--gold)] flex items-center justify-center shrink-0">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-            </svg>
-          </div>
-          <div>
-            <h3 id="alarm-modal-title" class="text-base font-bold text-[var(--foreground)]">المنبه والتنبيهات</h3>
-            <p class="text-[11px] text-[var(--muted-foreground)]">تذكير يومي لطيف للمواظبة على قضاء الصلوات</p>
-          </div>
-        </div>
-        <button type="button" data-close-modal="alarm-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="divide-y divide-[var(--card-border)]">
-        <div class="py-2.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-medium text-[var(--foreground)]">تفعيل التذكير اليومي</div>
-            <div class="text-xs text-[var(--muted-foreground)]">يعمل داخل التطبيق وبإشعار المتصفح عند السماح</div>
-          </div>
-          <button type="button" id="alarm-enabled" role="switch" aria-checked="false" class="btn-press w-11 h-6 rounded-full bg-[var(--border)] relative transition-colors shrink-0">
-            <span class="block w-4 h-4 rounded-full bg-[var(--background)] shadow-sm absolute top-1 transition-all" style="right: 4px;"></span>
-          </button>
-        </div>
-
-        <div class="py-3 space-y-2.5">
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">وقت التذكير</span>
-            <input id="alarm-time" type="time" value="20:30" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-base font-bold tabular-nums text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-          <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <button type="button" data-alarm-preset="05:30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد الفجر</button>
-            <button type="button" data-alarm-preset="13:00" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد الظهر</button>
-            <button type="button" data-alarm-preset="16:30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد العصر</button>
-            <button type="button" data-alarm-preset="19:00" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد المغرب</button>
-            <button type="button" data-alarm-preset="21:30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">قبل النوم</button>
-          </div>
-        </div>
-
-        <div class="py-3 space-y-2">
-          <span class="text-xs font-medium text-[var(--muted-foreground)]">أيام التكرار</span>
-          <div id="alarm-days-wrap" class="grid grid-cols-7 gap-1 text-[11px]">
-            <button type="button" data-alarm-day="6" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">س</button>
-            <button type="button" data-alarm-day="0" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ح</button>
-            <button type="button" data-alarm-day="1" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ن</button>
-            <button type="button" data-alarm-day="2" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ث</button>
-            <button type="button" data-alarm-day="3" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ر</button>
-            <button type="button" data-alarm-day="4" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">خ</button>
-            <button type="button" data-alarm-day="5" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ج</button>
-          </div>
-        </div>
-
-        <div class="py-3 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-medium text-[var(--foreground)]">نغمة صوتية هادئة</div>
-            <div class="text-xs text-[var(--muted-foreground)]">نغمة لطيفة تُولَّد محلياً دون إنترنت</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" id="btn-alarm-test-sound" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">تجربة الصوت</button>
-            <button type="button" id="alarm-sound" role="switch" aria-checked="true" class="btn-press w-11 h-6 rounded-full bg-[var(--primary)] relative transition-colors shrink-0">
-              <span class="block w-4 h-4 rounded-full bg-[var(--background)] shadow-sm absolute top-1 transition-all" style="right: 24px;"></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="py-3 space-y-2">
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">نص رسالة التذكير</span>
-            <input id="alarm-message" type="text" maxlength="120" value="حان وقت قضاء ما تيسّر من صلواتك — قليل دائم خير من كثير منقطع." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-        </div>
-
-        <div class="py-3 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <span class="font-medium text-[var(--foreground)]">حالة إشعارات المتصفح</span>
-            <span id="alarm-perm-status" class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-semibold text-[var(--muted-foreground)]">بانتظار الإذن</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" id="btn-alarm-req-perm" class="btn-press flex-1 min-w-[130px] py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]">السماح بالإشعارات</button>
-            <button type="button" id="btn-alarm-test-notif" class="btn-press flex-1 min-w-[130px] py-2 rounded-xl soft-gold text-[var(--gold)] text-xs font-semibold">إرسال إشعار تجريبي</button>
-          </div>
-          <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">ملاحظة: في متصفحات الهواتف، قد لا تعمل المنبهات في الخلفية عند إغلاق التطبيق بالكامل؛ لذلك ننصح بتثبيته على الشاشة الرئيسية أو ضبط منبه الهاتف أيضاً عند الحاجة.</p>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-1">
-        <button type="button" data-close-modal="alarm-modal" class="btn-press px-3.5 py-2 rounded-xl card-surface text-xs font-medium">إغلاق</button>
-        <button type="button" id="btn-save-alarm" class="btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">حفظ إعدادات المنبه</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Support & Contact Modal -->
-  <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="support-modal-title">
-    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl soft-primary text-[var(--primary)] flex items-center justify-center shrink-0">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
-              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
-            </svg>
-          </div>
-          <div>
-            <h3 id="support-modal-title" class="text-base font-bold text-[var(--foreground)]">الدعم والتواصل</h3>
-            <p id="support-org-name" class="text-[11px] font-semibold gold-text">دار الفواطم للقرآن الكريم</p>
-          </div>
-        </div>
-        <button type="button" data-close-modal="support-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="rounded-xl soft-gold ring-gold-soft p-3.5 text-xs leading-relaxed text-[var(--foreground)] space-y-1">
-        <div class="font-bold gold-text">صدقة جارية</div>
-        <p>هذا التطبيق صدقة جارية لروح المرحومة الشابة <strong>فواطم ميثم صبيح</strong>، نسألكم قراءة سورة الفاتحة والدعاء لها بالرحمة والمغفرة. لأي اقتراح أو ملاحظة تقنية يسعدنا تواصلكم عبر القنوات أدناه.</p>
-      </div>
-
-      <div id="support-channels-list" class="grid grid-cols-1 gap-2"></div>
-
-      <div class="pt-2 border-t border-[var(--card-border)] space-y-2.5">
-        <div class="text-xs font-semibold text-[var(--foreground)]">تثبيت التطبيق على الهاتف (PWA)</div>
-        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 text-[11px] text-[var(--muted-foreground)] space-y-1.5 leading-relaxed">
-          <div><strong class="text-[var(--foreground)]">آيفون (Safari):</strong> اضغط زر المشاركة (↑) ثم اختر «إضافة إلى الشاشة الرئيسية».</div>
-          <div><strong class="text-[var(--foreground)]">أندرويد (Chrome):</strong> اضغط قائمة (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="btn-install-pwa-support" class="hidden btn-press flex-1 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">تثبيت التطبيق الآن</button>
-          <button type="button" id="btn-copy-app-url" class="btn-press flex-1 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">نسخ رابط التطبيق</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Auth / Account Modal -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h3 id="auth-modal-title" class="text-base font-bold text-[var(--foreground)]">الحساب الشخصي</h3>
-          <p class="text-[11px] text-[var(--muted-foreground)]">للمشاركة في حملات القضاء الجماعية وحفظ اسمك تلقائياً</p>
-        </div>
-        <button type="button" data-close-modal="auth-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Signed-out Forms Container -->
-      <div id="auth-forms-container" class="space-y-4">
-        <div class="grid grid-cols-2 rounded-xl bg-[var(--content)] border border-[var(--border)] p-1 text-xs font-semibold">
-          <button type="button" data-auth-tab="register" class="auth-tab-btn btn-press py-2 rounded-lg">إنشاء حساب جديد</button>
-          <button type="button" data-auth-tab="login" class="auth-tab-btn btn-press py-2 rounded-lg">تسجيل الدخول</button>
-        </div>
-
-        <!-- Register Form -->
-        <form id="auth-register-form" class="space-y-3" novalidate>
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">الاسم الكامل</span>
-            <input id="auth-reg-name" type="text" maxlength="60" placeholder="مثال: فاطمة علي" autocomplete="name" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">رقم الهاتف أو البريد الإلكتروني</span>
-            <input id="auth-reg-contact" type="text" maxlength="80" placeholder="07XXXXXXXXX أو name@example.com" autocomplete="username" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور أو رمز PIN (4 خانات فأكثر)</span>
-            <input id="auth-reg-password" type="password" minlength="4" maxlength="64" placeholder="••••••••" autocomplete="new-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-          <div id="auth-reg-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
-          <button type="submit" id="btn-auth-register" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">إنشاء الحساب والدخول للحملات</button>
-        </form>
-
-        <!-- Login Form -->
-        <form id="auth-login-form" class="hidden space-y-3" novalidate>
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">رقم الهاتف أو البريد الإلكتروني</span>
-            <input id="auth-login-contact" type="text" maxlength="80" placeholder="07XXXXXXXXX أو name@example.com" autocomplete="username" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-          <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور أو رمز PIN</span>
-            <input id="auth-login-password" type="password" maxlength="64" placeholder="••••••••" autocomplete="current-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </label>
-          <div id="auth-login-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
-          <button type="submit" id="btn-auth-login" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">دخول</button>
-        </form>
-
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed text-center">تُحفظ الحسابات محلياً على هذا الجهاز حالياً (مع تشفير كلمة المرور)، والتطبيق جاهز لربطه لاحقاً بقاعدة بيانات سحابية مثل Firebase أو Supabase لمزامنة الحسابات بين الأجهزة.</p>
-      </div>
-
-      <!-- Signed-in Profile View -->
-      <div id="auth-profile-view" class="hidden space-y-4">
-        <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 flex items-center gap-3">
-          <div id="profile-avatar" class="w-12 h-12 rounded-2xl soft-primary text-[var(--primary)] text-lg font-bold flex items-center justify-center shrink-0">؟</div>
-          <div class="min-w-0 flex-1">
-            <div id="profile-name" class="text-base font-bold text-[var(--foreground)] truncate">—</div>
-            <div id="profile-contact" class="text-xs text-[var(--muted-foreground)] truncate">—</div>
-            <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full soft-success text-[var(--success)] text-[11px] font-medium">حساب نشط على هذا الجهاز</div>
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2">
-          <button type="button" id="btn-auth-go-campaigns" class="btn-press flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">الانتقال إلى الحملات</button>
-          <button type="button" id="btn-auth-logout" class="btn-press px-4 py-2.5 rounded-xl soft-error text-[var(--error)] text-xs sm:text-sm font-semibold">تسجيل الخروج</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script>
     (function () {
@@ -330,6 +115,13 @@
       --splash-bg: radial-gradient(circle at 50% 42%, rgba(212, 175, 90, 0.16), transparent 52%), linear-gradient(165deg, #0b3328 0%, #071e17 58%, #051611 100%);
       --modal-backdrop: rgba(0, 0, 0, 0.56);
       color-scheme: dark;
+    }
+
+    /* Instant hide guard before Tailwind runtime parses (prevents iOS Safari modal flash) */
+    [role="dialog"].hidden,
+    .modal-backdrop.hidden,
+    .tab-panel.hidden {
+      display: none !important;
     }
 
     body {
@@ -605,7 +397,7 @@
     </div>
   </div>
 
-  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16 space-y-4 sm:space-y-5">
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16 space-y-4 sm:space-y-5" style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(4rem, env(safe-area-inset-bottom));">
 
     <!-- Header -->
     <header class="flex flex-col gap-3">
@@ -1370,6 +1162,221 @@
         </div>
         <textarea id="cmp-merge-input" rows="3" placeholder="الصق كود المزامنة الوارد من أحد المشاركين هنا..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
         <button type="button" id="btn-merge-sync" class="btn-press w-full py-2 rounded-xl soft-success text-[var(--success)] text-xs font-semibold">دمج المشاركات في الحملة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alarm & Notifications Modal -->
+  <div id="alarm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="alarm-modal-title">
+    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl soft-gold text-[var(--gold)] flex items-center justify-center shrink-0">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="alarm-modal-title" class="text-base font-bold text-[var(--foreground)]">المنبه والتنبيهات</h3>
+            <p class="text-[11px] text-[var(--muted-foreground)]">تذكير يومي لطيف للمواظبة على قضاء الصلوات</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="alarm-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="divide-y divide-[var(--card-border)]">
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-medium text-[var(--foreground)]">تفعيل التذكير اليومي</div>
+            <div class="text-xs text-[var(--muted-foreground)]">يعمل داخل التطبيق وبإشعار المتصفح عند السماح</div>
+          </div>
+          <button type="button" id="alarm-enabled" role="switch" aria-checked="false" class="btn-press w-11 h-6 rounded-full bg-[var(--border)] relative transition-colors shrink-0">
+            <span class="block w-4 h-4 rounded-full bg-[var(--background)] shadow-sm absolute top-1 transition-all" style="right: 4px;"></span>
+          </button>
+        </div>
+
+        <div class="py-3 space-y-2.5">
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">وقت التذكير</span>
+            <input id="alarm-time" type="time" value="20:30" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-base font-bold tabular-nums text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" data-alarm-preset="05:30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد الفجر</button>
+            <button type="button" data-alarm-preset="13:00" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد الظهر</button>
+            <button type="button" data-alarm-preset="16:30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد العصر</button>
+            <button type="button" data-alarm-preset="19:00" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">بعد المغرب</button>
+            <button type="button" data-alarm-preset="21:30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)]">قبل النوم</button>
+          </div>
+        </div>
+
+        <div class="py-3 space-y-2">
+          <span class="text-xs font-medium text-[var(--muted-foreground)]">أيام التكرار</span>
+          <div id="alarm-days-wrap" class="grid grid-cols-7 gap-1 text-[11px]">
+            <button type="button" data-alarm-day="6" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">س</button>
+            <button type="button" data-alarm-day="0" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ح</button>
+            <button type="button" data-alarm-day="1" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ن</button>
+            <button type="button" data-alarm-day="2" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ث</button>
+            <button type="button" data-alarm-day="3" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ر</button>
+            <button type="button" data-alarm-day="4" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">خ</button>
+            <button type="button" data-alarm-day="5" class="alarm-day-btn btn-press py-1.5 rounded-lg border font-medium">ج</button>
+          </div>
+        </div>
+
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-medium text-[var(--foreground)]">نغمة صوتية هادئة</div>
+            <div class="text-xs text-[var(--muted-foreground)]">نغمة لطيفة تُولَّد محلياً دون إنترنت</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-alarm-test-sound" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">تجربة الصوت</button>
+            <button type="button" id="alarm-sound" role="switch" aria-checked="true" class="btn-press w-11 h-6 rounded-full bg-[var(--primary)] relative transition-colors shrink-0">
+              <span class="block w-4 h-4 rounded-full bg-[var(--background)] shadow-sm absolute top-1 transition-all" style="right: 24px;"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="py-3 space-y-2">
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">نص رسالة التذكير</span>
+            <input id="alarm-message" type="text" maxlength="120" value="حان وقت قضاء ما تيسّر من صلواتك — قليل دائم خير من كثير منقطع." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+        </div>
+
+        <div class="py-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-[var(--foreground)]">حالة إشعارات المتصفح</span>
+            <span id="alarm-perm-status" class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-semibold text-[var(--muted-foreground)]">بانتظار الإذن</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-alarm-req-perm" class="btn-press flex-1 min-w-[130px] py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]">السماح بالإشعارات</button>
+            <button type="button" id="btn-alarm-test-notif" class="btn-press flex-1 min-w-[130px] py-2 rounded-xl soft-gold text-[var(--gold)] text-xs font-semibold">إرسال إشعار تجريبي</button>
+          </div>
+          <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">ملاحظة: في متصفحات الهواتف، قد لا تعمل المنبهات في الخلفية عند إغلاق التطبيق بالكامل؛ لذلك ننصح بتثبيته على الشاشة الرئيسية أو ضبط منبه الهاتف أيضاً عند الحاجة.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" data-close-modal="alarm-modal" class="btn-press px-3.5 py-2 rounded-xl card-surface text-xs font-medium">إغلاق</button>
+        <button type="button" id="btn-save-alarm" class="btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">حفظ إعدادات المنبه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support & Contact Modal -->
+  <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="support-modal-title">
+    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl soft-primary text-[var(--primary)] flex items-center justify-center shrink-0">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="support-modal-title" class="text-base font-bold text-[var(--foreground)]">الدعم والتواصل</h3>
+            <p id="support-org-name" class="text-[11px] font-semibold gold-text">دار الفواطم للقرآن الكريم</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="support-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="rounded-xl soft-gold ring-gold-soft p-3.5 text-xs leading-relaxed text-[var(--foreground)] space-y-1">
+        <div class="font-bold gold-text">صدقة جارية</div>
+        <p>هذا التطبيق صدقة جارية لروح المرحومة الشابة <strong>فواطم ميثم صبيح</strong>، نسألكم قراءة سورة الفاتحة والدعاء لها بالرحمة والمغفرة. لأي اقتراح أو ملاحظة تقنية يسعدنا تواصلكم عبر القنوات أدناه.</p>
+      </div>
+
+      <div id="support-channels-list" class="grid grid-cols-1 gap-2"></div>
+
+      <div class="pt-2 border-t border-[var(--card-border)] space-y-2.5">
+        <div class="text-xs font-semibold text-[var(--foreground)]">تثبيت التطبيق على الهاتف (PWA)</div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 text-[11px] text-[var(--muted-foreground)] space-y-1.5 leading-relaxed">
+          <div><strong class="text-[var(--foreground)]">آيفون (Safari):</strong> اضغط زر المشاركة (↑) ثم اختر «إضافة إلى الشاشة الرئيسية».</div>
+          <div><strong class="text-[var(--foreground)]">أندرويد (Chrome):</strong> اضغط قائمة (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-install-pwa-support" class="hidden btn-press flex-1 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">تثبيت التطبيق الآن</button>
+          <button type="button" id="btn-copy-app-url" class="btn-press flex-1 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">نسخ رابط التطبيق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth / Account Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="auth-modal-title" class="text-base font-bold text-[var(--foreground)]">الحساب الشخصي</h3>
+          <p class="text-[11px] text-[var(--muted-foreground)]">للمشاركة في حملات القضاء الجماعية وحفظ اسمك تلقائياً</p>
+        </div>
+        <button type="button" data-close-modal="auth-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Signed-out Forms Container -->
+      <div id="auth-forms-container" class="space-y-4">
+        <div class="grid grid-cols-2 rounded-xl bg-[var(--content)] border border-[var(--border)] p-1 text-xs font-semibold">
+          <button type="button" data-auth-tab="register" class="auth-tab-btn btn-press py-2 rounded-lg">إنشاء حساب جديد</button>
+          <button type="button" data-auth-tab="login" class="auth-tab-btn btn-press py-2 rounded-lg">تسجيل الدخول</button>
+        </div>
+
+        <!-- Register Form -->
+        <form id="auth-register-form" class="space-y-3" novalidate>
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">الاسم الكامل</span>
+            <input id="auth-reg-name" type="text" maxlength="60" placeholder="مثال: فاطمة علي" autocomplete="name" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">رقم الهاتف أو البريد الإلكتروني</span>
+            <input id="auth-reg-contact" type="text" maxlength="80" placeholder="07XXXXXXXXX أو name@example.com" autocomplete="username" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور أو رمز PIN (4 خانات فأكثر)</span>
+            <input id="auth-reg-password" type="password" minlength="4" maxlength="64" placeholder="••••••••" autocomplete="new-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <div id="auth-reg-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
+          <button type="submit" id="btn-auth-register" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">إنشاء الحساب والدخول للحملات</button>
+        </form>
+
+        <!-- Login Form -->
+        <form id="auth-login-form" class="hidden space-y-3" novalidate>
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">رقم الهاتف أو البريد الإلكتروني</span>
+            <input id="auth-login-contact" type="text" maxlength="80" placeholder="07XXXXXXXXX أو name@example.com" autocomplete="username" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور أو رمز PIN</span>
+            <input id="auth-login-password" type="password" maxlength="64" placeholder="••••••••" autocomplete="current-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <div id="auth-login-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
+          <button type="submit" id="btn-auth-login" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">دخول</button>
+        </form>
+
+        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed text-center">تُحفظ الحسابات محلياً على هذا الجهاز حالياً (مع تشفير كلمة المرور)، والتطبيق جاهز لربطه لاحقاً بقاعدة بيانات سحابية مثل Firebase أو Supabase لمزامنة الحسابات بين الأجهزة.</p>
+      </div>
+
+      <!-- Signed-in Profile View -->
+      <div id="auth-profile-view" class="hidden space-y-4">
+        <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 flex items-center gap-3">
+          <div id="profile-avatar" class="w-12 h-12 rounded-2xl soft-primary text-[var(--primary)] text-lg font-bold flex items-center justify-center shrink-0">؟</div>
+          <div class="min-w-0 flex-1">
+            <div id="profile-name" class="text-base font-bold text-[var(--foreground)] truncate">—</div>
+            <div id="profile-contact" class="text-xs text-[var(--muted-foreground)] truncate">—</div>
+            <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full soft-success text-[var(--success)] text-[11px] font-medium">حساب نشط على هذا الجهاز</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" id="btn-auth-go-campaigns" class="btn-press flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">الانتقال إلى الحملات</button>
+          <button type="button" id="btn-auth-logout" class="btn-press px-4 py-2.5 rounded-xl soft-error text-[var(--error)] text-xs sm:text-sm font-semibold">تسجيل الخروج</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4215,7 +4222,7 @@
         if (activeTab === "log") renderLog();
       });
 
-      // Splash Screen (no auto-blocking modal so rotating verse banner shines immediately)
+      // Splash Screen + Automatic Rotating Verse / Hadith Popup on Open
       let splashDismissed = false;
       function dismissSplash() {
         if (splashDismissed) return;
@@ -4223,8 +4230,9 @@
         const splash = document.getElementById("splash-screen");
         if (splash) {
           splash.classList.add("splash-hide");
-          setTimeout(() => { splash.style.display = "none"; }, 600);
+          setTimeout(() => { splash.style.display = "none"; }, 550);
         }
+        setTimeout(() => openDailyModal(true), 360);
       }
 
       const splashEl = document.getElementById("splash-screen");
@@ -4232,6 +4240,16 @@
         splashEl.addEventListener("click", dismissSplash);
         setTimeout(dismissSplash, 2200);
       }
+
+      // Allow tapping modal backdrop to close cleanly on mobile
+      ["daily-modal", "alarm-modal", "support-modal", "auth-modal", "edit-modal", "confirm-modal", "campaign-modal", "campaign-share-modal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", (ev) => {
+            if (ev.target === el) closeModal(id);
+          });
+        }
+      });
 
       // Boot
       syncThemeSwitchUI();
