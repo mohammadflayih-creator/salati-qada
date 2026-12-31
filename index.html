@@ -413,6 +413,15 @@
       animation: pulseDone 0.28s ease-out;
     }
 
+    /* Prevent iOS Safari auto-zoom when tapping search/page/form inputs */
+    @media (max-width: 639px) {
+      input,
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
     /* Hide scrollbar cleanly for horizontal tab strip on narrow screens */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -709,19 +718,40 @@
         #041c15;
     }
 
-    /* Full edge-to-edge frame (no bulky double border eating horizontal space!) */
+    /* Delicate slim ornamental Islamic frame around every page (preserves reading width!) */
     .mushaf-frame {
       flex: 1;
       min-height: 0;
-      width: 100%;
+      width: calc(100% - 12px);
+      margin: 4px 6px;
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      background: transparent;
-      border: none;
-      outline: none;
-      border-radius: 0;
+      background: rgba(255, 253, 246, 0.55);
+      border: 1.5px solid rgba(184, 137, 36, 0.72);
+      outline: 1px solid rgba(4, 110, 80, 0.24);
+      outline-offset: -4px;
+      border-radius: 10px;
+      box-shadow: inset 0 0 18px rgba(184, 137, 36, 0.08);
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-frame {
+      background: rgba(3, 26, 19, 0.55);
+      border-color: rgba(245, 197, 66, 0.56);
+      outline-color: rgba(245, 197, 66, 0.18);
+    }
+    .mushaf-corner-orn {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      color: #c28e1e;
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-corner-orn {
+      color: #f5d36d;
+      opacity: 0.62;
     }
 
     /* Subtle always-visible minimal micro-header when chrome is hidden */
@@ -729,7 +759,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: max(4px, env(safe-area-inset-top)) 14px 2px;
+      padding: max(5px, env(safe-area-inset-top)) 28px 3px;
       font-size: 11px;
       font-weight: 700;
       color: rgba(4, 110, 80, 0.72);
@@ -752,41 +782,52 @@
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 0;
+      padding: 4px 2px;
       touch-action: pan-y;
     }
 
-    /* Exact margin compensation measured from files.quran.app PNGs (left 7.8% / right 6.5% blank!) */
+    /* Balanced readable margins on all regular pages (3–604): zero words hugging or clipped at edge! */
     .mushaf-page-img {
-      width: 111.5%;
-      max-width: none;
+      width: 100%;
+      max-width: 100%;
       height: auto;
-      min-height: 92%;
-      margin-left: -6.3%;
-      margin-right: -5.2%;
+      max-height: 100%;
+      margin: 0 auto;
       object-fit: contain;
       display: block;
       pointer-events: none;
       will-change: transform, opacity;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-    /* Opening ornamental pages 1 & 2 have tighter baked margins (5.0% / 5.6%) */
+    /* Pages 1 & 2 PNGs have ink only in the top half (y: 6..814 / 1656) — crop empty bottom half & center gracefully! */
     .mushaf-page-img.mushaf-opening-page {
-      width: 104%;
-      margin-left: -1.8%;
-      margin-right: -2.2%;
-      min-height: 0;
-      max-height: 100%;
+      width: 96%;
+      max-width: 96%;
+      height: auto;
+      max-height: 92%;
+      aspect-ratio: 1024 / 835;
+      object-fit: cover;
+      object-position: top center;
+      margin: auto;
     }
     /* On wider desktop/tablet screens keep page neatly proportioned & centered */
     @media (min-width: 640px) {
-      .mushaf-page-img,
-      .mushaf-page-img.mushaf-opening-page {
+      .mushaf-page-img {
         width: auto;
         max-width: 100%;
         height: 100%;
         min-height: 0;
         margin: 0 auto;
+      }
+      .mushaf-page-img.mushaf-opening-page {
+        width: auto;
+        height: auto;
+        max-width: 92%;
+        max-height: 88%;
+        aspect-ratio: 1024 / 835;
+        object-fit: cover;
+        object-position: top center;
+        margin: auto;
       }
     }
 
@@ -829,7 +870,7 @@
     #mushaf-ribbon-wrap {
       position: fixed;
       top: 0;
-      left: 20%;
+      left: 22%;
       z-index: 95;
       display: flex;
       flex-direction: column;
@@ -2233,6 +2274,19 @@
   <div id="mushaf-fullscreen" class="hidden" role="dialog" aria-modal="true" aria-label="المصحف الشريف">
     <div class="mushaf-paper">
       <div class="mushaf-frame">
+        <!-- Delicate Islamic Golden Corner Ornaments -->
+        <svg class="mushaf-corner-orn" style="top:3px;right:3px;" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M27 3H9C5.5 3 3 5.5 3 9v18"/><path d="M23 7H11a4 4 0 0 0-4 4v12"/><circle cx="7" cy="7" r="2" fill="currentColor"/>
+        </svg>
+        <svg class="mushaf-corner-orn" style="top:3px;left:3px;transform:scaleX(-1);" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M27 3H9C5.5 3 3 5.5 3 9v18"/><path d="M23 7H11a4 4 0 0 0-4 4v12"/><circle cx="7" cy="7" r="2" fill="currentColor"/>
+        </svg>
+        <svg class="mushaf-corner-orn" style="bottom:3px;right:3px;transform:scaleY(-1);" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M27 3H9C5.5 3 3 5.5 3 9v18"/><path d="M23 7H11a4 4 0 0 0-4 4v12"/><circle cx="7" cy="7" r="2" fill="currentColor"/>
+        </svg>
+        <svg class="mushaf-corner-orn" style="bottom:3px;left:3px;transform:scale(-1,-1);" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M27 3H9C5.5 3 3 5.5 3 9v18"/><path d="M23 7H11a4 4 0 0 0-4 4v12"/><circle cx="7" cy="7" r="2" fill="currentColor"/>
+        </svg>
         <!-- Authentic Running Header -->
         <div class="mushaf-running-hdr">
           <span id="mushaf-hdr-surah">سُورَةُ ٱلْفَاتِحَةِ</span>
@@ -2332,14 +2386,14 @@
 
         <div class="p-3 space-y-2.5 border-b border-[var(--card-border)] shrink-0">
           <div class="flex items-center gap-2">
-            <input id="mushaf-jump-page" type="number" min="1" max="604" placeholder="رقم الصفحة (1 - 604)" class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-1.5 text-xs font-bold tabular-nums text-[var(--foreground)]" />
+            <input id="mushaf-jump-page" type="number" min="1" max="604" inputmode="numeric" placeholder="رقم الصفحة (1 - 604)" class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-base sm:text-xs font-bold tabular-nums text-[var(--foreground)]" />
             <button type="button" id="btn-mushaf-jump-go" class="btn-press px-3.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">انتقال</button>
           </div>
           <div class="grid grid-cols-2 rounded-xl bg-[var(--content)] border border-[var(--border)] p-0.5 text-xs font-bold">
             <button type="button" data-mdrawer-tab="surahs" class="mdrawer-tab-btn btn-press py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">السور (114)</button>
             <button type="button" data-mdrawer-tab="juzs" class="mdrawer-tab-btn btn-press py-1.5 rounded-lg text-[var(--muted-foreground)]">الأجزاء (30)</button>
           </div>
-          <input id="mushaf-drawer-search" type="search" placeholder="ابحث عن سورة..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)]" />
+          <input id="mushaf-drawer-search" type="search" placeholder="ابحث عن سورة..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-base sm:text-xs text-[var(--foreground)]" />
         </div>
 
         <div id="mushaf-drawer-list" class="flex-1 overflow-y-auto p-3 grid grid-cols-1 gap-1.5"></div>
