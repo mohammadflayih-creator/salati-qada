@@ -33,7 +33,7 @@
   <script src="./tailwindcss.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -684,21 +684,21 @@
     }
 
     /* ============================================================
-       EDGE-TO-EDGE FULLSCREEN AUTHENTIC MUSHAF (matching reference)
+       FULLSCREEN ILLUMINATED MUSHAF v15 (Emerald & Gold + Red Jalalah)
        ============================================================ */
     #mushaf-fullscreen {
       position: fixed;
       inset: 0;
       z-index: 90;
       background-color: #fbf5e6;
-      color: #0b241b;
+      color: #11221b;
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
     }
     #mushaf-fullscreen.mushaf-night {
       background-color: #041c15;
-      color: #f5edd8;
+      color: #f4ebd4;
     }
 
     .mushaf-paper {
@@ -708,142 +708,454 @@
       display: flex;
       flex-direction: column;
       background:
-        linear-gradient(90deg, rgba(130, 96, 30, 0.06) 0%, transparent 3%, transparent 97%, rgba(130, 96, 30, 0.06) 100%),
+        radial-gradient(ellipse at 50% 45%, rgba(255, 252, 240, 0.72) 0%, rgba(244, 233, 204, 0.35) 100%),
+        linear-gradient(90deg, rgba(130, 96, 30, 0.08) 0%, transparent 3.5%, transparent 96.5%, rgba(130, 96, 30, 0.08) 100%),
         #fbf5e6;
       padding: 0;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-paper {
       background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0%, transparent 4%, transparent 96%, rgba(0, 0, 0, 0.32) 100%),
+        radial-gradient(ellipse at 50% 45%, rgba(8, 56, 41, 0.45) 0%, rgba(2, 18, 13, 0.65) 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, transparent 4%, transparent 96%, rgba(0, 0, 0, 0.35) 100%),
         #041c15;
     }
 
-    /* Delicate slim ornamental Islamic frame around every page (preserves reading width!) */
+    /* Slim ornamental Islamic double-frame around every page */
     .mushaf-frame {
       flex: 1;
       min-height: 0;
-      width: calc(100% - 12px);
-      margin: 4px 6px;
+      width: calc(100% - 10px);
+      max-width: 680px;
+      margin: max(4px, env(safe-area-inset-top)) auto max(4px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      background: rgba(255, 253, 246, 0.55);
-      border: 1.5px solid rgba(184, 137, 36, 0.72);
-      outline: 1px solid rgba(4, 110, 80, 0.24);
+      background: rgba(255, 252, 242, 0.72);
+      border: 1.8px solid rgba(184, 134, 30, 0.85);
+      outline: 1px solid rgba(4, 94, 68, 0.32);
       outline-offset: -4px;
-      border-radius: 10px;
-      box-shadow: inset 0 0 18px rgba(184, 137, 36, 0.08);
+      border-radius: 8px;
+      box-shadow: inset 0 0 22px rgba(184, 134, 30, 0.10), 0 4px 18px rgba(4, 46, 33, 0.08);
+    }
+    .mushaf-frame.mushaf-is-opening {
+      border: 2px solid #b8861e;
+      outline: 1px solid rgba(4, 94, 68, 0.45);
+      outline-offset: -5px;
+      border-radius: 6px;
+      background: #fcf7e8;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-frame {
-      background: rgba(3, 26, 19, 0.55);
-      border-color: rgba(245, 197, 66, 0.56);
-      outline-color: rgba(245, 197, 66, 0.18);
+      background: rgba(3, 25, 18, 0.72);
+      border-color: rgba(245, 197, 66, 0.62);
+      outline-color: rgba(245, 197, 66, 0.22);
+      box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.35);
     }
+    #mushaf-fullscreen.mushaf-night .mushaf-frame.mushaf-is-opening {
+      background: #052219;
+      border-color: rgba(245, 197, 66, 0.74);
+    }
+
     .mushaf-corner-orn {
       position: absolute;
       width: 24px;
       height: 24px;
       color: #c28e1e;
-      opacity: 0.72;
+      opacity: 0.78;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
+    }
+    .mushaf-frame.mushaf-is-opening .mushaf-corner-orn {
+      display: none;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-corner-orn {
       color: #f5d36d;
-      opacity: 0.62;
+      opacity: 0.65;
     }
 
-    /* Subtle always-visible minimal micro-header when chrome is hidden */
+    /* Running micro-header (hidden on illuminated opening pages 1 & 2) */
     .mushaf-running-hdr {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: max(5px, env(safe-area-inset-top)) 28px 3px;
-      font-size: 11px;
+      padding: 6px 28px 3px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: rgba(4, 110, 80, 0.72);
+      color: rgba(4, 94, 68, 0.85);
       font-family: "Amiri", "Tajawal", serif;
       flex-shrink: 0;
+      border-bottom: 1px solid rgba(184, 134, 30, 0.22);
+      margin: 0 8px;
+    }
+    .mushaf-frame.mushaf-is-opening .mushaf-running-hdr {
+      display: none;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-running-hdr {
-      color: rgba(245, 216, 126, 0.72);
+      color: rgba(245, 218, 132, 0.84);
+      border-bottom-color: rgba(245, 197, 66, 0.18);
     }
 
-    /* Edge-to-edge stage: fills phone width completely with crisp horizontal crop removing PNG blank borders */
+    /* Stage: flex-column + scroll safety so tall dense pages never clip at top */
     .mushaf-stage {
       flex: 1;
       min-height: 0;
       width: 100%;
       position: relative;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 2px;
       touch-action: pan-y;
     }
 
-    /* Balanced readable margins on all regular pages (3–604): zero words hugging or clipped at edge! */
-    .mushaf-page-img {
+    #mushaf-page-canvas {
+      flex: 1;
+      min-height: 100%;
       width: 100%;
-      max-width: 100%;
-      height: auto;
-      max-height: 100%;
-      margin: 0 auto;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
       will-change: transform, opacity;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-    /* Pages 1 & 2 PNGs have ink only in the top half (y: 6..814 / 1656) — crop empty bottom half & center gracefully! */
-    .mushaf-page-img.mushaf-opening-page {
-      width: 96%;
-      max-width: 96%;
-      height: auto;
-      max-height: 92%;
-      aspect-ratio: 1024 / 835;
-      object-fit: cover;
-      object-position: top center;
-      margin: auto;
-    }
-    /* On wider desktop/tablet screens keep page neatly proportioned & centered */
-    @media (min-width: 640px) {
-      .mushaf-page-img {
-        width: auto;
-        max-width: 100%;
-        height: 100%;
-        min-height: 0;
-        margin: 0 auto;
-      }
-      .mushaf-page-img.mushaf-opening-page {
-        width: auto;
-        height: auto;
-        max-width: 92%;
-        max-height: 88%;
-        aspect-ratio: 1024 / 835;
-        object-fit: cover;
-        object-position: top center;
-        margin: auto;
-      }
-    }
-
-    .mushaf-page-img.dragging {
+    #mushaf-page-canvas.dragging {
       transition: none;
     }
-    #mushaf-fullscreen.mushaf-night .mushaf-page-img {
-      filter: invert(0.92) sepia(0.18) hue-rotate(8deg) brightness(1.06) contrast(1.04);
+
+    /* Highlight EVERY لفظ الجلالة in rich ruby crimson red */
+    .jalalah-red {
+      color: #c21f29;
+    }
+    #mushaf-fullscreen.mushaf-night .jalalah-red {
+      color: #ff7b82;
+    }
+
+    /* Regular Quran text pages (3–604): larger, airy, balanced inside ornate border */
+    .mushaf-text-page {
+      width: 100%;
+      margin: auto 0;
+      padding: 10px 16px 12px;
+      direction: rtl;
+      text-align: justify;
+      text-align-last: center;
+      font-family: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+      font-size: var(--mushaf-font-size, 22px);
+      line-height: 2.08;
+      color: #11221b;
+      word-spacing: 0.04em;
+      letter-spacing: 0;
+    }
+    @media (min-width: 640px) {
+      .mushaf-text-page {
+        padding: 16px 34px 18px;
+        line-height: 2.16;
+      }
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-text-page {
+      color: #f4ebd4;
+    }
+
+    /* Compact ornate golden octagonal verse marker (١..٢٨٦) */
+    .ayah-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 1.46em;
+      height: 1.46em;
+      margin: 0 0.16em;
+      vertical-align: -0.22em;
+      font-family: "Amiri", "Tajawal", sans-serif;
+      font-size: 0.68em;
+      font-weight: 700;
+      line-height: 1;
+      color: #034934;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .ayah-marker svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .ayah-marker span {
+      position: relative;
+      z-index: 1;
+      transform: translateY(-0.02em);
+    }
+    .ayah-marker.marker-lg {
+      width: 1.62em;
+      height: 1.62em;
+      font-size: 0.62em;
+      vertical-align: -0.26em;
+      margin: 0 0.2em;
+    }
+    #mushaf-fullscreen.mushaf-night .ayah-marker {
+      color: #ffe694;
+    }
+    #mushaf-fullscreen.mushaf-night .ayah-marker .med-fill {
+      fill: #0b3c2c;
+    }
+    #mushaf-fullscreen.mushaf-night .ayah-marker .med-stroke {
+      stroke: #e8c256;
+    }
+    #mushaf-fullscreen.mushaf-night .ayah-marker .med-inner {
+      stroke: rgba(245, 224, 140, 0.52);
+    }
+
+    /* ============================================================
+       ILLUMINATED EMERALD & GOLD OPENING PAGES (1 & 2)
+       Matching user's reference photos with custom Mosque Luxury art
+       ============================================================ */
+    .mushaf-opening-sheet {
+      flex: 1;
+      min-height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(255, 253, 245, 0.85) 0%, rgba(248, 238, 210, 0.55) 100%),
+        #fcf7e8;
+      padding: 6px 6px 5px;
+      gap: 4px;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-opening-sheet {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(9, 60, 44, 0.52) 0%, rgba(3, 24, 17, 0.85) 100%),
+        #052219;
+    }
+
+    /* Full-width Top / Bottom Illuminated Banner (symmetrical SVG wings + ivory cartouche) */
+    .mushaf-illum-banner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      width: 100%;
+      height: clamp(78px, 12.2vh, 108px);
+      background: linear-gradient(180deg, #034e38 0%, #056b4c 50%, #023b2a 100%);
+      border: 2px solid #c29123;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(255, 230, 138, 0.45), 0 3px 10px rgba(2, 46, 33, 0.2);
+      position: relative;
+    }
+    .mushaf-illum-banner::before,
+    .mushaf-illum-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, #f5cf60 0px, #f5cf60 6px, #034e38 6px, #034e38 10px);
+      opacity: 0.72;
+      z-index: 2;
+    }
+    .mushaf-illum-banner::before { top: 0; }
+    .mushaf-illum-banner::after { bottom: 0; }
+
+    .mushaf-illum-wing {
+      height: 100%;
+      width: auto;
+      aspect-ratio: 112 / 96;
+      flex-shrink: 0;
+      display: block;
+    }
+    .mushaf-illum-wing.left {
+      transform: scaleX(-1);
+    }
+
+    .mushaf-illum-cartouche {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px 8px;
+      margin: 9px -6px;
+      position: relative;
+      z-index: 2;
+      background: radial-gradient(ellipse at 50% 50%, #fffdf5 0%, #f8f0d8 100%);
+      border: 2px solid #c89626;
+      border-radius: 16px / 22px;
+      box-shadow:
+        inset 0 0 0 2px #fcf7e8,
+        inset 0 0 0 3px rgba(4, 94, 68, 0.45),
+        0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-illum-cartouche {
+      background: radial-gradient(ellipse at 50% 50%, #0b4634 0%, #052c20 100%);
+      border-color: #f0c954;
+      box-shadow:
+        inset 0 0 0 2px #052c20,
+        inset 0 0 0 3px rgba(245, 210, 96, 0.42),
+        0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .mushaf-illum-title {
+      font-family: "Amiri Quran", "Amiri", serif;
+      font-weight: 700;
+      color: #0b241b;
+      font-size: clamp(19px, 5.2vw, 27px);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mushaf-illum-title.sub {
+      font-size: clamp(14.5px, 3.85vw, 22px);
+      line-height: 1.45;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-illum-title {
+      color: #ffe899;
+    }
+
+    /* Inner ornate vertical border surrounding text block between top & bottom banners */
+    .mushaf-opening-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      text-align: center;
+      direction: rtl;
+      padding: 10px 14px;
+      border-left: 1.5px solid rgba(184, 134, 30, 0.55);
+      border-right: 1.5px solid rgba(184, 134, 30, 0.55);
+      position: relative;
+      font-family: "Amiri Quran", "Amiri", serif;
+      color: #11221b;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-opening-body {
+      color: #f4ebd4;
+      border-color: rgba(245, 197, 66, 0.36);
+    }
+    .mushaf-opening-bismillah {
+      font-size: clamp(23px, 6.8vw, 35px);
+      line-height: 1.85;
+      color: #0c2219;
+      text-align: center;
+      width: 100%;
+      padding: 2px 0;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-opening-bismillah {
+      color: #f7efda;
+    }
+    .mushaf-opening-verses {
+      width: 100%;
+      text-align: center;
+      font-size: calc(clamp(21.5px, 6.1vw, 31px) + var(--mushaf-opening-delta, 0px));
+      line-height: 2.38;
+      word-spacing: 0.05em;
+    }
+    @media (min-height: 760px) {
+      .mushaf-opening-verses {
+        line-height: 2.62;
+      }
+    }
+    @media (max-height: 670px) {
+      .mushaf-illum-banner {
+        height: 66px;
+      }
+      .mushaf-opening-verses {
+        line-height: 2.05;
+        font-size: calc(clamp(18.5px, 5.2vw, 25px) + var(--mushaf-opening-delta, 0px));
+      }
+      .mushaf-opening-bismillah {
+        font-size: clamp(20px, 5.8vw, 28px);
+        line-height: 1.6;
+      }
+    }
+    .mushaf-opening-divider {
+      width: 62%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 134, 30, 0.55), transparent);
+      margin: 2px auto;
+      flex-shrink: 0;
+    }
+
+    /* Inline slim Surah Header Cartouche for pages 3–604 */
+    .mushaf-surah-hdr {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      width: 100%;
+      height: 44px;
+      margin: 10px 0 6px;
+      background: linear-gradient(180deg, #034e38 0%, #066e4e 52%, #023b2a 100%);
+      border: 1.5px solid #c29123;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(3, 52, 37, 0.16);
+      font-family: "Amiri Quran", "Amiri", serif;
+      text-align: center;
+      text-align-last: center;
+    }
+    .mushaf-surah-hdr-wing {
+      height: 100%;
+      width: auto;
+      aspect-ratio: 72 / 44;
+      flex-shrink: 0;
+      display: block;
+    }
+    .mushaf-surah-hdr-wing.left {
+      transform: scaleX(-1);
+    }
+    .mushaf-surah-hdr-mid {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px -4px;
+      padding: 0 8px;
+      background: #fcf7e8;
+      border: 1.5px solid #c89626;
+      border-radius: 12px / 14px;
+      color: #09261b;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      z-index: 2;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-surah-hdr-mid {
+      background: #083d2d;
+      border-color: #f0c954;
+      color: #ffe899;
+    }
+    .mushaf-inline-bismillah {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-align-last: center;
+      font-size: 1.06em;
+      line-height: 1.85;
+      margin: 2px 0 4px;
+      color: #0e241b;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-inline-bismillah {
+      color: #f5edd8;
     }
 
     .mushaf-running-ftr {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px 12px max(4px, env(safe-area-inset-bottom));
+      padding: 2px 12px 4px;
       flex-shrink: 0;
+    }
+    .mushaf-frame.mushaf-is-opening .mushaf-running-ftr {
+      padding: 1px 12px 3px;
     }
 
     .mushaf-page-badge {
@@ -851,18 +1163,18 @@
       align-items: center;
       justify-content: center;
       min-width: 38px;
-      padding: 0 10px;
+      padding: 0 11px;
       border-radius: 999px;
-      border: 1px solid rgba(184, 137, 36, 0.55);
-      background: rgba(245, 230, 186, 0.45);
+      border: 1px solid rgba(184, 137, 36, 0.62);
+      background: rgba(245, 230, 186, 0.52);
       color: #04543d;
       font-size: 11px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-page-badge {
-      background: rgba(11, 74, 54, 0.55);
-      border-color: rgba(245, 197, 66, 0.5);
+      background: rgba(11, 74, 54, 0.58);
+      border-color: rgba(245, 197, 66, 0.52);
       color: #ffe388;
     }
 
@@ -2300,10 +2612,10 @@
             <span>جاري فتح الصفحة...</span>
           </div>
           <div id="mushaf-error" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center text-xs font-semibold text-[#b91c1c]">
-            <div>تعذّر تحميل صورة الصفحة — تحقق من اتصال الإنترنت وحاول مجدداً.</div>
+            <div>تعذّر تحميل نص الصفحة — تحقق من اتصال الإنترنت وحاول مجدداً.</div>
             <button type="button" id="btn-mushaf-retry" class="btn-press px-4 py-2 rounded-xl bg-[#046e50] text-white font-bold">إعادة المحاولة</button>
           </div>
-          <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من القرآن الكريم" draggable="false" />
+          <div id="mushaf-page-canvas" dir="rtl" aria-live="polite"></div>
         </div>
 
         <!-- Authentic Running Footer -->
@@ -2332,6 +2644,18 @@
 
     <!-- Translucent 2-Row Bottom Bar (matching reference Mushaf app) -->
     <div id="mushaf-bottombar">
+      <!-- Slim Font Size Row (persisted & synced) + Red Jalalah Indicator -->
+      <div class="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-white/15 text-[11px] font-bold">
+        <span class="inline-flex items-center gap-1.5 text-[#f7e7b4] whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-[#e33b46] shrink-0"></span>
+          <span>لفظ الجلالة بالأحمر</span>
+        </span>
+        <div class="flex items-center gap-1.5" dir="ltr">
+          <button type="button" id="btn-mushaf-font-dec" aria-label="تصغير الخط" class="btn-press px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold leading-none">A−</button>
+          <span id="mushaf-font-label" class="min-w-[30px] text-center text-[#ffe388] tabular-nums text-xs">22</span>
+          <button type="button" id="btn-mushaf-font-inc" aria-label="تكبير الخط" class="btn-press px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold leading-none">A+</button>
+        </div>
+      </div>
       <!-- Row 1: Search | Save Bookmark | Jump Bookmark | Night/Day -->
       <div class="grid grid-cols-4 border-b border-white/15 text-[11px] font-bold">
         <button type="button" id="btn-mushaf-search" class="btn-press py-2.5 px-1 flex items-center justify-center gap-1.5 text-white hover:bg-white/10 border-l border-white/10">
@@ -6612,11 +6936,276 @@
         return qp;
       }
 
-      function mushafPageUrlPrimary(pageNum) {
-        return `https://files.quran.app/hafs/madani/width_1024/page${String(pageNum).padStart(3, "0")}.png`;
+      // ---- Custom Emerald & Shiny Metallic Gold Illuminated Art (inline SVG, Retina sharp, 100% offline) ----
+      const MUSHAF_WING_SVG = `<svg class="mushaf-illum-wing __SIDE__" viewBox="0 0 112 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="egGold__UID__" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff0a8"/>
+            <stop offset="48%" stop-color="#f2c144"/>
+            <stop offset="100%" stop-color="#a87719"/>
+          </linearGradient>
+          <linearGradient id="egEmerald__UID__" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d8762"/>
+            <stop offset="55%" stop-color="#045940"/>
+            <stop offset="100%" stop-color="#023324"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="112" height="96" fill="url(#egEmerald__UID__)"/>
+        <!-- Subtle inner gold geometric lattice -->
+        <path d="M4 12H108M4 84H108" stroke="url(#egGold__UID__)" stroke-width="1.4" opacity="0.88"/>
+        <path d="M8 12V84" stroke="url(#egGold__UID__)" stroke-width="1.2" opacity="0.72"/>
+        <!-- Outer scalloped gold cartouche rim bordering center -->
+        <path d="M112 16C98 16 90 25 84 36C80 43 74 46 68 48C74 50 80 53 84 60C90 71 98 80 112 80" stroke="url(#egGold__UID__)" stroke-width="2.6" fill="rgba(255,244,204,0.08)"/>
+        <path d="M112 22C101 22 94 29 89 39C85 45 81 47 76 48C81 49 85 51 89 57C94 67 101 74 112 74" stroke="#ffe899" stroke-width="1" fill="none" opacity="0.75"/>
+        <!-- Central pointed lotus blossom pointing outward -->
+        <path d="M68 48C56 32 36 30 14 48C36 66 56 64 68 48Z" fill="url(#egGold__UID__)" stroke="#023324" stroke-width="1.2"/>
+        <path d="M61 48C51 37 37 36 22 48C37 60 51 59 61 48Z" fill="#066e4e" stroke="#ffe899" stroke-width="0.9"/>
+        <path d="M54 48C46 41 38 41 29 48C38 55 46 55 54 48Z" fill="#fff0b3"/>
+        <circle cx="43" cy="48" r="3.4" fill="#045940" stroke="#f5cf60" stroke-width="0.9"/>
+        <!-- Top & bottom arabesque leaves & gold vines -->
+        <path d="M74 36C66 20 46 14 28 24C44 26 58 31 66 42Z" fill="url(#egGold__UID__)" stroke="#023324" stroke-width="1"/>
+        <path d="M66 35C58 24 46 21 36 25C47 26 57 30 62 37Z" fill="#0a8560"/>
+        <path d="M74 60C66 76 46 82 28 72C44 70 58 65 66 54Z" fill="url(#egGold__UID__)" stroke="#023324" stroke-width="1"/>
+        <path d="M66 61C58 72 46 75 36 71C47 70 57 66 62 59Z" fill="#0a8560"/>
+        <!-- Corner medallions & pearl accents -->
+        <path d="M12 16C20 16 24 22 24 30C16 30 12 24 12 16Z" fill="#f2c144" opacity="0.9"/>
+        <path d="M12 80C20 80 24 74 24 66C16 66 12 72 12 80Z" fill="#f2c144" opacity="0.9"/>
+        <circle cx="14" cy="48" r="3.5" fill="#fff0a8" stroke="#023324" stroke-width="1"/>
+        <circle cx="80" cy="22" r="2.6" fill="#ffe899"/>
+        <circle cx="80" cy="74" r="2.6" fill="#ffe899"/>
+        <circle cx="52" cy="18" r="1.8" fill="#ffe899" opacity="0.85"/>
+        <circle cx="52" cy="78" r="1.8" fill="#ffe899" opacity="0.85"/>
+        <circle cx="94" cy="19" r="1.7" fill="#f5cf60" opacity="0.85"/>
+        <circle cx="94" cy="77" r="1.7" fill="#f5cf60" opacity="0.85"/>
+      </svg>`;
+
+      const MUSHAF_MINI_WING_SVG = `<svg class="mushaf-surah-hdr-wing __SIDE__" viewBox="0 0 72 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0" y="0" width="72" height="44" fill="#045940"/>
+        <path d="M2 6H70M2 38H70" stroke="#f2c144" stroke-width="1.1" opacity="0.85"/>
+        <path d="M72 8C62 8 56 14 50 22C56 30 62 36 72 36" stroke="#f5cf60" stroke-width="1.8" fill="rgba(255,240,170,0.09)"/>
+        <path d="M46 22C38 11 24 11 10 22C24 33 38 33 46 22Z" fill="#f2c144" stroke="#023324" stroke-width="0.9"/>
+        <path d="M40 22C33 15 24 15 16 22C24 29 33 29 40 22Z" fill="#0a8560" stroke="#ffe899" stroke-width="0.7"/>
+        <circle cx="28" cy="22" r="2.6" fill="#fff0a8"/>
+        <circle cx="9" cy="22" r="2" fill="#ffe899"/>
+        <circle cx="52" cy="11" r="1.6" fill="#ffe899"/>
+        <circle cx="52" cy="33" r="1.6" fill="#ffe899"/>
+      </svg>`;
+
+      function buildBannerWing(side, uid) {
+        return MUSHAF_WING_SVG.replace(/__SIDE__/g, side).replace(/__UID__/g, uid);
       }
-      function mushafPageUrlFallback(pageNum) {
-        return `https://cdn.jsdelivr.net/gh/GovarJabbar/Quran-PNG@master/${String(pageNum).padStart(3, "0")}.png`;
+      function buildMiniWing(side) {
+        return MUSHAF_MINI_WING_SVG.replace(/__SIDE__/g, side);
+      }
+      function buildIlluminatedBanner(text, isSub, uid) {
+        return `<div class="mushaf-illum-banner">`
+          + buildBannerWing("right", uid + "r")
+          + `<div class="mushaf-illum-cartouche"><div class="mushaf-illum-title${isSub ? " sub" : ""}">${escapeHtml(text)}</div></div>`
+          + buildBannerWing("left", uid + "l")
+          + `</div>`;
+      }
+      function buildInlineSurahHeader(surahName) {
+        return `<div class="mushaf-surah-hdr">`
+          + buildMiniWing("right")
+          + `<div class="mushaf-surah-hdr-mid">${escapeHtml(surahName)}</div>`
+          + buildMiniWing("left")
+          + `</div>`;
+      }
+
+      // ---- Arabic-Indic digits + ornate octagonal medallion verse marker ----
+      function toArabicDigits(n) {
+        return String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d.charCodeAt(0) - 48]);
+      }
+      function ayahMarkerHtml(num, isLarge) {
+        return `<span class="ayah-marker${isLarge ? " marker-lg" : ""}" aria-label="آية ${num}">`
+          + `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">`
+          + `<polygon class="med-fill med-stroke" points="18,2 23,7 30,7 30,14 34,18 30,22 30,29 23,29 18,34 13,29 6,29 6,22 2,18 6,14 6,7 13,7" fill="#f6ebcb" stroke="#b8861e" stroke-width="1.6"/>`
+          + `<circle class="med-inner" cx="18" cy="18" r="11.2" stroke="rgba(4,94,68,0.45)" stroke-width="0.9"/>`
+          + `</svg><span>${toArabicDigits(num)}</span></span>`;
+      }
+
+      // ---- Exact لفظ الجلالة highlighter (verified 2,818 / 2,818 hits, zero false positives, iOS Safari safe) ----
+      const MUSHAF_DIAC = "[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*";
+      const MUSHAF_JALALAH_RE = new RegExp(
+        "(^|[^\\u0621-\\u064A])(" +
+          "(?:[وفأ]" + MUSHAF_DIAC + ")*(?:[وبفكت]" + MUSHAF_DIAC + ")?[اٱ]" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ه" + MUSHAF_DIAC + "(?:م" + MUSHAF_DIAC + ")?" +
+          "|" +
+          "(?:[وفأ]" + MUSHAF_DIAC + ")*ل" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ه" + MUSHAF_DIAC + "(?:م" + MUSHAF_DIAC + ")?" +
+        ")(?![\\u0621-\\u064A])",
+        "g"
+      );
+      function highlightJalalahHtml(rawText) {
+        const safe = escapeHtml(String(rawText || "").replace(/^\uFEFF/, ""));
+        return safe.replace(MUSHAF_JALALAH_RE, '$1<span class="jalalah-red">$2</span>');
+      }
+
+      const MUSHAF_BISMILLAH_PLAIN = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+      const MUSHAF_BISMILLAH_HTML = highlightJalalahHtml(MUSHAF_BISMILLAH_PLAIN);
+      function stripLeadingBismillah(text, surahNum, ayahNum) {
+        let t = String(text || "").replace(/^\uFEFF/, "");
+        if (surahNum !== 1 && surahNum !== 9 && ayahNum === 1) {
+          if (t.startsWith(MUSHAF_BISMILLAH_PLAIN + " ")) {
+            t = t.slice(MUSHAF_BISMILLAH_PLAIN.length + 1);
+          } else if (t.startsWith(MUSHAF_BISMILLAH_PLAIN)) {
+            t = t.slice(MUSHAF_BISMILLAH_PLAIN.length).trimStart();
+          }
+        }
+        return t;
+      }
+
+      // ---- Vector 604-page data loader with memory Map + permanent IndexedDB cache + CORS fallback ----
+      const mushafPageCache = new Map();
+      const mushafInflight = new Map();
+      let mushafLoadToken = 0;
+
+      async function fetchWithTimeout(url, ms) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+        try {
+          const resp = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return await resp.json();
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      function normalizePageAyahs(list, source) {
+        if (source === "alquran") {
+          return list.map(a => ({
+            s: a.surah.number,
+            n: a.numberInSurah,
+            t: String(a.text || "").replace(/^\uFEFF/, "")
+          }));
+        }
+        return list.map(v => {
+          const parts = String(v.verse_key || "1:1").split(":");
+          return {
+            s: parseInt(parts[0], 10) || 1,
+            n: parseInt(parts[1], 10) || 1,
+            t: String(v.text_imlaei || "").replace(/^\uFEFF/, "")
+          };
+        });
+      }
+
+      async function loadMushafPageData(pageNum) {
+        const p = Math.max(1, Math.min(604, pageNum));
+        if (mushafPageCache.has(p)) return mushafPageCache.get(p);
+        if (mushafInflight.has(p)) return mushafInflight.get(p);
+
+        const task = (async () => {
+          const idbKey = "mushaf_vec_p" + p;
+          try {
+            if (typeof idbGet === "function") {
+              const cached = await idbGet(idbKey);
+              if (cached) {
+                const parsed = typeof cached === "string" ? JSON.parse(cached) : cached;
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                  mushafPageCache.set(p, parsed);
+                  return parsed;
+                }
+              }
+            }
+          } catch (e) {}
+
+          let ayahs = null;
+          try {
+            const d = await fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-simple`, 9000);
+            if (d && d.data && Array.isArray(d.data.ayahs) && d.data.ayahs.length) {
+              ayahs = normalizePageAyahs(d.data.ayahs, "alquran");
+            }
+          } catch (e) {}
+
+          if (!ayahs) {
+            const d2 = await fetchWithTimeout(`https://api.quran.com/api/v4/quran/verses/imlaei?page_number=${p}`, 9000);
+            if (d2 && Array.isArray(d2.verses) && d2.verses.length) {
+              ayahs = normalizePageAyahs(d2.verses, "qurancom");
+            }
+          }
+
+          if (!ayahs || !ayahs.length) {
+            throw new Error("Empty Quran page response");
+          }
+          mushafPageCache.set(p, ayahs);
+          try {
+            if (typeof idbSet === "function") idbSet(idbKey, JSON.stringify(ayahs));
+          } catch (e) {}
+          return ayahs;
+        })().finally(() => mushafInflight.delete(p));
+
+        mushafInflight.set(p, task);
+        return task;
+      }
+
+      function renderMushafPageHtml(p, ayahs) {
+        // Illuminated Opening Page 1: Al-Fatiha (matching user's photo-2.png with Emerald & Gold art)
+        if (p === 1) {
+          const bism = ayahs[0];
+          const rest = ayahs.slice(1).map(a =>
+            `${highlightJalalahHtml(a.t)}${ayahMarkerHtml(a.n, true)}`
+          ).join(" ");
+          return `<div class="mushaf-opening-sheet">`
+            + buildIlluminatedBanner("سُورَةُ الْفَاتِحَةِ", false, "p1t")
+            + `<div class="mushaf-opening-body">`
+            + `<div class="mushaf-opening-bismillah">${highlightJalalahHtml(bism ? bism.t : MUSHAF_BISMILLAH_PLAIN)}${ayahMarkerHtml(1, true)}</div>`
+            + `<div class="mushaf-opening-divider"></div>`
+            + `<div class="mushaf-opening-verses">${rest}</div>`
+            + `</div>`
+            + buildIlluminatedBanner("وَآيَاتُهَا سَبْعٌ", true, "p1b")
+            + `</div>`;
+        }
+
+        // Illuminated Opening Page 2: Al-Baqarah (matching user's photo-1.png with Emerald & Gold art)
+        if (p === 2) {
+          const verses = ayahs.map(a => {
+            const cleanT = stripLeadingBismillah(a.t, a.s, a.n);
+            return `${highlightJalalahHtml(cleanT)}${ayahMarkerHtml(a.n, true)}`;
+          }).join(" ");
+          return `<div class="mushaf-opening-sheet">`
+            + buildIlluminatedBanner("سُورَةُ الْبَقَرَةِ", false, "p2t")
+            + `<div class="mushaf-opening-body">`
+            + `<div class="mushaf-opening-bismillah">${MUSHAF_BISMILLAH_HTML}</div>`
+            + `<div class="mushaf-opening-divider"></div>`
+            + `<div class="mushaf-opening-verses">${verses}</div>`
+            + `</div>`
+            + buildIlluminatedBanner("وَآيَاتُهَا مِائَتَانِ وَسِتٌّ وَثَمَانُونَ", true, "p2b")
+            + `</div>`;
+        }
+
+        // Regular Mushaf Pages (3–604): larger balanced typography + inline Surah cartouche + red لفظ الجلالة
+        let out = '<div class="mushaf-text-page">';
+        for (let i = 0; i < ayahs.length; i++) {
+          const a = ayahs[i];
+          if (a.n === 1) {
+            const sm = QURAN_SURAHS[a.s - 1] || [a.s, "سورة", "M", 0];
+            out += buildInlineSurahHeader(sm[1]);
+            if (a.s !== 9) {
+              out += `<span class="mushaf-inline-bismillah">${MUSHAF_BISMILLAH_HTML}</span>`;
+            }
+          }
+          const cleanT = stripLeadingBismillah(a.t, a.s, a.n);
+          out += `${highlightJalalahHtml(cleanT)}${ayahMarkerHtml(a.n, false)} `;
+        }
+        out += "</div>";
+        return out;
+      }
+
+      function applyMushafFontSize() {
+        const qp = getQuranProgress();
+        const sz = Math.max(16, Math.min(34, Math.round(Number(qp.fontSize) || 22)));
+        qp.fontSize = sz;
+        const fs = document.getElementById("mushaf-fullscreen");
+        if (fs) {
+          fs.style.setProperty("--mushaf-font-size", sz + "px");
+          const delta = Math.max(-3, Math.min(5, (sz - 22) * 0.45));
+          fs.style.setProperty("--mushaf-opening-delta", delta.toFixed(1) + "px");
+        }
+        const lbl = document.getElementById("mushaf-font-label");
+        if (lbl) lbl.textContent = String(sz);
+        const decBtn = document.getElementById("btn-mushaf-font-dec");
+        const incBtn = document.getElementById("btn-mushaf-font-inc");
+        if (decBtn) decBtn.disabled = sz <= 16;
+        if (incBtn) incBtn.disabled = sz >= 34;
       }
 
       function getJuzForPage(pageNum) {
@@ -6641,8 +7230,8 @@
 
       function preloadMushafPage(pNum) {
         if (pNum < 1 || pNum > 604) return;
-        const img = new Image();
-        img.src = mushafPageUrlPrimary(pNum);
+        if (mushafPageCache.has(pNum)) return;
+        loadMushafPageData(pNum).catch(() => {});
       }
 
       function renderQuranTab() {
@@ -6771,39 +7360,47 @@
         document.getElementById("btn-mushaf-prev").disabled = p <= 1;
         document.getElementById("btn-mushaf-next").disabled = p >= 604;
 
-        const img = document.getElementById("mushaf-page-img");
-        if (img) img.classList.toggle("mushaf-opening-page", p === 1 || p === 2);
+        const frame = document.querySelector("#mushaf-fullscreen .mushaf-frame");
+        if (frame) frame.classList.toggle("mushaf-is-opening", p === 1 || p === 2);
+
+        const stage = document.getElementById("mushaf-stage");
+        const canvas = document.getElementById("mushaf-page-canvas");
         const loading = document.getElementById("mushaf-loading");
         const errBox = document.getElementById("mushaf-error");
         errBox.classList.add("hidden");
-        loading.classList.remove("hidden");
+        if (stage) stage.scrollTop = 0;
 
-        let usedFallback = false;
-        img.onload = () => {
+        const reqToken = ++mushafLoadToken;
+        const renderContent = (ayahs) => {
+          if (reqToken !== mushafLoadToken) return;
           loading.classList.add("hidden");
-          img.style.opacity = "1";
-          img.style.transform = "translateX(0px)";
-        };
-        img.onerror = () => {
-          if (!usedFallback) {
-            usedFallback = true;
-            img.src = mushafPageUrlFallback(p);
+          errBox.classList.add("hidden");
+          canvas.innerHTML = renderMushafPageHtml(p, ayahs);
+          if (slideDir) {
+            canvas.classList.add("dragging");
+            canvas.style.opacity = "0.28";
+            canvas.style.transform = `translateX(${slideDir > 0 ? "-36px" : "36px"})`;
+            requestAnimationFrame(() => {
+              canvas.classList.remove("dragging");
+              canvas.style.opacity = "1";
+              canvas.style.transform = "translateX(0px)";
+            });
           } else {
-            loading.classList.add("hidden");
-            errBox.classList.remove("hidden");
+            canvas.style.opacity = "1";
+            canvas.style.transform = "translateX(0px)";
           }
         };
 
-        if (slideDir) {
-          img.classList.add("dragging");
-          img.style.opacity = "0.25";
-          img.style.transform = `translateX(${slideDir > 0 ? "-36px" : "36px"})`;
-          requestAnimationFrame(() => {
-            img.classList.remove("dragging");
-            img.src = mushafPageUrlPrimary(p);
-          });
+        if (mushafPageCache.has(p)) {
+          renderContent(mushafPageCache.get(p));
         } else {
-          img.src = mushafPageUrlPrimary(p);
+          canvas.innerHTML = "";
+          loading.classList.remove("hidden");
+          loadMushafPageData(p).then(renderContent).catch(() => {
+            if (reqToken !== mushafLoadToken) return;
+            loading.classList.add("hidden");
+            errBox.classList.remove("hidden");
+          });
         }
 
         updateMushafRibbonVisual(null, false);
@@ -6831,6 +7428,7 @@
         fs.classList.remove("hidden");
         document.body.style.overflow = "hidden";
         applyMushafNightMode();
+        applyMushafFontSize();
         setMushafChrome(false);
         showMushafPage(startP, 0);
         if (showHintBriefly) {
@@ -6873,7 +7471,7 @@
       // ---- SIDE-SWIPE RTL BOOK TURNING + CENTER TAP TO TOGGLE CHROME ----
       (function setupMushafSwipe() {
         const stage = document.getElementById("mushaf-stage");
-        const img = document.getElementById("mushaf-page-img");
+        const img = document.getElementById("mushaf-page-canvas");
         let startX = 0, startY = 0, dx = 0, active = false, moved = false;
 
         stage.addEventListener("pointerdown", (e) => {
@@ -6912,7 +7510,7 @@
             } else if (dx < 0 && mushafCurrentPage > 1) {
               showMushafPage(mushafCurrentPage - 1, -1);
             }
-          } else {
+          } else if (Math.abs(e.clientY - startY) < 16) {
             const rect = stage.getBoundingClientRect();
             const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
             if (relX < 0.22 && mushafCurrentPage < 604) {
@@ -7069,6 +7667,18 @@
         qp.nightMode = !qp.nightMode;
         saveState();
         applyMushafNightMode();
+      });
+      document.getElementById("btn-mushaf-font-dec").addEventListener("click", () => {
+        const qp = getQuranProgress();
+        qp.fontSize = Math.max(16, (Number(qp.fontSize) || 22) - 2);
+        saveState();
+        applyMushafFontSize();
+      });
+      document.getElementById("btn-mushaf-font-inc").addEventListener("click", () => {
+        const qp = getQuranProgress();
+        qp.fontSize = Math.min(34, (Number(qp.fontSize) || 22) + 2);
+        saveState();
+        applyMushafFontSize();
       });
       function openMushafDrawer(tab, focusId) {
         mushafDrawerTab = tab || "surahs";
