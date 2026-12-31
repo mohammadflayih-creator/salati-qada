@@ -1244,7 +1244,10 @@
                     <div id="safety-last-backup-label" class="text-[11px] text-[var(--muted-foreground)]">آخر نسخة احتياطية: لم تؤخذ بعد</div>
                   </div>
                 </div>
-                <span id="safety-persist-pill" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--gold-border)] text-[11px] font-semibold text-[var(--foreground)]">حفظ مزدوج محلي</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="cloud-sync-pill" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[11px] font-semibold text-[var(--muted-foreground)]">غير مسجّل سحابياً</span>
+                  <span id="safety-persist-pill" class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--gold-border)] text-[11px] font-semibold text-[var(--foreground)]">حفظ مزدوج محلي</span>
+                </div>
               </div>
               <p class="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
                 تُحفظ أعدادك حالياً داخل جهازك بنظام <strong class="text-[var(--foreground)]">حفظ مزدوج تلقائي (localStorage + IndexedDB)</strong> بدون سحابة بعد. لإبراء الذمة وحماية أرقامك من فقدان الهاتف أو مسح المتصفح، احفظ ملخص أرقامك في <strong>ملاحظاتك أو واتساب</strong> دورياً.
@@ -1666,13 +1669,13 @@
     </div>
   </div>
 
-  <!-- Auth / Account Modal -->
+  <!-- Auth / Cloud Account Modal (Firebase Auth + Firestore Sync) -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 id="auth-modal-title" class="text-base font-bold text-[var(--foreground)]">الحساب الشخصي</h3>
-          <p class="text-[11px] text-[var(--muted-foreground)]">للمشاركة في حملات القضاء الجماعية وحفظ اسمك تلقائياً</p>
+          <h3 id="auth-modal-title" class="text-base font-bold text-[var(--foreground)]">الحساب السحابي</h3>
+          <p class="text-[11px] text-[var(--muted-foreground)]">مزامنة وحفظ جميع صلواتك وحملاتك بأمان على السحابة</p>
         </div>
         <button type="button" data-close-modal="auth-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -1693,48 +1696,58 @@
             <input id="auth-reg-name" type="text" maxlength="60" placeholder="مثال: فاطمة علي" autocomplete="name" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </label>
           <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">رقم الهاتف أو البريد الإلكتروني</span>
-            <input id="auth-reg-contact" type="text" maxlength="80" placeholder="07XXXXXXXXX أو name@example.com" autocomplete="username" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">البريد الإلكتروني</span>
+            <input id="auth-reg-contact" type="email" maxlength="100" dir="ltr" placeholder="name@example.com" autocomplete="email" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-left" />
           </label>
           <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور أو رمز PIN (4 خانات فأكثر)</span>
-            <input id="auth-reg-password" type="password" minlength="4" maxlength="64" placeholder="••••••••" autocomplete="new-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور (6 أحرف أو أرقام على الأقل)</span>
+            <input id="auth-reg-password" type="password" minlength="6" maxlength="64" placeholder="••••••••" autocomplete="new-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </label>
-          <div id="auth-reg-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
-          <button type="submit" id="btn-auth-register" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">إنشاء الحساب والدخول للحملات</button>
+          <div id="auth-reg-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium leading-relaxed"></div>
+          <button type="submit" id="btn-auth-register" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">إنشاء حساب سحابي وحفظ تقدمي</button>
         </form>
 
         <!-- Login Form -->
         <form id="auth-login-form" class="hidden space-y-3" novalidate>
           <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">رقم الهاتف أو البريد الإلكتروني</span>
-            <input id="auth-login-contact" type="text" maxlength="80" placeholder="07XXXXXXXXX أو name@example.com" autocomplete="username" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">البريد الإلكتروني</span>
+            <input id="auth-login-contact" type="email" maxlength="100" dir="ltr" placeholder="name@example.com" autocomplete="email" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-left" />
           </label>
           <label class="block space-y-1">
-            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور أو رمز PIN</span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">كلمة المرور</span>
             <input id="auth-login-password" type="password" maxlength="64" placeholder="••••••••" autocomplete="current-password" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </label>
-          <div id="auth-login-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium"></div>
-          <button type="submit" id="btn-auth-login" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">دخول</button>
+          <div class="flex justify-end">
+            <button type="button" id="btn-auth-forgot" class="btn-press text-[11px] font-semibold text-[var(--primary)] hover:underline underline-offset-4">نسيت كلمة المرور؟</button>
+          </div>
+          <div id="auth-login-error" class="hidden rounded-xl soft-error px-3 py-2 text-xs text-[var(--error)] font-medium leading-relaxed"></div>
+          <div id="auth-login-info" class="hidden rounded-xl soft-success px-3 py-2 text-xs text-[var(--success)] font-medium leading-relaxed"></div>
+          <button type="submit" id="btn-auth-login" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">تسجيل الدخول واستعادة التقدم</button>
         </form>
 
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed text-center">تُحفظ الحسابات محلياً على هذا الجهاز حالياً (مع تشفير كلمة المرور)، والتطبيق جاهز لربطه لاحقاً بقاعدة بيانات سحابية مثل Firebase أو Supabase لمزامنة الحسابات بين الأجهزة.</p>
+        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed text-center">بمجرد إنشاء الحساب أو الدخول، يُحفظ تقدمك تلقائياً على <strong>خوادم Google (Firebase)</strong> وداخل جهازك معاً — فلا يضيع لو بدّلت هاتفك أو مسحت التطبيق.</p>
       </div>
 
       <!-- Signed-in Profile View -->
       <div id="auth-profile-view" class="hidden space-y-4">
-        <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 flex items-center gap-3">
-          <div id="profile-avatar" class="w-12 h-12 rounded-2xl soft-primary text-[var(--primary)] text-lg font-bold flex items-center justify-center shrink-0">؟</div>
-          <div class="min-w-0 flex-1">
+        <div class="rounded-2xl bg-[var(--content)] border border-[var(--gold-border)] p-4 flex items-center gap-3">
+          <div id="profile-avatar" class="w-12 h-12 rounded-2xl prayer-icon-medallion text-lg font-extrabold flex items-center justify-center shrink-0">؟</div>
+          <div class="min-w-0 flex-1 space-y-1">
             <div id="profile-name" class="text-base font-bold text-[var(--foreground)] truncate">—</div>
-            <div id="profile-contact" class="text-xs text-[var(--muted-foreground)] truncate">—</div>
-            <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full soft-success text-[var(--success)] text-[11px] font-medium">حساب نشط على هذا الجهاز</div>
+            <div id="profile-contact" class="text-xs text-[var(--muted-foreground)] truncate" dir="ltr">—</div>
+            <div id="profile-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full soft-success text-[var(--success)] text-[11px] font-semibold">جاري التحقق...</div>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-2">
-          <button type="button" id="btn-auth-go-campaigns" class="btn-press flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">الانتقال إلى الحملات</button>
-          <button type="button" id="btn-auth-logout" class="btn-press px-4 py-2.5 rounded-xl soft-error text-[var(--error)] text-xs sm:text-sm font-semibold">تسجيل الخروج</button>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">آخر مزامنة سحابية:</span>
+          <span id="profile-last-sync" class="font-semibold text-[var(--foreground)] tabular-nums">—</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-cloud-sync-now" class="btn-press flex-1 min-w-[120px] py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">مزامنة الآن</button>
+          <button type="button" id="btn-auth-go-campaigns" class="btn-press flex-1 min-w-[120px] py-2.5 rounded-xl bg-[var(--content)] border border-[var(--gold-border)] text-[var(--foreground)] text-xs font-semibold">تبويب الحملات</button>
+          <button type="button" id="btn-auth-logout" class="btn-press w-full py-2 rounded-xl soft-error text-[var(--error)] text-xs font-semibold">تسجيل الخروج</button>
         </div>
       </div>
     </div>
@@ -1763,6 +1776,10 @@
     </div>
   </div>
 
+  <!-- Firebase SDK v10 (compat) for Cloud Accounts & Firestore Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
     (function () {
       const STORAGE_KEY = "rafeeq_qada_v1";
@@ -1776,6 +1793,16 @@
         phone: "+9647831408433",
         email: "mohammadflayih2000@gmail.com",
         instagram: ""
+      };
+
+      // إعدادات Firebase السحابية لمشروع salati-qada (مفاتيح واجهة عامة — الحماية الفعلية عبر Firestore Security Rules)
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDV59tbVgZWv9CPn4gEYFTeWt1EYOqHvQg",
+        authDomain: "salati-qada.firebaseapp.com",
+        projectId: "salati-qada",
+        storageBucket: "salati-qada.firebasestorage.app",
+        messagingSenderId: "948499588861",
+        appId: "1:948499588861:web:32df47f3bad6729dfb8094"
       };
 
       const THEME_KEY = "rafeeq_theme_v1";
@@ -2086,12 +2113,14 @@
       let toastTimer = null;
       let lastUndoAction = null;
 
-      function saveState() {
+      function saveState(skipCloud) {
         try {
+          if (!state.isDemo) state.updatedAt = Date.now();
           const json = JSON.stringify(state);
           localStorage.setItem(STORAGE_KEY, json);
           if (typeof idbSet === "function") idbSet(STORAGE_KEY, json);
           if (typeof maybeTakeDailySnapshot === "function") maybeTakeDailySnapshot();
+          if (!skipCloud && typeof scheduleCloudPush === "function") scheduleCloudPush();
         } catch (e) {
           // Ignore storage quota / sandbox restrictions
         }
@@ -4586,17 +4615,232 @@
       });
 
       // ============================================================
-      // LOCAL ACCOUNT SYSTEM (Ready for Firebase / Supabase Sync)
+      // FIREBASE CLOUD ACCOUNTS & OFFLINE-FIRST FIRESTORE SYNC
       // ============================================================
-      function loadAccounts() {
+      let fbApp = null;
+      let fbAuth = null;
+      let fbDb = null;
+      let fbUser = null;
+      let cloudSyncStatus = "signed_out"; // signed_out | syncing | synced | offline | rules_error | error
+      let lastCloudSyncAt = 0;
+      let cloudPushTimer = null;
+      let cloudPendingPush = false;
+      let suppressCloudPush = false;
+
+      function initFirebase() {
         try {
-          const raw = localStorage.getItem(ACCOUNTS_KEY);
-          const list = raw ? JSON.parse(raw) : [];
-          return Array.isArray(list) ? list : [];
+          if (typeof firebase === "undefined" || !FIREBASE_CONFIG || !FIREBASE_CONFIG.projectId) {
+            return false;
+          }
+          fbApp = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          try {
+            fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+          } catch (e) {}
+
+          fbAuth.onAuthStateChanged((user) => {
+            fbUser = user || null;
+            if (fbUser) {
+              if (!state.activeParticipantName && fbUser.displayName) {
+                state.activeParticipantName = fbUser.displayName;
+                saveState(true);
+              }
+              renderAccountUI();
+              syncWithCloudOnLogin();
+            } else {
+              cloudSyncStatus = "signed_out";
+              renderAccountUI();
+              if (typeof updateBackupReminderBanner === "function") updateBackupReminderBanner();
+            }
+          });
+          return true;
         } catch (e) {
-          return [];
+          return false;
         }
       }
+
+      function translateFirebaseError(err) {
+        const code = (err && err.code) || "";
+        if (code === "auth/invalid-email") return "صيغة البريد الإلكتروني غير صحيحة.";
+        if (code === "auth/email-already-in-use") return "هذا البريد الإلكتروني مسجّل مسبقاً — يرجى التبديل إلى تسجيل الدخول.";
+        if (code === "auth/weak-password") return "كلمة المرور ضعيفة — اختر 6 أحرف أو أرقام على الأقل.";
+        if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") {
+          return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        }
+        if (code === "auth/too-many-requests") return "محاولات كثيرة — يرجى الانتظار قليلاً والمحاولة مجدداً.";
+        if (code === "auth/network-request-failed") return "لا يوجد اتصال بالإنترنت حالياً — يرجى التحقق من الشبكة.";
+        if (code === "auth/operation-not-allowed") return "يرجى تفعيل Email/Password في Firebase Console ← Authentication.";
+        if (code === "permission-denied") return "صلاحية Firestore غير مفعّلة بعد — يرجى نشر قواعد الأمان (Rules).";
+        return (err && err.message) ? err.message : "حدث خطأ غير متوقع.";
+      }
+
+      function setCloudStatus(status, customText) {
+        cloudSyncStatus = status;
+        const badge = document.getElementById("profile-sync-badge");
+        const pill = document.getElementById("cloud-sync-pill");
+        const lastEl = document.getElementById("profile-last-sync");
+
+        const map = {
+          signed_out: { text: "غير مسجّل سحابياً", cls: "bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]" },
+          syncing: { text: "جاري المزامنة...", cls: "soft-gold border border-[var(--gold-border)] text-[var(--gold)]" },
+          synced: { text: "متزامن سحابياً ✓", cls: "soft-success border border-[var(--success)]/35 text-[var(--success)]" },
+          offline: { text: "محفوظ محلياً (بانتظار النت)", cls: "soft-warning border border-[var(--warning)]/35 text-[var(--warning)]" },
+          rules_error: { text: "بانتظار نشر قواعد Firestore", cls: "soft-error border border-[var(--error)]/35 text-[var(--error)]" },
+          error: { text: "تعذّرت المزامنة مؤقتاً", cls: "soft-error border border-[var(--error)]/35 text-[var(--error)]" }
+        };
+        const info = map[status] || map.signed_out;
+        const label = customText || info.text;
+
+        if (badge) {
+          badge.textContent = label;
+          badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${info.cls}`;
+        }
+        if (pill) {
+          pill.textContent = label;
+          pill.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${info.cls}`;
+        }
+        if (lastEl) {
+          lastEl.textContent = lastCloudSyncAt
+            ? new Date(lastCloudSyncAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
+            : "—";
+        }
+        renderAccountUI();
+        if (typeof updateBackupReminderBanner === "function") updateBackupReminderBanner();
+      }
+
+      function buildCloudPayload() {
+        return {
+          uid: fbUser.uid,
+          name: fbUser.displayName || state.activeParticipantName || "",
+          email: fbUser.email || "",
+          updatedAt: state.updatedAt || Date.now(),
+          state: {
+            isDemo: false,
+            updatedAt: state.updatedAt || Date.now(),
+            settings: state.settings,
+            prayers: state.prayers,
+            history: Array.isArray(state.history) ? state.history.slice(0, 500) : [],
+            campaigns: Array.isArray(state.campaigns) ? state.campaigns : [],
+            activeCampaignId: state.activeCampaignId || null,
+            activeParticipantName: state.activeParticipantName || fbUser.displayName || ""
+          }
+        };
+      }
+
+      async function pushStateToCloud(silent) {
+        if (!fbUser || !fbDb || state.isDemo) return false;
+        if (!navigator.onLine) {
+          cloudPendingPush = true;
+          setCloudStatus("offline");
+          return false;
+        }
+        try {
+          setCloudStatus("syncing");
+          const payload = buildCloudPayload();
+          await fbDb.collection("users").doc(fbUser.uid).set(payload, { merge: true });
+          lastCloudSyncAt = Date.now();
+          cloudPendingPush = false;
+          setCloudStatus("synced");
+          if (!silent) showToast("تم حفظ وتزامن تقدمك سحابياً ✓");
+          return true;
+        } catch (err) {
+          cloudPendingPush = true;
+          if (err && err.code === "permission-denied") {
+            setCloudStatus("rules_error");
+            if (!silent) showToast("يرجى نشر قواعد الأمان (Firestore Rules) في لوحة Firebase لتفعيل المزامنة");
+          } else {
+            setCloudStatus(navigator.onLine ? "error" : "offline");
+            if (!silent) showToast(translateFirebaseError(err));
+          }
+          return false;
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (suppressCloudPush || !fbUser || !fbDb || state.isDemo) return;
+        cloudPendingPush = true;
+        if (!navigator.onLine) {
+          setCloudStatus("offline");
+          return;
+        }
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => {
+          pushStateToCloud(true);
+        }, 900);
+      }
+
+      async function syncWithCloudOnLogin(manual) {
+        if (!fbUser || !fbDb) return;
+        if (!navigator.onLine) {
+          setCloudStatus("offline");
+          return;
+        }
+        try {
+          setCloudStatus("syncing");
+          const ref = fbDb.collection("users").doc(fbUser.uid);
+          const snap = await ref.get();
+          const localTotals = getTotals();
+          const localHasReal = !state.isDemo && (localTotals.remaining > 0 || localTotals.done > 0);
+          const localUpdated = Number(state.updatedAt) || 0;
+
+          if (!snap.exists) {
+            if (localHasReal) {
+              await pushStateToCloud(true);
+              if (!manual) showToast("تم رفع تقدمك الحالي وحفظه في السحابة ✓");
+            } else {
+              lastCloudSyncAt = Date.now();
+              setCloudStatus("synced");
+            }
+            return;
+          }
+
+          const cloudData = snap.data() || {};
+          const cloudState = cloudData.state;
+          const cloudUpdated = Number(cloudData.updatedAt || (cloudState && cloudState.updatedAt)) || 0;
+
+          if (cloudState && cloudState.prayers && (!localHasReal || cloudUpdated > localUpdated)) {
+            if (localHasReal && typeof takeSafetySnapshot === "function") {
+              takeSafetySnapshot("قبل جلب أحدث نسخة من السحابة");
+            }
+            suppressCloudPush = true;
+            state = normalizeRestoredState(JSON.parse(JSON.stringify(cloudState)));
+            state.updatedAt = cloudUpdated || Date.now();
+            saveState(true);
+            suppressCloudPush = false;
+            simPace = Math.min(30, state.settings.dailyGoal || 5);
+            renderAll();
+            lastCloudSyncAt = Date.now();
+            cloudPendingPush = false;
+            setCloudStatus("synced");
+            showToast("تمت استعادة أحدث تقدم لك من السحابة ✓");
+          } else if (localHasReal && localUpdated > cloudUpdated) {
+            await pushStateToCloud(true);
+            if (manual) showToast("تم رفع أحدث تعديلاتك إلى السحابة ✓");
+          } else {
+            lastCloudSyncAt = Date.now();
+            cloudPendingPush = false;
+            setCloudStatus("synced");
+            if (manual) showToast("بياناتك متزامنة ومحدّثة بالكامل ✓");
+          }
+        } catch (err) {
+          if (err && err.code === "permission-denied") {
+            setCloudStatus("rules_error");
+            if (manual) showToast("يرجى نشر قواعد الأمان (Firestore Rules) في لوحة Firebase");
+          } else {
+            setCloudStatus(navigator.onLine ? "error" : "offline");
+            if (manual) showToast(translateFirebaseError(err));
+          }
+        }
+      }
+
+      window.addEventListener("online", () => {
+        if (fbUser && cloudPendingPush) pushStateToCloud(true);
+        else if (fbUser) syncWithCloudOnLogin(false);
+      });
+      window.addEventListener("offline", () => {
+        if (fbUser) setCloudStatus("offline");
+      });
 
       function saveAccounts(list) {
         try {
@@ -4607,20 +4851,15 @@
       }
 
       function getCurrentAccount() {
-        try {
-          const id = localStorage.getItem(SESSION_KEY);
-          if (!id) return null;
-          return loadAccounts().find(a => a.id === id) || null;
-        } catch (e) {
-          return null;
+        if (fbUser) {
+          return {
+            id: fbUser.uid,
+            name: fbUser.displayName || state.activeParticipantName || (fbUser.email ? fbUser.email.split("@")[0] : "مشترك"),
+            contact: fbUser.email || "",
+            isCloud: true
+          };
         }
-      }
-
-      function setCurrentAccountId(id) {
-        try {
-          if (id) localStorage.setItem(SESSION_KEY, id);
-          else localStorage.removeItem(SESSION_KEY);
-        } catch (e) {}
+        return null;
       }
 
       function getActiveParticipantDefault() {
@@ -4635,23 +4874,6 @@
         return parts[0].charAt(0);
       }
 
-      async function hashSecret(secret) {
-        const txt = `rafeeq_salt_v1:${secret}`;
-        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
-          try {
-            const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
-            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-          } catch (e) {}
-        }
-        // Fallback deterministic hash for non-HTTPS file previews
-        let h = 2166136261;
-        for (let i = 0; i < txt.length; i++) {
-          h ^= txt.charCodeAt(i);
-          h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
-        }
-        return "fb_" + (h >>> 0).toString(16);
-      }
-
       function renderAccountUI() {
         const acc = getCurrentAccount();
         const avatar = document.getElementById("header-auth-avatar");
@@ -4660,26 +4882,31 @@
           if (acc) {
             avatar.textContent = getInitials(acc.name);
             label.textContent = acc.name.split(" ")[0];
+            avatar.style.boxShadow = cloudSyncStatus === "synced" ? "0 0 0 2px #26ff9d" : "";
           } else {
             avatar.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
             label.textContent = "حسابي";
+            avatar.style.boxShadow = "";
           }
         }
 
         const cmpBar = document.getElementById("campaign-account-bar");
         if (cmpBar) {
           if (acc) {
+            const syncTxt = cloudSyncStatus === "synced"
+              ? "متزامن سحابياً ✓"
+              : (cloudSyncStatus === "syncing" ? "جاري المزامنة..." : (cloudSyncStatus === "rules_error" ? "بانتظار قواعد Firestore" : "محفوظ محلياً"));
             cmpBar.innerHTML = `
               <div class="flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-xl soft-primary text-[var(--primary)] font-bold text-sm flex items-center justify-center shrink-0">${escapeHtml(getInitials(acc.name))}</div>
+                  <div class="w-9 h-9 rounded-xl prayer-icon-medallion font-bold text-sm flex items-center justify-center shrink-0">${escapeHtml(getInitials(acc.name))}</div>
                   <div class="min-w-0">
                     <div class="text-sm font-bold text-[var(--foreground)] truncate">أهلاً، ${escapeHtml(acc.name)}</div>
-                    <div class="text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(acc.contact)} • حساب محلي نشط</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] truncate" dir="ltr">${escapeHtml(acc.contact)} • ${escapeHtml(syncTxt)}</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-acc-action="open-profile" class="btn-press px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)]">حسابي</button>
+                  <button type="button" data-acc-action="open-profile" class="btn-press px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--gold-border)] text-xs font-medium text-[var(--foreground)]">حسابي</button>
                   <button type="button" data-acc-action="logout" class="btn-press px-3 py-1.5 rounded-xl soft-error text-[var(--error)] text-xs font-medium">خروج</button>
                 </div>
               </div>`;
@@ -4687,8 +4914,8 @@
             cmpBar.innerHTML = `
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="min-w-0 flex-1 space-y-0.5">
-                  <div class="text-sm font-bold text-[var(--foreground)]">أنشئ حساباً للمشاركة السريعة في الحملات</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">يُحفظ اسمك تلقائياً عند حجز أو تسجيل الصلوات الجماعية، والنظام جاهز لاحقاً للمزامنة السحابية.</div>
+                  <div class="text-sm font-bold text-[var(--foreground)]">سجّل حسابك السحابي لحفظ تقدمك للأبد</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">تُحفظ صلواتك وحملاتك بأمان على خوادم Google (Firebase) حتى لو بدّلت هاتفك أو مسحت التطبيق.</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" data-acc-action="open-register" class="btn-press px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">إنشاء حساب</button>
@@ -4712,6 +4939,8 @@
         document.getElementById("auth-login-form").classList.toggle("hidden", currentAuthTab !== "login");
         document.getElementById("auth-reg-error").classList.add("hidden");
         document.getElementById("auth-login-error").classList.add("hidden");
+        const info = document.getElementById("auth-login-info");
+        if (info) info.classList.add("hidden");
       }
 
       function openAuthModal(preferredTab) {
@@ -4724,11 +4953,12 @@
           document.getElementById("profile-avatar").textContent = getInitials(acc.name);
           document.getElementById("profile-name").textContent = acc.name;
           document.getElementById("profile-contact").textContent = acc.contact;
-          document.getElementById("auth-modal-title").textContent = "ملفي الشخصي";
+          document.getElementById("auth-modal-title").textContent = "حسابي السحابي";
+          setCloudStatus(cloudSyncStatus);
         } else {
           formsBox.classList.remove("hidden");
           profBox.classList.add("hidden");
-          document.getElementById("auth-modal-title").textContent = "الحساب الشخصي";
+          document.getElementById("auth-modal-title").textContent = "الحساب السحابي";
           switchAuthTab(preferredTab || "register");
         }
         const modal = document.getElementById("auth-modal");
@@ -4753,19 +4983,20 @@
         if (act === "open-register") openAuthModal("register");
         else if (act === "open-login") openAuthModal("login");
         else if (act === "open-profile") openAuthModal();
-        else if (act === "logout") {
-          setCurrentAccountId(null);
-          renderAccountUI();
-          showToast("تم تسجيل الخروج");
+        else if (act === "logout" && fbAuth) {
+          fbAuth.signOut().then(() => {
+            showToast("تم تسجيل الخروج (بياناتك محفوظة بالسحابة وعلى الجهاز)");
+          });
         }
       });
 
       document.getElementById("auth-register-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("auth-reg-name").value.trim();
-        const contact = document.getElementById("auth-reg-contact").value.trim().toLowerCase();
+        const email = document.getElementById("auth-reg-contact").value.trim().toLowerCase();
         const password = document.getElementById("auth-reg-password").value;
         const errBox = document.getElementById("auth-reg-error");
+        const submitBtn = document.getElementById("btn-auth-register");
         errBox.classList.add("hidden");
 
         if (name.length < 2) {
@@ -4773,73 +5004,114 @@
           errBox.classList.remove("hidden");
           return;
         }
-        if (contact.length < 4) {
-          errBox.textContent = "يرجى إدخال رقم هاتف أو بريد إلكتروني صحيح.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errBox.textContent = "يرجى إدخال بريد إلكتروني صحيح (مثال: name@example.com).";
           errBox.classList.remove("hidden");
           return;
         }
-        if (password.length < 4) {
-          errBox.textContent = "يرجى اختيار كلمة مرور أو رمز PIN من 4 خانات على الأقل.";
+        if (password.length < 6) {
+          errBox.textContent = "يرجى اختيار كلمة مرور من 6 أحرف أو أرقام على الأقل.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (!fbAuth) {
+          errBox.textContent = "تعذر الاتصال بخدمة الحسابات السحابية — تحقق من الإنترنت وحاول مجدداً.";
           errBox.classList.remove("hidden");
           return;
         }
 
-        const accounts = loadAccounts();
-        if (accounts.some(a => a.contact === contact)) {
-          errBox.textContent = "هذا الرقم أو البريد مسجّل مسبقاً — يرجى التبديل إلى تسجيل الدخول.";
+        submitBtn.disabled = true;
+        const oldLabel = submitBtn.textContent;
+        submitBtn.textContent = "جاري إنشاء الحساب...";
+        try {
+          const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
+          await cred.user.updateProfile({ displayName: name });
+          fbUser = cred.user;
+          state.activeParticipantName = name;
+          saveState(true);
+          document.getElementById("auth-register-form").reset();
+          closeModal("auth-modal");
+          renderAccountUI();
+          await pushStateToCloud(true);
+          showToast(`أهلاً بك ${name} — تم إنشاء حسابك السحابي وحفظ تقدمك`);
+        } catch (err) {
+          errBox.textContent = translateFirebaseError(err);
           errBox.classList.remove("hidden");
-          return;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = oldLabel;
         }
-
-        const hash = await hashSecret(password);
-        const newAcc = {
-          id: `acc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          name,
-          contact,
-          passHash: hash,
-          createdAt: Date.now()
-        };
-        accounts.push(newAcc);
-        saveAccounts(accounts);
-        setCurrentAccountId(newAcc.id);
-        state.activeParticipantName = newAcc.name;
-        saveState();
-        document.getElementById("auth-register-form").reset();
-        closeModal("auth-modal");
-          closeModal("restore-modal");
-        renderAccountUI();
-        switchTab("campaigns");
-        showToast(`أهلاً بك ${newAcc.name} — تم إنشاء الحساب بنجاح`);
       });
 
       document.getElementById("auth-login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const contact = document.getElementById("auth-login-contact").value.trim().toLowerCase();
+        const email = document.getElementById("auth-login-contact").value.trim().toLowerCase();
         const password = document.getElementById("auth-login-password").value;
         const errBox = document.getElementById("auth-login-error");
+        const submitBtn = document.getElementById("btn-auth-login");
         errBox.classList.add("hidden");
 
-        const accounts = loadAccounts();
-        const found = accounts.find(a => a.contact === contact);
-        if (!found) {
-          errBox.textContent = "لا يوجد حساب مسجّل بهذه البيانات على هذا الجهاز.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errBox.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
           errBox.classList.remove("hidden");
           return;
         }
-        const hash = await hashSecret(password);
-        if (found.passHash !== hash) {
-          errBox.textContent = "كلمة المرور غير صحيحة.";
+        if (!password) {
+          errBox.textContent = "يرجى إدخال كلمة المرور.";
           errBox.classList.remove("hidden");
           return;
         }
-        setCurrentAccountId(found.id);
-        state.activeParticipantName = found.name;
-        saveState();
-        document.getElementById("auth-login-form").reset();
-        closeModal("auth-modal");
-        renderAccountUI();
-        switchTab("campaigns");
-        showToast(`مرحباً بعودتك، ${found.name}`);
+        if (!fbAuth) {
+          errBox.textContent = "تعذر الاتصال بخدمة الحسابات السحابية — تحقق من الإنترنت وحاول مجدداً.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        const oldLabel = submitBtn.textContent;
+        submitBtn.textContent = "جاري الدخول...";
+        try {
+          await fbAuth.signInWithEmailAndPassword(email, password);
+          document.getElementById("auth-login-form").reset();
+          closeModal("auth-modal");
+          showToast("مرحباً بعودتك — جاري مزامنة تقدمك من السحابة...");
+        } catch (err) {
+          errBox.textContent = translateFirebaseError(err);
+          errBox.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = oldLabel;
+        }
+      });
+
+      document.getElementById("btn-auth-forgot").addEventListener("click", async () => {
+        const email = document.getElementById("auth-login-contact").value.trim().toLowerCase();
+        const errBox = document.getElementById("auth-login-error");
+        const infoBox = document.getElementById("auth-login-info");
+        errBox.classList.add("hidden");
+        infoBox.classList.add("hidden");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errBox.textContent = "اكتب بريدك الإلكتروني أولاً في الخانة أعلاه ثم اضغط «نسيت كلمة المرور؟».";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (!fbAuth) {
+          errBox.textContent = "تحقق من اتصال الإنترنت لإرسال رابط الاستعادة.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        try {
+          await fbAuth.sendPasswordResetEmail(email);
+          infoBox.textContent = "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني ✓";
+          infoBox.classList.remove("hidden");
+        } catch (err) {
+          errBox.textContent = translateFirebaseError(err);
+          errBox.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("btn-cloud-sync-now").addEventListener("click", () => {
+        syncWithCloudOnLogin(true);
       });
 
       document.getElementById("btn-auth-go-campaigns").addEventListener("click", () => {
@@ -4848,10 +5120,14 @@
       });
 
       document.getElementById("btn-auth-logout").addEventListener("click", () => {
-        setCurrentAccountId(null);
-        closeModal("auth-modal");
-        renderAccountUI();
-        showToast("تم تسجيل الخروج");
+        if (fbAuth) {
+          fbAuth.signOut().then(() => {
+            closeModal("auth-modal");
+            showToast("تم تسجيل الخروج (بياناتك محفوظة بالسحابة وعلى الجهاز)");
+          });
+        } else {
+          closeModal("auth-modal");
+        }
       });
 
       // Inline verse banner buttons
@@ -5182,6 +5458,10 @@
           banner.classList.add("hidden");
           return;
         }
+        if (typeof fbUser !== "undefined" && fbUser && cloudSyncStatus === "synced") {
+          banner.classList.add("hidden");
+          return;
+        }
         const meta = loadBackupMeta();
         if (meta.dismissedReminderDate === isoDate()) {
           banner.classList.add("hidden");
@@ -5372,6 +5652,7 @@
       renderCalcModeUI();
       renderAll();
       initSafetyLayer();
+      initFirebase();
     })();
   </script>
 </body>
