@@ -38,82 +38,86 @@
 
     :root,
     :root[data-theme="light"] {
-      /* Default Light Theme: Pure White, Deep Emerald Green & Royal Gold */
-      --background: #f5f7f5;
-      --content: #edf3ef;
-      --card: #ffffff;
-      --sidebar: #f0f5f2;
-      --card-border: rgba(13, 82, 62, 0.14);
-      --border: rgba(13, 82, 62, 0.18);
-      --foreground: #0d2b22;
-      --muted-foreground: #4c665c;
-      --placeholder: #738d82;
-      --primary: #0d523e;
+      /* Default Light Theme: Crisp Ivory-White, Rich Royal Emerald Green & Antique Gold */
+      --background: #ecf4ef;
+      --content: #e3eee7;
+      --card: #fdfefe;
+      --sidebar: #e7f0ea;
+      --card-border: rgba(181, 135, 42, 0.28);
+      --border: rgba(13, 82, 62, 0.22);
+      --foreground: #09261d;
+      --muted-foreground: #3f5e52;
+      --placeholder: #6b887b;
+      --primary: #0b523d;
       --primary-foreground: #ffffff;
-      --gold: #b5872a;
-      --gold-soft: rgba(181, 135, 42, 0.13);
-      --gold-border: rgba(181, 135, 42, 0.38);
-      --secondary: #e2ede7;
-      --secondary-foreground: #0d2b22;
-      --accent: #c4983a;
-      --link: #0d523e;
-      --success: #168052;
-      --warning: #b87a12;
-      --error: #c73c3c;
-      --chart-1: #0d523e;
-      --chart-2: #168052;
-      --chart-3: #b5872a;
-      --chart-4: #1d7a6e;
-      --chart-5: #996d1e;
-      --chart-6: #2ea376;
-      --card-shadow: 0 6px 20px -12px rgba(13, 43, 34, 0.18);
-      --hero-bg: linear-gradient(145deg, #ffffff 0%, #f1f7f3 62%, #e9f2ec 100%);
-      --hero-border: rgba(181, 135, 42, 0.38);
-      --hero-shadow: 0 12px 28px -16px rgba(13, 43, 34, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --bg-glow-top: rgba(181, 135, 42, 0.11);
-      --bg-glow-bottom: rgba(13, 82, 62, 0.08);
-      --splash-bg: radial-gradient(circle at 50% 42%, rgba(181, 135, 42, 0.14), transparent 55%), linear-gradient(165deg, #ffffff 0%, #f2f7f4 58%, #e6f0ea 100%);
-      --modal-backdrop: rgba(8, 30, 23, 0.44);
+      --gold: #b88924;
+      --gold-light: #e5c36a;
+      --gold-soft: rgba(196, 152, 58, 0.17);
+      --gold-border: rgba(184, 137, 36, 0.48);
+      --secondary: #d7e8de;
+      --secondary-foreground: #09261d;
+      --accent: #c89831;
+      --link: #0b523d;
+      --success: #117a4d;
+      --warning: #b5770f;
+      --error: #c23939;
+      --chart-1: #0b523d;
+      --chart-2: #117a4d;
+      --chart-3: #b88924;
+      --chart-4: #187366;
+      --chart-5: #9c701b;
+      --chart-6: #269c70;
+      --card-shadow: 0 8px 24px -14px rgba(9, 48, 35, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --hero-bg: linear-gradient(145deg, #ffffff 0%, #e7f3ec 55%, #d6e9de 100%);
+      --hero-border: rgba(184, 137, 36, 0.52);
+      --hero-shadow: 0 16px 36px -18px rgba(9, 48, 35, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --bg-glow-top: rgba(196, 152, 58, 0.20);
+      --bg-glow-bottom: rgba(11, 82, 61, 0.15);
+      --pattern-color: rgba(11, 82, 61, 0.055);
+      --splash-bg: radial-gradient(circle at 50% 42%, rgba(212, 175, 90, 0.24), transparent 55%), linear-gradient(165deg, #0f523e 0%, #093528 60%, #062119 100%);
+      --modal-backdrop: rgba(6, 28, 21, 0.52);
       color-scheme: light;
     }
 
     :root[data-theme="dark"] {
-      /* Deep Islamic Emerald Green & Gold Palette */
-      --background: #071e17;
-      --content: #0c2c23;
-      --card: #10362b;
-      --sidebar: #09251d;
-      --card-border: rgba(212, 175, 90, 0.24);
-      --border: rgba(212, 175, 90, 0.30);
-      --foreground: #f7f2e4;
-      --muted-foreground: #b8ccc3;
-      --placeholder: #89a69a;
-      --primary: #d4af5a;
-      --primary-foreground: #09231b;
-      --gold: #d4af5a;
-      --gold-soft: rgba(212, 175, 90, 0.15);
-      --gold-border: rgba(212, 175, 90, 0.34);
-      --secondary: #164839;
-      --secondary-foreground: #f5eedb;
-      --accent: #e6c97a;
-      --link: #e0be68;
-      --success: #45c48c;
-      --warning: #e5b34c;
-      --error: #e07070;
-      --chart-1: #d4af5a;
-      --chart-2: #45c48c;
-      --chart-3: #e6cb82;
-      --chart-4: #2fa58d;
-      --chart-5: #c9983a;
-      --chart-6: #6dd4a9;
-      --card-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.55);
-      --hero-bg: linear-gradient(145deg, #134033 0%, #0d2e24 60%, #0a251d 100%);
-      --hero-border: rgba(212, 175, 90, 0.34);
-      --hero-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(230, 201, 122, 0.14);
-      --bg-glow-top: rgba(212, 175, 90, 0.14);
-      --bg-glow-bottom: rgba(24, 98, 74, 0.32);
-      --splash-bg: radial-gradient(circle at 50% 42%, rgba(212, 175, 90, 0.16), transparent 52%), linear-gradient(165deg, #0b3328 0%, #071e17 58%, #051611 100%);
-      --modal-backdrop: rgba(0, 0, 0, 0.56);
+      /* Rich Jewel Emerald Green & Radiant Gold Palette */
+      --background: #061d16;
+      --content: #0a2b21;
+      --card: #0e382b;
+      --sidebar: #08241b;
+      --card-border: rgba(218, 181, 88, 0.30);
+      --border: rgba(218, 181, 88, 0.36);
+      --foreground: #f8f2e2;
+      --muted-foreground: #bcd1c7;
+      --placeholder: #8ca89c;
+      --primary: #dbb65c;
+      --primary-foreground: #082119;
+      --gold: #e0bc63;
+      --gold-light: #f5df9f;
+      --gold-soft: rgba(224, 188, 99, 0.18);
+      --gold-border: rgba(224, 188, 99, 0.48);
+      --secondary: #154938;
+      --secondary-foreground: #f7f0dc;
+      --accent: #edd07c;
+      --link: #e6c56e;
+      --success: #4ad096;
+      --warning: #eab84d;
+      --error: #e37373;
+      --chart-1: #dbb65c;
+      --chart-2: #4ad096;
+      --chart-3: #f0d68c;
+      --chart-4: #2faf95;
+      --chart-5: #cc9b38;
+      --chart-6: #6ddba9;
+      --card-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(245, 223, 159, 0.08);
+      --hero-bg: linear-gradient(145deg, #154d3c 0%, #0d3629 58%, #08241b 100%);
+      --hero-border: rgba(224, 188, 99, 0.50);
+      --hero-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(245, 223, 159, 0.20);
+      --bg-glow-top: rgba(224, 188, 99, 0.18);
+      --bg-glow-bottom: rgba(20, 108, 79, 0.38);
+      --pattern-color: rgba(224, 188, 99, 0.055);
+      --splash-bg: radial-gradient(circle at 50% 42%, rgba(224, 188, 99, 0.22), transparent 54%), linear-gradient(165deg, #0d3e2f 0%, #07221a 58%, #041510 100%);
+      --modal-backdrop: rgba(0, 0, 0, 0.62);
       color-scheme: dark;
     }
 
@@ -130,10 +134,114 @@
       background-color: var(--background);
       color: var(--foreground);
       background-image:
-        radial-gradient(ellipse 90% 45% at 50% -10%, var(--bg-glow-top), transparent 65%),
-        radial-gradient(ellipse 65% 40% at 15% 100%, var(--bg-glow-bottom), transparent 70%);
+        radial-gradient(ellipse 90% 42% at 50% -8%, var(--bg-glow-top), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 12% 100%, var(--bg-glow-bottom), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 92% 72%, var(--bg-glow-top), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230b523d' stroke-opacity='0.055' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    :root[data-theme="dark"] body {
+      background-image:
+        radial-gradient(ellipse 90% 42% at 50% -8%, var(--bg-glow-top), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 12% 100%, var(--bg-glow-bottom), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 92% 72%, var(--bg-glow-top), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e0bc63' stroke-opacity='0.06' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Signature Royal Emerald & Gold Top Header Bar */
+    .app-header-bar {
+      background: linear-gradient(135deg, #093d2e 0%, #0e5942 52%, #083226 100%);
+      border: 1px solid rgba(224, 188, 99, 0.52);
+      border-bottom: 2.5px solid #d4af5a;
+      box-shadow: 0 12px 28px -14px rgba(7, 38, 29, 0.45), inset 0 1px 0 rgba(245, 223, 159, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-action-btn {
+      background-color: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(224, 188, 99, 0.36);
+      color: #f9efd6;
+      backdrop-filter: blur(4px);
+    }
+    .header-action-btn:hover {
+      background-color: rgba(224, 188, 99, 0.18);
+      border-color: rgba(245, 223, 159, 0.72);
+    }
+
+    .header-brand-en {
+      font-family: "Plus Jakarta Sans", "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #f9e6b3 0%, #e0bc63 58%, #c99a32 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .header-brand-ar {
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .header-brand-bars::before,
+    .header-brand-bars::after {
+      background: linear-gradient(180deg, #f5df9f 0%, #c99a32 100%);
+    }
+
+    /* Gold Top Accent Line on Hero, Footer & Modals */
+    .islamic-hero {
+      position: relative;
+    }
+    .islamic-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 50%, var(--primary) 100%);
+      pointer-events: none;
+    }
+
+    .hero-stat-tile {
+      border: 1px solid var(--gold-border);
+      border-top: 2.5px solid var(--gold);
+      box-shadow: 0 4px 12px -8px rgba(9, 48, 35, 0.2);
+    }
+
+    .nav-strip {
+      background: linear-gradient(135deg, rgba(11, 82, 61, 0.08) 0%, rgba(196, 152, 58, 0.08) 100%), var(--card);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--card-shadow);
+    }
+    :root[data-theme="dark"] .nav-strip {
+      background: linear-gradient(135deg, rgba(20, 96, 72, 0.45) 0%, rgba(224, 188, 99, 0.08) 100%), #09271e;
+    }
+
+    .dedication-footer {
+      background: linear-gradient(135deg, #093d2e 0%, #0d523e 55%, #073125 100%);
+      border: 1px solid rgba(224, 188, 99, 0.50);
+      border-top: 3px solid #d4af5a;
+      color: #f8f1df;
+      box-shadow: 0 12px 26px -16px rgba(6, 32, 24, 0.55);
+    }
+
+    [role="dialog"] > .card-surface {
+      border: 1px solid var(--gold-border);
+      border-top: 3.5px solid var(--gold);
+    }
+
+    #today-goal-bar {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 100%) !important;
+    }
+
+    #splash-screen .splash-title-en {
+      background: linear-gradient(135deg, #fae8b8 0%, #e0bc63 60%, #c89831 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #splash-screen .splash-title-ar {
+      color: #ffffff;
     }
 
     .tabular-nums {
@@ -197,8 +305,9 @@
     }
 
     .verse-banner {
-      background: linear-gradient(135deg, var(--card) 0%, var(--content) 100%);
+      background: linear-gradient(135deg, var(--card) 0%, var(--gold-soft) 100%);
       border: 1px solid var(--gold-border);
+      border-inline-start: 4px solid var(--gold);
       box-shadow: var(--card-shadow);
     }
 
@@ -378,16 +487,16 @@
       </div>
       <div class="space-y-1.5">
         <div class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-          <span class="brand-wordmark"><span class="brand-en">salati</span><span class="brand-bars" aria-hidden="true"></span><span class="brand-ar">صلاتي</span></span>
+          <span class="brand-wordmark"><span class="brand-en splash-title-en">salati</span><span class="brand-bars header-brand-bars" aria-hidden="true"></span><span class="brand-ar splash-title-ar">صلاتي</span></span>
         </div>
-        <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">إدارة وقضاء الصلوات الفائتة بهدوء ويسر</div>
+        <div class="text-xs sm:text-sm text-[#cfe0d8]">إدارة وقضاء الصلوات الفائتة بهدوء ويسر</div>
       </div>
 
       <div class="w-20 h-px my-1" style="background: linear-gradient(90deg, transparent, var(--primary), transparent);"></div>
 
       <div class="space-y-1">
-        <div class="text-xs uppercase tracking-widest text-[var(--muted-foreground)]" dir="ltr">powered by</div>
-        <div class="text-base sm:text-lg font-bold gold-text">دار الفواطم للقرآن الكريم</div>
+        <div class="text-xs uppercase tracking-widest text-[#b7cfc4]" dir="ltr">powered by</div>
+        <div class="text-base sm:text-lg font-bold text-[#edd07c]">دار الفواطم للقرآن الكريم</div>
       </div>
 
       <!-- 3-second subtle gold progress indicator -->
@@ -401,20 +510,25 @@
 
     <!-- Header -->
     <header class="flex flex-col gap-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl brand-icon-frame bg-[#083024] shrink-0">
+      <div class="app-header-bar rounded-2xl px-2.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+        <svg class="absolute -left-6 -bottom-10 w-32 h-32 text-[#e5c36a] opacity-[0.12] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <rect x="24" y="24" width="52" height="52"/>
+          <rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/>
+          <circle cx="50" cy="50" r="38"/>
+        </svg>
+        <div class="relative flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl brand-icon-frame bg-[#06241b] shrink-0" style="border-color: rgba(245, 223, 159, 0.7);">
             <img src="./icons/icon-192.png" alt="شعار salati||صلاتي" class="w-full h-full object-cover" />
           </div>
           <div class="min-w-0">
             <h1 class="text-[15px] sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
-              <span class="brand-wordmark"><span class="brand-en">salati</span><span class="brand-bars" aria-hidden="true"></span><span class="brand-ar">صلاتي</span></span>
+              <span class="brand-wordmark"><span class="header-brand-en">salati</span><span class="brand-bars header-brand-bars" aria-hidden="true"></span><span class="header-brand-ar">صلاتي</span></span>
             </h1>
-            <p class="hidden sm:block text-xs text-[var(--muted-foreground)] truncate">تنظيم ومتابعة قضاء الصلوات الفائتة بهدوء ويسر</p>
+            <p class="hidden sm:block text-xs text-[#cde0d7] truncate">تنظيم ومتابعة قضاء الصلوات الفائتة بهدوء ويسر</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div class="relative flex items-center gap-1 sm:gap-2 shrink-0">
           <button type="button" id="btn-install-pwa" class="hidden btn-press px-2.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold items-center gap-1 shadow-sm" title="تثبيت التطبيق" aria-label="تثبيت التطبيق على جهازك">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -424,15 +538,15 @@
             <span class="hidden sm:inline">تثبيت</span>
           </button>
 
-          <button type="button" id="btn-open-daily" class="hidden md:flex btn-press px-2.5 py-1.5 rounded-full card-surface text-xs font-medium items-center gap-1.5 text-[var(--foreground)] hover:border-[var(--gold)]" title="رسالة اليوم" aria-label="عرض آية أو حديث اليوم">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="text-[var(--gold)]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" id="btn-open-daily" class="hidden md:flex btn-press px-2.5 py-1.5 rounded-full header-action-btn text-xs font-medium items-center gap-1.5  hover:border-[var(--gold)]" title="رسالة اليوم" aria-label="عرض آية أو حديث اليوم">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="text-[#f5df9f]" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
             </svg>
             <span>رسالة اليوم</span>
           </button>
 
-          <button type="button" id="btn-open-alarm" class="relative btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="المنبه والتنبيهات" aria-label="إعدادات المنبه والتنبيهات">
+          <button type="button" id="btn-open-alarm" class="relative btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full header-action-btn flex items-center justify-center  hover:border-[var(--gold)]" title="المنبه والتنبيهات" aria-label="إعدادات المنبه والتنبيهات">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
               <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
@@ -440,20 +554,20 @@
             <span id="alarm-active-dot" class="hidden absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[var(--success)] ring-2 ring-[var(--card)]"></span>
           </button>
 
-          <button type="button" id="btn-open-support" class="btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="الدعم والتواصل" aria-label="فتح نافذة الدعم والتواصل">
+          <button type="button" id="btn-open-support" class="btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full header-action-btn flex items-center justify-center  hover:border-[var(--gold)]" title="الدعم والتواصل" aria-label="فتح نافذة الدعم والتواصل">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
               <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
             </svg>
           </button>
 
-          <button type="button" id="btn-toggle-theme" class="btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل المظهر الفاتح أو الداكن">
+          <button type="button" id="btn-toggle-theme" class="btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full header-action-btn flex items-center justify-center  hover:border-[var(--gold)]" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل المظهر الفاتح أو الداكن">
             <!-- Shown in light mode (click for dark) -->
-            <svg class="theme-icon-light text-[var(--primary)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="theme-icon-light text-[#f5df9f]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
             </svg>
             <!-- Shown in dark mode (click for light) -->
-            <svg class="theme-icon-dark text-[var(--gold)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="theme-icon-dark text-[#f5df9f]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2"/><path d="M12 20v2"/>
               <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
@@ -462,8 +576,8 @@
             </svg>
           </button>
 
-          <button type="button" id="btn-open-auth" class="btn-press h-8 sm:h-9 px-2 sm:px-3 rounded-full card-surface flex items-center gap-1.5 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--gold)]" title="الحساب الشخصي" aria-label="تسجيل الدخول أو إدارة الحساب">
-            <span id="header-auth-avatar" class="w-5 h-5 rounded-full soft-primary text-[var(--primary)] flex items-center justify-center text-[11px] font-bold shrink-0">
+          <button type="button" id="btn-open-auth" class="btn-press h-8 sm:h-9 px-2 sm:px-3 rounded-full header-action-btn flex items-center gap-1.5 text-xs font-semibold  hover:border-[var(--gold)]" title="الحساب الشخصي" aria-label="تسجيل الدخول أو إدارة الحساب">
+            <span id="header-auth-avatar" class="w-5 h-5 rounded-full bg-[#e0bc63]/25 text-[#f7e4ab] flex items-center justify-center text-[11px] font-bold shrink-0">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                 <circle cx="12" cy="7" r="4"/>
@@ -472,12 +586,12 @@
             <span id="header-auth-label" class="hidden sm:inline max-w-[96px] truncate">حسابي</span>
           </button>
 
-          <div id="streak-badge" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full card-surface text-xs font-medium shrink-0">
+          <div id="streak-badge" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full header-action-btn text-xs font-medium shrink-0">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--warning)]" aria-hidden="true">
               <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
             </svg>
-            <span class="text-[var(--muted-foreground)]">سلسلة:</span>
-            <span id="streak-count" class="tabular-nums font-semibold text-[var(--foreground)]">0 يوم</span>
+            <span class="text-[#d3e3db]">سلسلة:</span>
+            <span id="streak-count" class="tabular-nums font-semibold text-[#fae6b1]">0 يوم</span>
           </div>
         </div>
       </div>
@@ -499,7 +613,7 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <nav aria-label="التنقل الرئيسي" class="card-surface rounded-2xl p-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <nav aria-label="التنقل الرئيسي" class="nav-strip rounded-2xl p-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-tab="today" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 11 3 3L22 4"/>
@@ -581,7 +695,7 @@
             <!-- Progress Ring -->
             <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
               <svg class="w-full h-full" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="50" stroke="var(--border)" stroke-width="9" fill="none" opacity="0.55" />
+                <circle cx="60" cy="60" r="50" stroke="var(--gold-border)" stroke-width="9" fill="none" opacity="0.48" />
                 <circle id="overall-ring" class="progress-ring-circle" cx="60" cy="60" r="50" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="314.159" stroke-dashoffset="314.159" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -593,17 +707,17 @@
             <!-- Stats & Today Goal -->
             <div class="flex-1 w-full min-w-0 space-y-4">
               <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center sm:text-right">
-                <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5 sm:p-3">
+                <div class="hero-stat-tile rounded-xl bg-[var(--card)] p-2.5 sm:p-3">
                   <div class="text-xs text-[var(--muted-foreground)]">المتبقي</div>
                   <div id="stat-remaining" class="text-lg sm:text-2xl font-bold tabular-nums text-[var(--foreground)] mt-0.5">0</div>
                   <div id="stat-remaining-days" class="text-xs text-[var(--muted-foreground)] tabular-nums">0 يوم</div>
                 </div>
-                <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5 sm:p-3">
+                <div class="hero-stat-tile rounded-xl bg-[var(--card)] p-2.5 sm:p-3">
                   <div class="text-xs text-[var(--muted-foreground)]">المنجز</div>
                   <div id="stat-done" class="text-lg sm:text-2xl font-bold tabular-nums text-[var(--success)] mt-0.5">0</div>
                   <div id="stat-done-sub" class="text-xs text-[var(--muted-foreground)]">صلاة مقضية</div>
                 </div>
-                <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-2.5 sm:p-3">
+                <div class="hero-stat-tile rounded-xl bg-[var(--card)] p-2.5 sm:p-3">
                   <div class="text-xs text-[var(--muted-foreground)]">الختم المتوقع</div>
                   <div id="stat-eta" class="text-sm sm:text-base font-bold text-[var(--foreground)] mt-1 leading-snug">—</div>
                   <div id="stat-eta-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">—</div>
@@ -998,20 +1112,20 @@
 
     <!-- Sadaqah Jariyah Dedication Footer -->
     <footer class="pt-2">
-      <div class="card-surface rounded-2xl px-4 py-3 text-center space-y-1">
-        <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--foreground)]">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-[var(--primary)] shrink-0" aria-hidden="true">
+      <div class="dedication-footer rounded-2xl px-4 py-4 text-center space-y-1.5">
+        <div class="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold text-[#fdf6e4]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[#edd07c] shrink-0" aria-hidden="true">
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
           </svg>
           <span>هذا التطبيق صدقة جارية لروح المرحومة الشابة فواطم ميثم صبيح</span>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)]">نسألكم قراءة سورة الفاتحة والدعاء لها بالرحمة والمغفرة • <span dir="ltr">powered by</span> <span class="gold-text font-semibold">دار الفواطم للقرآن الكريم</span></div>
-        <div class="pt-1 flex flex-wrap items-center justify-center gap-3 text-xs">
-          <button type="button" id="btn-footer-support" class="btn-press text-[var(--primary)] hover:underline underline-offset-4 font-medium">الدعم والتواصل</button>
-          <span class="text-[var(--border)]">•</span>
-          <button type="button" id="btn-footer-alarm" class="btn-press text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">المنبه والتنبيهات</button>
-          <span class="text-[var(--border)]">•</span>
-          <button type="button" id="btn-footer-auth" class="btn-press text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">الحساب والحملات</button>
+        <div class="text-xs text-[#cde0d7]">نسألكم قراءة سورة الفاتحة والدعاء لها بالرحمة والمغفرة • <span dir="ltr">powered by</span> <span class="text-[#f3d98d] font-bold">دار الفواطم للقرآن الكريم</span></div>
+        <div class="pt-1.5 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <button type="button" id="btn-footer-support" class="btn-press text-[#f5df9f] hover:underline underline-offset-4 font-semibold">الدعم والتواصل</button>
+          <span class="text-[#d4af5a]/50">•</span>
+          <button type="button" id="btn-footer-alarm" class="btn-press text-[#e0ede7] hover:text-[#f5df9f] font-medium">المنبه والتنبيهات</button>
+          <span class="text-[#d4af5a]/50">•</span>
+          <button type="button" id="btn-footer-auth" class="btn-press text-[#e0ede7] hover:text-[#f5df9f] font-medium">الحساب والحملات</button>
         </div>
       </div>
     </footer>
@@ -2091,10 +2205,10 @@
           const pulseClass = pulsedKey === p.key ? "pulse-done" : "";
 
           return `
-            <article class="card-surface rounded-2xl p-4 flex flex-col gap-3.5 ${isDone ? "ring-success-soft" : ""} ${pulseClass}">
+            <article class="card-surface rounded-2xl p-4 flex flex-col gap-3.5 transition-all hover:border-[var(--gold)] ${isDone ? "ring-success-soft" : ""} ${pulseClass}" style="border-top: 3px solid ${isDone ? "var(--success)" : "var(--gold)"};">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background-color: color-mix(in srgb, ${p.colorVar} 15%, transparent); color: ${p.colorVar};">
+                  <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ring-gold-soft" style="background-color: color-mix(in srgb, ${p.colorVar} 16%, transparent); color: ${p.colorVar};">
                     ${prayerIconSvg(p.icon)}
                   </div>
                   <div class="min-w-0">
