@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>salati||صلاتي — متتبع قضاء الصلوات الفائتة</title>
   <meta name="description" content="salati||صلاتي — تطبيق متكامل لتنظيم ومتابعة قضاء الصلوات الفائتة وحملات القضاء الجماعية، صدقة جارية لروح المرحومة الشابة فواطم ميثم صبيح — دار الفواطم للقرآن الكريم." />
-  <meta name="theme-color" id="meta-theme-color" content="#0d523e" />
+  <meta name="theme-color" id="meta-theme-color" content="#046e50" />
   <meta name="color-scheme" content="light dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -24,13 +24,16 @@
         if (t !== "dark" && t !== "light") t = "light";
         document.documentElement.setAttribute("data-theme", t);
         var m = document.getElementById("meta-theme-color");
-        if (m) m.setAttribute("content", t === "dark" ? "#071e17" : "#0d523e");
+        if (m) m.setAttribute("content", t === "dark" ? "#021811" : "#046e50");
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "light");
       }
     })();
   </script>
   <script src="./tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -38,86 +41,86 @@
 
     :root,
     :root[data-theme="light"] {
-      /* Default Light Theme: Crisp Ivory-White, Rich Royal Emerald Green & Antique Gold */
-      --background: #ecf4ef;
-      --content: #e3eee7;
-      --card: #fdfefe;
-      --sidebar: #e7f0ea;
-      --card-border: rgba(181, 135, 42, 0.28);
-      --border: rgba(13, 82, 62, 0.22);
-      --foreground: #09261d;
-      --muted-foreground: #3f5e52;
-      --placeholder: #6b887b;
-      --primary: #0b523d;
+      /* Option A: Mosque Luxury — Pure Pearl White, Saturated Royal Emerald & Shiny Metallic Gold */
+      --background: #faf8f2;
+      --content: #f3efe4;
+      --card: #ffffff;
+      --sidebar: #f5f2e9;
+      --card-border: rgba(4, 106, 78, 0.12);
+      --border: rgba(4, 106, 78, 0.16);
+      --foreground: #052e22;
+      --muted-foreground: #46665b;
+      --placeholder: #7a948b;
+      --primary: #046e50;
       --primary-foreground: #ffffff;
-      --gold: #b88924;
-      --gold-light: #e5c36a;
-      --gold-soft: rgba(196, 152, 58, 0.17);
-      --gold-border: rgba(184, 137, 36, 0.48);
-      --secondary: #d7e8de;
-      --secondary-foreground: #09261d;
-      --accent: #c89831;
-      --link: #0b523d;
-      --success: #117a4d;
-      --warning: #b5770f;
-      --error: #c23939;
-      --chart-1: #0b523d;
-      --chart-2: #117a4d;
-      --chart-3: #b88924;
-      --chart-4: #187366;
-      --chart-5: #9c701b;
-      --chart-6: #269c70;
-      --card-shadow: 0 8px 24px -14px rgba(9, 48, 35, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --hero-bg: linear-gradient(145deg, #ffffff 0%, #e7f3ec 55%, #d6e9de 100%);
-      --hero-border: rgba(184, 137, 36, 0.52);
-      --hero-shadow: 0 16px 36px -18px rgba(9, 48, 35, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --bg-glow-top: rgba(196, 152, 58, 0.20);
-      --bg-glow-bottom: rgba(11, 82, 61, 0.15);
-      --pattern-color: rgba(11, 82, 61, 0.055);
-      --splash-bg: radial-gradient(circle at 50% 42%, rgba(212, 175, 90, 0.24), transparent 55%), linear-gradient(165deg, #0f523e 0%, #093528 60%, #062119 100%);
-      --modal-backdrop: rgba(6, 28, 21, 0.52);
+      --gold: #cf9312;
+      --gold-light: #ffd86b;
+      --gold-soft: rgba(245, 197, 66, 0.16);
+      --gold-border: rgba(212, 152, 24, 0.52);
+      --secondary: #e2f2eb;
+      --secondary-foreground: #052e22;
+      --accent: #f5c542;
+      --link: #046e50;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      /* Distinct vibrant prayer card accent colors */
+      --chart-1: #0284c7; /* Fajr - dawn sky */
+      --chart-2: #d97706; /* Dhuhr - solar gold */
+      --chart-3: #ea580c; /* Asr - warm amber */
+      --chart-4: #db2777; /* Maghrib - sunset rose */
+      --chart-5: #4f46e5; /* Isha - night indigo */
+      --chart-6: #059669; /* Witr - jewel emerald */
+      --card-shadow: 0 10px 28px -14px rgba(2, 68, 49, 0.16), 0 1px 2px rgba(2, 58, 42, 0.04);
+      --hero-bg: linear-gradient(145deg, #05825e 0%, #035c42 52%, #013828 100%);
+      --hero-border: rgba(245, 197, 66, 0.65);
+      --hero-shadow: 0 18px 40px -16px rgba(1, 56, 40, 0.45), inset 0 1px 0 rgba(255, 224, 125, 0.32);
+      --bg-glow-top: rgba(245, 197, 66, 0.14);
+      --bg-glow-bottom: rgba(4, 110, 80, 0.08);
+      --splash-bg: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.28), transparent 54%), linear-gradient(165deg, #047353 0%, #024633 58%, #01261b 100%);
+      --modal-backdrop: rgba(1, 38, 27, 0.56);
       color-scheme: light;
     }
 
     :root[data-theme="dark"] {
-      /* Rich Jewel Emerald Green & Radiant Gold Palette */
-      --background: #061d16;
-      --content: #0a2b21;
-      --card: #0e382b;
-      --sidebar: #08241b;
-      --card-border: rgba(218, 181, 88, 0.30);
-      --border: rgba(218, 181, 88, 0.36);
-      --foreground: #f8f2e2;
-      --muted-foreground: #bcd1c7;
-      --placeholder: #8ca89c;
-      --primary: #dbb65c;
-      --primary-foreground: #082119;
-      --gold: #e0bc63;
-      --gold-light: #f5df9f;
-      --gold-soft: rgba(224, 188, 99, 0.18);
-      --gold-border: rgba(224, 188, 99, 0.48);
-      --secondary: #154938;
-      --secondary-foreground: #f7f0dc;
-      --accent: #edd07c;
-      --link: #e6c56e;
-      --success: #4ad096;
-      --warning: #eab84d;
-      --error: #e37373;
-      --chart-1: #dbb65c;
-      --chart-2: #4ad096;
-      --chart-3: #f0d68c;
-      --chart-4: #2faf95;
-      --chart-5: #cc9b38;
-      --chart-6: #6ddba9;
-      --card-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(245, 223, 159, 0.08);
-      --hero-bg: linear-gradient(145deg, #154d3c 0%, #0d3629 58%, #08241b 100%);
-      --hero-border: rgba(224, 188, 99, 0.50);
-      --hero-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(245, 223, 159, 0.20);
-      --bg-glow-top: rgba(224, 188, 99, 0.18);
-      --bg-glow-bottom: rgba(20, 108, 79, 0.38);
-      --pattern-color: rgba(224, 188, 99, 0.055);
-      --splash-bg: radial-gradient(circle at 50% 42%, rgba(224, 188, 99, 0.22), transparent 54%), linear-gradient(165deg, #0d3e2f 0%, #07221a 58%, #041510 100%);
-      --modal-backdrop: rgba(0, 0, 0, 0.62);
+      /* Rich Jewel Night Emerald & Sparkling Gold */
+      --background: #021811;
+      --content: #052b1f;
+      --card: #06392a;
+      --sidebar: #032117;
+      --card-border: rgba(245, 197, 66, 0.28);
+      --border: rgba(245, 197, 66, 0.34);
+      --foreground: #ffffff;
+      --muted-foreground: #cbe5da;
+      --placeholder: #8eb3a4;
+      --primary: #f5c542;
+      --primary-foreground: #022a1e;
+      --gold: #ffd457;
+      --gold-light: #ffe799;
+      --gold-soft: rgba(245, 197, 66, 0.18);
+      --gold-border: rgba(245, 197, 66, 0.52);
+      --secondary: #0a4d39;
+      --secondary-foreground: #ffffff;
+      --accent: #ffe07d;
+      --link: #ffd457;
+      --success: #34eb9e;
+      --warning: #fbbf24;
+      --error: #f87171;
+      /* Vibrant luminous prayer accent colors in dark mode */
+      --chart-1: #38bdf8;
+      --chart-2: #fbbf24;
+      --chart-3: #fb923c;
+      --chart-4: #f472b6;
+      --chart-5: #818cf8;
+      --chart-6: #34d399;
+      --card-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 224, 125, 0.10);
+      --hero-bg: linear-gradient(145deg, #067857 0%, #034f38 54%, #012e21 100%);
+      --hero-border: rgba(245, 197, 66, 0.62);
+      --hero-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 224, 125, 0.28);
+      --bg-glow-top: rgba(245, 197, 66, 0.16);
+      --bg-glow-bottom: rgba(4, 130, 94, 0.34);
+      --splash-bg: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.26), transparent 54%), linear-gradient(165deg, #047051 0%, #02402e 58%, #012118 100%);
+      --modal-backdrop: rgba(0, 0, 0, 0.66);
       color-scheme: dark;
     }
 
@@ -129,7 +132,7 @@
     }
 
     body {
-      font-family: "SF Pro Arabic", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Tajawal", "SF Pro Arabic", "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
       background-color: var(--background);
       color: var(--foreground);
@@ -137,7 +140,7 @@
         radial-gradient(ellipse 90% 42% at 50% -8%, var(--bg-glow-top), transparent 65%),
         radial-gradient(ellipse 70% 45% at 12% 100%, var(--bg-glow-bottom), transparent 70%),
         radial-gradient(ellipse 55% 40% at 92% 72%, var(--bg-glow-top), transparent 72%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230b523d' stroke-opacity='0.055' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c99214' stroke-opacity='0.09' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -147,35 +150,35 @@
         radial-gradient(ellipse 90% 42% at 50% -8%, var(--bg-glow-top), transparent 65%),
         radial-gradient(ellipse 70% 45% at 12% 100%, var(--bg-glow-bottom), transparent 70%),
         radial-gradient(ellipse 55% 40% at 92% 72%, var(--bg-glow-top), transparent 72%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e0bc63' stroke-opacity='0.06' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f5c542' stroke-opacity='0.075' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* Signature Royal Emerald & Gold Top Header Bar */
+    /* Signature Mosque Luxury Emerald & Shiny Metallic Gold Top Header Bar */
     .app-header-bar {
-      background: linear-gradient(135deg, #093d2e 0%, #0e5942 52%, #083226 100%);
-      border: 1px solid rgba(224, 188, 99, 0.52);
-      border-bottom: 2.5px solid #d4af5a;
-      box-shadow: 0 12px 28px -14px rgba(7, 38, 29, 0.45), inset 0 1px 0 rgba(245, 223, 159, 0.28);
+      background: linear-gradient(135deg, #024b37 0%, #047353 50%, #023b2b 100%);
+      border: 1px solid rgba(245, 197, 66, 0.58);
+      border-bottom: 3px solid #f5c542;
+      box-shadow: 0 14px 32px -12px rgba(2, 58, 42, 0.48), inset 0 1px 0 rgba(255, 231, 153, 0.34);
       position: relative;
       overflow: hidden;
     }
 
     .header-action-btn {
-      background-color: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(224, 188, 99, 0.36);
-      color: #f9efd6;
+      background-color: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(245, 197, 66, 0.46);
+      color: #fff6de;
       backdrop-filter: blur(4px);
     }
     .header-action-btn:hover {
-      background-color: rgba(224, 188, 99, 0.18);
-      border-color: rgba(245, 223, 159, 0.72);
+      background-color: rgba(245, 197, 66, 0.22);
+      border-color: #ffe07d;
     }
 
     .header-brand-en {
       font-family: "Plus Jakarta Sans", "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
       font-weight: 800;
-      letter-spacing: 0.01em;
-      background: linear-gradient(135deg, #f9e6b3 0%, #e0bc63 58%, #c99a32 100%);
+      letter-spacing: 0.015em;
+      background: linear-gradient(135deg, #fff0b8 0%, #f5c542 56%, #d99a12 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -186,56 +189,96 @@
     }
     .header-brand-bars::before,
     .header-brand-bars::after {
-      background: linear-gradient(180deg, #f5df9f 0%, #c99a32 100%);
+      background: linear-gradient(180deg, #ffe799 0%, #d49416 100%);
     }
 
-    /* Gold Top Accent Line on Hero, Footer & Modals */
+    /* Jewel-Rich Saturated Emerald Hero Card (always luminous white & shiny gold in BOTH themes!) */
     .islamic-hero {
       position: relative;
+      --foreground: #ffffff;
+      --muted-foreground: #d1eee2;
+      --card: rgba(255, 255, 255, 0.10);
+      --content: rgba(1, 44, 31, 0.56);
+      --card-border: rgba(245, 197, 66, 0.34);
+      --border: rgba(245, 197, 66, 0.36);
+      --primary: #f5c542;
+      --primary-foreground: #022a1e;
+      --gold: #ffd457;
+      --gold-border: rgba(245, 197, 66, 0.52);
+      --gold-soft: rgba(245, 197, 66, 0.20);
+      --success: #4af5aa;
+      --warning: #ffd457;
+      --error: #ff8a8a;
+      color: #ffffff;
     }
     .islamic-hero::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3.5px;
-      background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 50%, var(--primary) 100%);
+      height: 4px;
+      background: linear-gradient(90deg, #b88310 0%, #ffe07d 30%, #f5c542 50%, #ffe07d 70%, #b88310 100%);
       pointer-events: none;
     }
 
     .hero-stat-tile {
-      border: 1px solid var(--gold-border);
-      border-top: 2.5px solid var(--gold);
-      box-shadow: 0 4px 12px -8px rgba(9, 48, 35, 0.2);
+      background: rgba(2, 46, 33, 0.55) !important;
+      border: 1px solid rgba(245, 197, 66, 0.38);
+      border-top: 2.5px solid #f5c542;
+      box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 231, 153, 0.14);
+      backdrop-filter: blur(4px);
     }
 
-    .nav-strip {
-      background: linear-gradient(135deg, rgba(11, 82, 61, 0.08) 0%, rgba(196, 152, 58, 0.08) 100%), var(--card);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--card-shadow);
+    /* Shiny Metallic Gold Primary Hero Button */
+    #btn-full-day {
+      background: linear-gradient(135deg, #ffe388 0%, #f5c542 48%, #d49416 100%) !important;
+      color: #022d20 !important;
+      font-weight: 800;
+      border: 1px solid rgba(255, 240, 184, 0.65);
+      box-shadow: 0 8px 22px -6px rgba(245, 197, 66, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
-    :root[data-theme="dark"] .nav-strip {
-      background: linear-gradient(135deg, rgba(20, 96, 72, 0.45) 0%, rgba(224, 188, 99, 0.08) 100%), #09271e;
-    }
-
-    .dedication-footer {
-      background: linear-gradient(135deg, #093d2e 0%, #0d523e 55%, #073125 100%);
-      border: 1px solid rgba(224, 188, 99, 0.50);
-      border-top: 3px solid #d4af5a;
-      color: #f8f1df;
-      box-shadow: 0 12px 26px -16px rgba(6, 32, 24, 0.55);
+    #btn-full-day:hover:not(:disabled) {
+      filter: brightness(1.05);
     }
 
-    [role="dialog"] > .card-surface {
-      border: 1px solid var(--gold-border);
-      border-top: 3.5px solid var(--gold);
+    #overall-ring {
+      filter: drop-shadow(0 0 7px rgba(245, 197, 66, 0.55));
     }
 
     #today-goal-bar {
-      background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 100%) !important;
+      background: linear-gradient(90deg, #d49416 0%, #f5c542 55%, #ffe388 100%) !important;
+      box-shadow: 0 0 10px rgba(245, 197, 66, 0.45);
+    }
+
+    .nav-strip {
+      background: #ffffff;
+      border: 1.5px solid rgba(212, 152, 24, 0.38);
+      box-shadow: 0 8px 22px -12px rgba(2, 68, 49, 0.18);
+    }
+    :root[data-theme="dark"] .nav-strip {
+      background: #04281d;
+      border-color: rgba(245, 197, 66, 0.40);
+    }
+
+    .dedication-footer {
+      background: linear-gradient(135deg, #024b37 0%, #047353 52%, #023b2b 100%);
+      border: 1px solid rgba(245, 197, 66, 0.56);
+      border-top: 3.5px solid #f5c542;
+      color: #ffffff;
+      box-shadow: 0 14px 30px -14px rgba(1, 46, 33, 0.52);
+    }
+
+    [role="dialog"] > .card-surface {
+      border: 1.5px solid var(--gold-border);
+      border-top: 4px solid var(--gold);
+    }
+
+    #alarm-active-dot {
+      background-color: #26ff9d !important;
+      box-shadow: 0 0 0 2px #024b37, 0 0 8px rgba(38, 255, 157, 0.8);
     }
 
     #splash-screen .splash-title-en {
-      background: linear-gradient(135deg, #fae8b8 0%, #e0bc63 60%, #c89831 100%);
+      background: linear-gradient(135deg, #fff0b8 0%, #f5c542 56%, #d49416 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -305,10 +348,16 @@
     }
 
     .verse-banner {
-      background: linear-gradient(135deg, var(--card) 0%, var(--gold-soft) 100%);
-      border: 1px solid var(--gold-border);
-      border-inline-start: 4px solid var(--gold);
-      box-shadow: var(--card-shadow);
+      background: linear-gradient(135deg, #fffdf6 0%, #fdf5dd 100%);
+      border: 1.5px solid rgba(212, 152, 24, 0.58);
+      border-inline-start: 5px solid #cf9312;
+      box-shadow: 0 10px 26px -14px rgba(181, 130, 18, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+    }
+    :root[data-theme="dark"] .verse-banner {
+      background: linear-gradient(135deg, #063d2d 0%, #0b4a36 100%);
+      border-color: rgba(245, 197, 66, 0.56);
+      border-inline-start: 5px solid #f5c542;
+      box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 224, 125, 0.16);
     }
 
     .modal-backdrop {
@@ -695,8 +744,15 @@
             <!-- Progress Ring -->
             <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
               <svg class="w-full h-full" viewBox="0 0 120 120" aria-hidden="true">
-                <circle cx="60" cy="60" r="50" stroke="var(--gold-border)" stroke-width="9" fill="none" opacity="0.48" />
-                <circle id="overall-ring" class="progress-ring-circle" cx="60" cy="60" r="50" stroke="var(--primary)" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="314.159" stroke-dashoffset="314.159" />
+                <defs>
+                  <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe799"/>
+                    <stop offset="50%" stop-color="#f5c542"/>
+                    <stop offset="100%" stop-color="#d49416"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.16)" stroke-width="10" fill="none" />
+                <circle id="overall-ring" class="progress-ring-circle" cx="60" cy="60" r="50" stroke="url(#goldRingGrad)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="314.159" stroke-dashoffset="314.159" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span id="overall-pct" class="text-2xl sm:text-3xl font-bold tabular-nums leading-none text-[var(--foreground)]">0%</span>
@@ -2109,7 +2165,7 @@
         const circumference = 2 * Math.PI * 50;
         const offset = circumference * (1 - totals.pct / 100);
         document.getElementById("overall-ring").setAttribute("stroke-dashoffset", String(offset));
-        document.getElementById("overall-ring").setAttribute("stroke", totals.remaining === 0 && totals.done > 0 ? "var(--success)" : "var(--primary)");
+        document.getElementById("overall-ring").setAttribute("stroke", totals.remaining === 0 && totals.done > 0 ? "var(--success)" : "url(#goldRingGrad)");
         document.getElementById("overall-pct").textContent = `${totals.pct}%`;
 
         // Stats
@@ -2205,7 +2261,7 @@
           const pulseClass = pulsedKey === p.key ? "pulse-done" : "";
 
           return `
-            <article class="card-surface rounded-2xl p-4 flex flex-col gap-3.5 transition-all hover:border-[var(--gold)] ${isDone ? "ring-success-soft" : ""} ${pulseClass}" style="border-top: 3px solid ${isDone ? "var(--success)" : "var(--gold)"};">
+            <article class="card-surface rounded-2xl p-4 flex flex-col gap-3.5 transition-all hover:border-[var(--gold)] ${isDone ? "ring-success-soft" : ""} ${pulseClass}" style="border-top: 4px solid ${isDone ? "var(--success)" : p.colorVar};">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ring-gold-soft" style="background-color: color-mix(in srgb, ${p.colorVar} 16%, transparent); color: ${p.colorVar};">
@@ -3665,7 +3721,7 @@
         const next = theme === "dark" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
         const meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", next === "dark" ? "#071e17" : "#0d523e");
+        if (meta) meta.setAttribute("content", next === "dark" ? "#021811" : "#046e50");
         if (persist) {
           try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         }
