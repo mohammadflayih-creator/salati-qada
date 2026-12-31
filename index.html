@@ -402,19 +402,19 @@
     <!-- Header -->
     <header class="flex flex-col gap-3">
       <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl brand-icon-frame bg-[#083024] shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl brand-icon-frame bg-[#083024] shrink-0">
             <img src="./icons/icon-192.png" alt="شعار salati||صلاتي" class="w-full h-full object-cover" />
           </div>
           <div class="min-w-0">
-            <h1 class="text-lg sm:text-[22px] font-extrabold tracking-tight truncate leading-tight">
+            <h1 class="text-[15px] sm:text-[22px] font-extrabold tracking-tight leading-tight whitespace-nowrap">
               <span class="brand-wordmark"><span class="brand-en">salati</span><span class="brand-bars" aria-hidden="true"></span><span class="brand-ar">صلاتي</span></span>
             </h1>
-            <p class="text-[11px] sm:text-xs text-[var(--muted-foreground)] truncate">تنظيم ومتابعة قضاء الصلوات الفائتة بهدوء ويسر</p>
+            <p class="hidden sm:block text-xs text-[var(--muted-foreground)] truncate">تنظيم ومتابعة قضاء الصلوات الفائتة بهدوء ويسر</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <button type="button" id="btn-install-pwa" class="hidden btn-press px-2.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold items-center gap-1 shadow-sm" title="تثبيت التطبيق" aria-label="تثبيت التطبيق على جهازك">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -432,7 +432,7 @@
             <span>رسالة اليوم</span>
           </button>
 
-          <button type="button" id="btn-open-alarm" class="relative btn-press w-9 h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="المنبه والتنبيهات" aria-label="إعدادات المنبه والتنبيهات">
+          <button type="button" id="btn-open-alarm" class="relative btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="المنبه والتنبيهات" aria-label="إعدادات المنبه والتنبيهات">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
               <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
@@ -440,14 +440,14 @@
             <span id="alarm-active-dot" class="hidden absolute top-1.5 left-1.5 w-2 h-2 rounded-full bg-[var(--success)] ring-2 ring-[var(--card)]"></span>
           </button>
 
-          <button type="button" id="btn-open-support" class="btn-press w-9 h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="الدعم والتواصل" aria-label="فتح نافذة الدعم والتواصل">
+          <button type="button" id="btn-open-support" class="btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="الدعم والتواصل" aria-label="فتح نافذة الدعم والتواصل">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
               <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
             </svg>
           </button>
 
-          <button type="button" id="btn-toggle-theme" class="btn-press w-9 h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل المظهر الفاتح أو الداكن">
+          <button type="button" id="btn-toggle-theme" class="btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full card-surface flex items-center justify-center text-[var(--foreground)] hover:border-[var(--gold)]" title="تبديل الوضع الفاتح / الداكن" aria-label="تبديل المظهر الفاتح أو الداكن">
             <!-- Shown in light mode (click for dark) -->
             <svg class="theme-icon-light text-[var(--primary)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -462,7 +462,7 @@
             </svg>
           </button>
 
-          <button type="button" id="btn-open-auth" class="btn-press h-9 px-2.5 sm:px-3 rounded-full card-surface flex items-center gap-1.5 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--gold)]" title="الحساب الشخصي" aria-label="تسجيل الدخول أو إدارة الحساب">
+          <button type="button" id="btn-open-auth" class="btn-press h-8 sm:h-9 px-2 sm:px-3 rounded-full card-surface flex items-center gap-1.5 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--gold)]" title="الحساب الشخصي" aria-label="تسجيل الدخول أو إدارة الحساب">
             <span id="header-auth-avatar" class="w-5 h-5 rounded-full soft-primary text-[var(--primary)] flex items-center justify-center text-[11px] font-bold shrink-0">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
@@ -500,14 +500,14 @@
 
       <!-- Navigation Tabs -->
       <nav aria-label="التنقل الرئيسي" class="card-surface rounded-2xl p-1 flex items-center gap-1 overflow-x-auto no-scrollbar">
-        <button type="button" data-tab="today" class="nav-tab btn-press flex-1 min-w-[70px] whitespace-nowrap px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="today" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 11 3 3L22 4"/>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
           </svg>
           <span>اليوم</span>
         </button>
-        <button type="button" data-tab="campaigns" class="nav-tab btn-press flex-1 min-w-[82px] whitespace-nowrap px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="campaigns" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
@@ -516,7 +516,7 @@
           </svg>
           <span>الحملات</span>
         </button>
-        <button type="button" data-tab="calc" class="nav-tab btn-press flex-1 min-w-[76px] whitespace-nowrap px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="calc" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="16" height="20" x="4" y="2" rx="2"/>
             <line x1="8" x2="16" y1="6" y2="6"/>
@@ -531,14 +531,14 @@
           </svg>
           <span>الحاسبة</span>
         </button>
-        <button type="button" data-tab="plan" class="nav-tab btn-press flex-1 min-w-[70px] whitespace-nowrap px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="plan" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 3v18h18"/>
             <path d="m19 9-5 5-4-4-3 3"/>
           </svg>
           <span>الخطة</span>
         </button>
-        <button type="button" data-tab="log" class="nav-tab btn-press flex-1 min-w-[72px] whitespace-nowrap px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="log" class="nav-tab btn-press flex-1 min-w-0 whitespace-nowrap px-1 sm:px-2.5 py-2 rounded-xl text-[11px] sm:text-sm font-medium flex items-center justify-center gap-1 sm:gap-1.5">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <polyline points="12 6 12 12 16 14"/>
