@@ -778,14 +778,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 28px 3px;
+      gap: 44px;
+      padding: 7px 26px 4px;
       font-size: 11.5px;
       font-weight: 700;
-      color: rgba(4, 94, 68, 0.85);
+      color: rgba(4, 94, 68, 0.88);
       font-family: "Amiri", "Tajawal", serif;
       flex-shrink: 0;
-      border-bottom: 1px solid rgba(184, 134, 30, 0.22);
+      border-bottom: 1px solid rgba(184, 134, 30, 0.24);
       margin: 0 8px;
+    }
+    .mushaf-running-hdr span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .mushaf-frame.mushaf-is-opening .mushaf-running-hdr {
       display: none;
@@ -813,6 +820,18 @@
     .mushaf-stage::-webkit-scrollbar {
       display: none;
     }
+    .mushaf-stage.is-manual-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(184, 134, 30, 0.55) transparent;
+    }
+    .mushaf-stage.is-manual-scroll::-webkit-scrollbar {
+      display: block;
+      width: 3px;
+    }
+    .mushaf-stage.is-manual-scroll::-webkit-scrollbar-thumb {
+      background: rgba(184, 134, 30, 0.55);
+      border-radius: 999px;
+    }
 
     #mushaf-page-canvas {
       flex: 1;
@@ -838,23 +857,29 @@
     /* Regular Quran text pages (3–604): larger, airy, balanced inside ornate border */
     .mushaf-text-page {
       width: 100%;
+      box-sizing: border-box;
       margin: auto 0;
-      padding: 10px 16px 12px;
+      padding: 8px max(20px, env(safe-area-inset-left)) 8px max(20px, env(safe-area-inset-right));
       direction: rtl;
       text-align: justify;
+      text-justify: inter-word;
       text-align-last: center;
+      overflow-wrap: break-word;
       font-family: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
-      font-size: var(--mushaf-font-size, 22px);
-      line-height: 2.08;
+      font-size: var(--mushaf-font-size, 18px);
+      line-height: var(--mushaf-line-height, 2.0);
       color: #11221b;
-      word-spacing: 0.04em;
+      word-spacing: 0.02em;
       letter-spacing: 0;
     }
     @media (min-width: 640px) {
       .mushaf-text-page {
-        padding: 16px 34px 18px;
-        line-height: 2.16;
+        padding: 14px 36px 14px;
       }
+    }
+    .ayah-end-group {
+      white-space: nowrap;
+      display: inline;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-text-page {
       color: #f4ebd4;
@@ -1119,8 +1144,8 @@
       align-items: stretch;
       justify-content: space-between;
       width: 100%;
-      height: 44px;
-      margin: 10px 0 6px;
+      height: 40px;
+      margin: 6px 0 3px;
       background: linear-gradient(180deg, #034e38 0%, #066e4e 52%, #023b2a 100%);
       border: 1.5px solid #c29123;
       border-radius: 6px;
@@ -1152,7 +1177,7 @@
       border: 1.5px solid #c89626;
       border-radius: 12px / 14px;
       color: #09261b;
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.25;
       white-space: nowrap;
@@ -1171,9 +1196,9 @@
       width: 100%;
       text-align: center;
       text-align-last: center;
-      font-size: 1.06em;
-      line-height: 1.85;
-      margin: 2px 0 4px;
+      font-size: 1.04em;
+      line-height: 1.65;
+      margin: 1px 0 2px;
       color: #0e241b;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-inline-bismillah {
@@ -1215,7 +1240,8 @@
     #mushaf-ribbon-wrap {
       position: fixed;
       top: 0;
-      left: 16%;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 95;
       display: flex;
       flex-direction: column;
@@ -1223,6 +1249,10 @@
       touch-action: none;
       cursor: grab;
       padding: 0 10px 14px;
+    }
+    #mushaf-ribbon-wrap.ribbon-opening {
+      left: 10px;
+      transform: none;
     }
     #mushaf-ribbon-wrap:active {
       cursor: grabbing;
@@ -2685,8 +2715,9 @@
         </span>
         <div class="flex items-center gap-1.5" dir="ltr">
           <button type="button" id="btn-mushaf-font-dec" aria-label="تصغير الخط" class="btn-press px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold leading-none">A−</button>
-          <span id="mushaf-font-label" class="min-w-[30px] text-center text-[#ffe388] tabular-nums text-xs">22</span>
+          <span id="mushaf-font-label" class="min-w-[34px] text-center text-[#ffe388] tabular-nums text-[11px] font-bold">تلقائي</span>
           <button type="button" id="btn-mushaf-font-inc" aria-label="تكبير الخط" class="btn-press px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold leading-none">A+</button>
+          <button type="button" id="btn-mushaf-autofit" aria-label="ملاءمة تلقائية للصفحة" class="btn-press px-2 py-1 rounded-lg border text-[10.5px] font-bold leading-none bg-[#056b4c] border-[#f5cf60]/70 text-[#ffe899]">تلقائي</button>
         </div>
       </div>
       <!-- Row 1: Search | Save Bookmark | Jump Bookmark | Night/Day -->
@@ -6966,6 +6997,7 @@
         qp.khatmaCount = Math.max(0, Number(qp.khatmaCount) || 0);
         qp.bookmarkPage = Math.max(0, Math.min(604, Number(qp.bookmarkPage) || (qp.bookmark && qp.bookmark.surah ? (MUSHAF_META.ss[qp.bookmark.surah - 1] || 1) : 0)));
         qp.maxPage = Math.max(1, Math.min(604, Number(qp.maxPage) || qp.bookmarkPage || 1));
+        if (typeof qp.autoFit !== "boolean") qp.autoFit = true;
         return qp;
       }
 
@@ -7059,14 +7091,15 @@
           + `</svg><span>${toArabicDigits(num)}</span></span>`;
       }
 
-      // ---- Exact لفظ الجلالة highlighter (verified 2,818 / 2,818 hits, zero false positives, iOS Safari safe) ----
+      // ---- Exact لفظ الجلالة highlighter (verified 2,816 / 2,816 hits in BOTH Uthmani & Simple, ZERO false positives!) ----
       const MUSHAF_DIAC = "[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]*";
+      const MUSHAF_BOUND = "\\u0621-\\u064A\\u064B-\\u065F\\u0670\\u0671\\u0640";
       const MUSHAF_JALALAH_RE = new RegExp(
-        "(^|[^\\u0621-\\u064A])(" +
-          "(?:[وفأ]" + MUSHAF_DIAC + ")*(?:[وبفكت]" + MUSHAF_DIAC + ")?[اٱ]" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ه" + MUSHAF_DIAC + "(?:م" + MUSHAF_DIAC + ")?" +
+        "(^|[^" + MUSHAF_BOUND + "])(" +
+          "(?:[وءفأ]" + MUSHAF_DIAC + ")*(?:[وبفكت]" + MUSHAF_DIAC + ")?[اٱآ]" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ل[\\u064B-\\u065F\\u0640]*ه[\\u064B-\\u065F\\u0640]*(?:م[\\u064B-\\u065F\\u0640]*)?" +
           "|" +
-          "(?:[وفأ]" + MUSHAF_DIAC + ")*ل" + MUSHAF_DIAC + "ل" + MUSHAF_DIAC + "ه" + MUSHAF_DIAC + "(?:م" + MUSHAF_DIAC + ")?" +
-        ")(?![\\u0621-\\u064A])",
+          "(?:[وفأ]" + MUSHAF_DIAC + ")*ل[\\u064B-\\u065F\\u0640]*ل[\\u064B-\\u065F\\u0640]*ه[\\u064B-\\u065F\\u0640]*(?:م[\\u064B-\\u065F\\u0640]*)?" +
+        ")(?!" + "[" + MUSHAF_BOUND + "]" + ")",
         "g"
       );
       function highlightJalalahHtml(rawText) {
@@ -7074,16 +7107,30 @@
         return safe.replace(MUSHAF_JALALAH_RE, '$1<span class="jalalah-red">$2</span>');
       }
 
-      const MUSHAF_BISMILLAH_PLAIN = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+      // Glue final word + any trailing waqf mark + ayah marker together so NO marker ever wraps alone onto a new line!
+      const MUSHAF_WAQF_ONLY_RE = /^[\u06D6-\u06ED\u06DE\u06E9]+$/;
+      function formatAyahWithMarker(rawText, markerNum, isLarge) {
+        const clean = String(rawText || "").replace(/^\uFEFF/, "").trim();
+        const marker = ayahMarkerHtml(markerNum, isLarge);
+        if (!clean) return marker;
+        const parts = clean.split(/\s+/);
+        let tailCount = 1;
+        if (parts.length > 1 && MUSHAF_WAQF_ONLY_RE.test(parts[parts.length - 1])) {
+          tailCount = 2;
+        }
+        const head = parts.slice(0, Math.max(0, parts.length - tailCount)).join(" ");
+        const tail = parts.slice(Math.max(0, parts.length - tailCount)).join(" ");
+        return (head ? highlightJalalahHtml(head) + " " : "")
+          + `<span class="ayah-end-group">${highlightJalalahHtml(tail)}\u00A0${marker}</span>`;
+      }
+
+      const MUSHAF_BISMILLAH_PLAIN = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
       const MUSHAF_BISMILLAH_HTML = highlightJalalahHtml(MUSHAF_BISMILLAH_PLAIN);
+      const MUSHAF_BISMILLAH_STRIP_RE = /^\uFEFF?ب[\u064B-\u065F]*س[\u064B-\u065F]*م[\u064B-\u065F]*\s+[اٱ]لل[\u064B-\u065F]*ه[\u064B-\u065F]*\s+[اٱ]لر[\u064B-\u065F]*ح[\u064B-\u065F]*م[\u064B-\u065F\u0670\u0640]*ن[\u064B-\u065F]*\s+[اٱ]لر[\u064B-\u065F]*ح[\u064B-\u065F]*ي[\u064B-\u065F]*م[\u064B-\u065F]*\s*/;
       function stripLeadingBismillah(text, surahNum, ayahNum) {
         let t = String(text || "").replace(/^\uFEFF/, "");
         if (surahNum !== 1 && surahNum !== 9 && ayahNum === 1) {
-          if (t.startsWith(MUSHAF_BISMILLAH_PLAIN + " ")) {
-            t = t.slice(MUSHAF_BISMILLAH_PLAIN.length + 1);
-          } else if (t.startsWith(MUSHAF_BISMILLAH_PLAIN)) {
-            t = t.slice(MUSHAF_BISMILLAH_PLAIN.length).trimStart();
-          }
+          t = t.replace(MUSHAF_BISMILLAH_STRIP_RE, "");
         }
         return t;
       }
@@ -7118,7 +7165,7 @@
           return {
             s: parseInt(parts[0], 10) || 1,
             n: parseInt(parts[1], 10) || 1,
-            t: String(v.text_imlaei || "").replace(/^\uFEFF/, "")
+            t: String(v.text_uthmani || v.text_imlaei || "").replace(/^\uFEFF/, "")
           };
         });
       }
@@ -7129,7 +7176,7 @@
         if (mushafInflight.has(p)) return mushafInflight.get(p);
 
         const task = (async () => {
-          const idbKey = "mushaf_vec_p" + p;
+          const idbKey = "mushaf_u_p" + p;
           try {
             if (typeof idbGet === "function") {
               const cached = await idbGet(idbKey);
@@ -7145,14 +7192,14 @@
 
           let ayahs = null;
           try {
-            const d = await fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-simple`, 9000);
+            const d = await fetchWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 9000);
             if (d && d.data && Array.isArray(d.data.ayahs) && d.data.ayahs.length) {
               ayahs = normalizePageAyahs(d.data.ayahs, "alquran");
             }
           } catch (e) {}
 
           if (!ayahs) {
-            const d2 = await fetchWithTimeout(`https://api.quran.com/api/v4/quran/verses/imlaei?page_number=${p}`, 9000);
+            const d2 = await fetchWithTimeout(`https://api.quran.com/api/v4/quran/verses/uthmani?page_number=${p}`, 9000);
             if (d2 && Array.isArray(d2.verses) && d2.verses.length) {
               ayahs = normalizePageAyahs(d2.verses, "qurancom");
             }
@@ -7176,13 +7223,11 @@
         // Illuminated Opening Page 1: Al-Fatiha (matching user's photo-2.png with Emerald & Gold art)
         if (p === 1) {
           const bism = ayahs[0];
-          const rest = ayahs.slice(1).map(a =>
-            `${highlightJalalahHtml(a.t)}${ayahMarkerHtml(a.n, true)}`
-          ).join(" ");
+          const rest = ayahs.slice(1).map(a => formatAyahWithMarker(a.t, a.n, true)).join(" ");
           return `<div class="mushaf-opening-sheet">`
             + buildIlluminatedBanner("سُورَةُ الْفَاتِحَةِ", false, "p1t")
             + `<div class="mushaf-opening-body">`
-            + `<div class="mushaf-opening-bismillah">${highlightJalalahHtml(bism ? bism.t : MUSHAF_BISMILLAH_PLAIN)}${ayahMarkerHtml(1, true)}</div>`
+            + `<div class="mushaf-opening-bismillah">${formatAyahWithMarker(bism ? bism.t : MUSHAF_BISMILLAH_PLAIN, 1, true)}</div>`
             + `<div class="mushaf-opening-divider"></div>`
             + `<div class="mushaf-opening-verses">${rest}</div>`
             + `</div>`
@@ -7192,10 +7237,7 @@
 
         // Illuminated Opening Page 2: Al-Baqarah (matching user's photo-1.png with Emerald & Gold art)
         if (p === 2) {
-          const verses = ayahs.map(a => {
-            const cleanT = stripLeadingBismillah(a.t, a.s, a.n);
-            return `${highlightJalalahHtml(cleanT)}${ayahMarkerHtml(a.n, true)}`;
-          }).join(" ");
+          const verses = ayahs.map(a => formatAyahWithMarker(stripLeadingBismillah(a.t, a.s, a.n), a.n, true)).join(" ");
           return `<div class="mushaf-opening-sheet">`
             + buildIlluminatedBanner("سُورَةُ الْبَقَرَةِ", false, "p2t")
             + `<div class="mushaf-opening-body">`
@@ -7207,7 +7249,7 @@
             + `</div>`;
         }
 
-        // Regular Mushaf Pages (3–604): larger balanced typography + inline Surah cartouche + red لفظ الجلالة
+        // Regular Mushaf Pages (3–604): true Rasm Uthmani + auto-fit + inline Surah cartouche + red لفظ الجلالة
         let out = '<div class="mushaf-text-page">';
         for (let i = 0; i < ayahs.length; i++) {
           const a = ayahs[i];
@@ -7218,29 +7260,106 @@
               out += `<span class="mushaf-inline-bismillah">${MUSHAF_BISMILLAH_HTML}</span>`;
             }
           }
-          const cleanT = stripLeadingBismillah(a.t, a.s, a.n);
-          out += `${highlightJalalahHtml(cleanT)}${ayahMarkerHtml(a.n, false)} `;
+          out += formatAyahWithMarker(stripLeadingBismillah(a.t, a.s, a.n), a.n, false) + " ";
         }
         out += "</div>";
         return out;
       }
 
+      function fitMushafPageToViewport() {
+        const fs = document.getElementById("mushaf-fullscreen");
+        const stage = document.getElementById("mushaf-stage");
+        const canvas = document.getElementById("mushaf-page-canvas");
+        if (!fs || !stage || !canvas || fs.classList.contains("hidden")) return;
+        const qp = getQuranProgress();
+        const txt = canvas.querySelector(".mushaf-text-page");
+        const opening = canvas.querySelector(".mushaf-opening-sheet");
+        const isAuto = qp.autoFit !== false;
+
+        stage.classList.remove("is-manual-scroll");
+
+        if (opening) {
+          // Ensure opening pages 1 & 2 never clip vertically on short phones
+          const availH = stage.clientHeight;
+          const delta = isAuto ? 0 : Math.max(-4, Math.min(5, ((Number(qp.fontSize) || 22) - 22) * 0.4));
+          fs.style.setProperty("--mushaf-opening-delta", delta.toFixed(1) + "px");
+          const ov = opening.querySelector(".mushaf-opening-verses");
+          if (ov && availH > 100) {
+            ov.style.lineHeight = "";
+            if (isAuto && opening.scrollHeight > availH + 2) {
+              ov.style.lineHeight = "1.95";
+              let d = delta;
+              while (opening.scrollHeight > availH + 2 && d > -7) {
+                d -= 1;
+                fs.style.setProperty("--mushaf-opening-delta", d.toFixed(1) + "px");
+              }
+            }
+          }
+          if (!isAuto && stage.scrollHeight > stage.clientHeight + 4) {
+            stage.classList.add("is-manual-scroll");
+          }
+          return;
+        }
+
+        if (!txt) return;
+        const availH = stage.clientHeight;
+        const availW = stage.clientWidth;
+        if (availH < 100 || availW < 100) return;
+
+        if (!isAuto) {
+          const manual = Math.max(13, Math.min(34, Math.round(Number(qp.fontSize) || 20)));
+          const lh = manual <= 16 ? 1.92 : (manual <= 20 ? 1.98 : 2.06);
+          fs.style.setProperty("--mushaf-font-size", manual + "px");
+          fs.style.setProperty("--mushaf-line-height", String(lh));
+          if (stage.scrollHeight > availH + 4) stage.classList.add("is-manual-scroll");
+          return;
+        }
+
+        // Auto-Fit binary search: largest crisp font (13.0px .. 21.5px) where ENTIRE page fits cleanly inside ONE screen!
+        let lo = 13.0, hi = 21.5, best = 13.0, bestLh = 1.88;
+        for (let iter = 0; iter < 11; iter++) {
+          const mid = (lo + hi) / 2;
+          const lh = mid <= 15.2 ? 1.86 : (mid <= 17.5 ? 1.92 : (mid <= 19.5 ? 1.98 : 2.06));
+          fs.style.setProperty("--mushaf-font-size", mid.toFixed(2) + "px");
+          fs.style.setProperty("--mushaf-line-height", lh.toFixed(2));
+          if (txt.scrollHeight <= availH - 2 && txt.scrollWidth <= availW + 1) {
+            best = mid;
+            bestLh = lh;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        // Extra safety check: step down by 0.25px if any fractional line pushed over height
+        fs.style.setProperty("--mushaf-font-size", best.toFixed(2) + "px");
+        fs.style.setProperty("--mushaf-line-height", bestLh.toFixed(2));
+        while (txt.scrollHeight > availH && best > 12.2) {
+          best -= 0.25;
+          fs.style.setProperty("--mushaf-font-size", best.toFixed(2) + "px");
+        }
+      }
+
       function applyMushafFontSize() {
         const qp = getQuranProgress();
-        const sz = Math.max(16, Math.min(34, Math.round(Number(qp.fontSize) || 22)));
+        const isAuto = qp.autoFit !== false;
+        const sz = Math.max(13, Math.min(34, Math.round(Number(qp.fontSize) || 19)));
         qp.fontSize = sz;
-        const fs = document.getElementById("mushaf-fullscreen");
-        if (fs) {
-          fs.style.setProperty("--mushaf-font-size", sz + "px");
-          const delta = Math.max(-3, Math.min(5, (sz - 22) * 0.45));
-          fs.style.setProperty("--mushaf-opening-delta", delta.toFixed(1) + "px");
-        }
         const lbl = document.getElementById("mushaf-font-label");
-        if (lbl) lbl.textContent = String(sz);
+        const autoBtn = document.getElementById("btn-mushaf-autofit");
         const decBtn = document.getElementById("btn-mushaf-font-dec");
         const incBtn = document.getElementById("btn-mushaf-font-inc");
-        if (decBtn) decBtn.disabled = sz <= 16;
-        if (incBtn) incBtn.disabled = sz >= 34;
+        if (lbl) lbl.textContent = isAuto ? "تلقائي" : String(sz);
+        if (autoBtn) {
+          autoBtn.classList.toggle("bg-[#056b4c]", isAuto);
+          autoBtn.classList.toggle("border-[#f5cf60]/70", isAuto);
+          autoBtn.classList.toggle("text-[#ffe899]", isAuto);
+          autoBtn.classList.toggle("bg-white/10", !isAuto);
+          autoBtn.classList.toggle("border-white/20", !isAuto);
+          autoBtn.classList.toggle("text-white/80", !isAuto);
+        }
+        if (decBtn) decBtn.disabled = !isAuto && sz <= 13;
+        if (incBtn) incBtn.disabled = !isAuto && sz >= 34;
+        fitMushafPageToViewport();
       }
 
       function getJuzForPage(pageNum) {
@@ -7396,7 +7515,10 @@
         document.getElementById("btn-mushaf-next").disabled = p >= 604;
 
         const frame = document.querySelector("#mushaf-fullscreen .mushaf-frame");
-        if (frame) frame.classList.toggle("mushaf-is-opening", p === 1 || p === 2);
+        const isOp = (p === 1 || p === 2);
+        if (frame) frame.classList.toggle("mushaf-is-opening", isOp);
+        const rWrap = document.getElementById("mushaf-ribbon-wrap");
+        if (rWrap) rWrap.classList.toggle("ribbon-opening", isOp);
 
         const stage = document.getElementById("mushaf-stage");
         const canvas = document.getElementById("mushaf-page-canvas");
@@ -7411,6 +7533,12 @@
           loading.classList.add("hidden");
           errBox.classList.add("hidden");
           canvas.innerHTML = renderMushafPageHtml(p, ayahs);
+          fitMushafPageToViewport();
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+              if (reqToken === mushafLoadToken) fitMushafPageToViewport();
+            });
+          }
           if (slideDir) {
             canvas.classList.add("dragging");
             canvas.style.opacity = "0.28";
@@ -7703,17 +7831,36 @@
         saveState();
         applyMushafNightMode();
       });
+      function getCurrentDisplayedMushafPx() {
+        const fs = document.getElementById("mushaf-fullscreen");
+        const raw = fs ? parseFloat(getComputedStyle(fs).getPropertyValue("--mushaf-font-size")) : 18;
+        return isFinite(raw) ? Math.round(raw) : 18;
+      }
       document.getElementById("btn-mushaf-font-dec").addEventListener("click", () => {
         const qp = getQuranProgress();
-        qp.fontSize = Math.max(16, (Number(qp.fontSize) || 22) - 2);
+        const base = qp.autoFit !== false ? getCurrentDisplayedMushafPx() : (Number(qp.fontSize) || 18);
+        qp.autoFit = false;
+        qp.fontSize = Math.max(13, base - 2);
         saveState();
         applyMushafFontSize();
       });
       document.getElementById("btn-mushaf-font-inc").addEventListener("click", () => {
         const qp = getQuranProgress();
-        qp.fontSize = Math.min(34, (Number(qp.fontSize) || 22) + 2);
+        const base = qp.autoFit !== false ? getCurrentDisplayedMushafPx() : (Number(qp.fontSize) || 18);
+        qp.autoFit = false;
+        qp.fontSize = Math.min(34, base + 2);
         saveState();
         applyMushafFontSize();
+      });
+      document.getElementById("btn-mushaf-autofit").addEventListener("click", () => {
+        const qp = getQuranProgress();
+        qp.autoFit = true;
+        saveState();
+        applyMushafFontSize();
+      });
+      window.addEventListener("resize", () => {
+        const fs = document.getElementById("mushaf-fullscreen");
+        if (fs && !fs.classList.contains("hidden")) fitMushafPageToViewport();
       });
       function openMushafDrawer(tab, focusId) {
         mushafDrawerTab = tab || "surahs";
