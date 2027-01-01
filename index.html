@@ -1395,11 +1395,15 @@
 
               <div class="space-y-1.5">
                 <label for="pt-muadhin-select" class="block text-xs font-bold text-[var(--foreground)]">صوت المؤذن</label>
-                <div class="flex items-center gap-2">
-                  <select id="pt-muadhin-select" class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
-                  <button type="button" id="btn-pt-test-adhan" class="btn-press px-3.5 py-2 rounded-xl soft-gold border border-[var(--gold-border)] text-[var(--gold)] text-xs font-extrabold shrink-0">▶ تجربة</button>
+                <div class="flex items-center gap-2 min-w-0">
+                  <select id="pt-muadhin-select" class="flex-1 min-w-0 w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-2.5 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] truncate"></select>
+                  <button type="button" id="btn-pt-test-adhan" class="btn-press px-3 py-2 rounded-xl soft-gold border border-[var(--gold-border)] text-[var(--gold)] text-xs font-extrabold shrink-0 whitespace-nowrap">▶ تجربة</button>
                 </div>
-                <div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">يتطلب بث صوت المؤذن اتصالاً بالإنترنت (يعمل تنبيه النغمة الهادئة تلقائياً دون إنترنت). بالنسبة لصوت الشيخ شبر معلة، لا يتوفر رابط MP3 مباشر حالياً في المكتبات الصوتية المفتوحة — ويمكن إضافته مباشرةً إذا أرفقت ملفه الصوتي.</div>
+                <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+                  <span id="pt-adhan-offline-status" class="text-[11px] font-bold text-[var(--primary)]">جاري التحقق من الحفظ بدون إنترنت...</span>
+                  <button type="button" id="btn-pt-cache-adhan" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)] text-[11px] font-bold text-[var(--foreground)]">حفظ للعمل بدون إنترنت</button>
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">جميع الأذانات مدمجة داخل التطبيق (9 أصوات عراقية وشيعية) وتعمل دون إنترنت بعد حفظها على جهازك. بالنسبة للشيخ شبر معلة، لا يتوفر رابط MP3 مباشر له حالياً في المكتبات المفتوحة — ويمكن إضافته فوراً إذا أرفقت ملفه الصوتي.</div>
               </div>
             </div>
 
@@ -7429,12 +7433,17 @@
         { key: "midnight", label: "منتصف الليل الشرعي", note: "المتوسط بين الغروب والفجر (آخر وقت العشاءين)", minor: true }
       ];
 
+      const ADHAN_CACHE_NAME = "salati-adhan-audio-v1";
       const ADHAN_MUADHINS = [
-        { id: "amer", name: "عامر الكاظمي", url: "https://shiavoice.com/stream-8h6nr" },
-        { id: "maytham", name: "الشيخ ميثم التمار (مقام حجاز)", url: "https://shiavoice.com/stream-rBs5V" },
-        { id: "jalil", name: "جليل الكربلائي", url: "https://shiavoice.com/stream-UKMYP" },
-        { id: "moazzin", name: "رحيم مؤذن زاده أردبيلي", url: "https://shiavoice.com/stream-j7q3b" },
-        { id: "nizar", name: "نزار القطري", url: "https://shiavoice.com/stream-PywJt" }
+        { id: "amer", name: "عامر الكاظمي (العراق)", url: "./audio/amer.mp3" },
+        { id: "maytham", name: "الشيخ ميثم التمار — مقام حجاز (العراق)", url: "./audio/maytham.mp3" },
+        { id: "jalil", name: "جليل الكربلائي (كربلاء المقدسة)", url: "./audio/jalil.mp3" },
+        { id: "farid", name: "فريد النجفي (النجف الأشرف)", url: "./audio/farid.mp3" },
+        { id: "hani", name: "السيد هاني الموسوي (البصرة)", url: "./audio/hani.mp3" },
+        { id: "ahmed", name: "الشيخ أحمد النجفي (النجف الأشرف)", url: "./audio/ahmed.mp3" },
+        { id: "abu_alhawatim", name: "أبو الحواتم الطائي (العراق)", url: "./audio/abu_alhawatim.mp3" },
+        { id: "nizar", name: "نزار القطري", url: "./audio/nizar.mp3" },
+        { id: "moazzin", name: "رحيم مؤذن زاده أردبيلي", url: "./audio/moazzin.mp3" }
       ];
       const PT_METHODS = {
         jafari: { badge: "المذهب الجعفري", label: "جعفري (حقيبة المؤمن)", fAng: 16.0, mAng: 4.0, isJafari: true },
@@ -7591,13 +7600,58 @@
         const banner = document.getElementById("adhan-alert-banner");
         if (banner) banner.classList.add("hidden");
       }
+      async function ensureMuadhinCached(muadhinObj, silent) {
+        if (typeof caches === "undefined" || !muadhinObj) return false;
+        try {
+          const cache = await caches.open(ADHAN_CACHE_NAME);
+          const existing = await cache.match(muadhinObj.url);
+          if (existing) { updateAdhanOfflineUI(); return true; }
+          const resp = await fetch(muadhinObj.url);
+          if (resp.ok) {
+            await cache.put(muadhinObj.url, resp);
+            updateAdhanOfflineUI();
+            if (!silent) showToast(`تم حفظ أذان ${muadhinObj.name} للعمل بدون إنترنت ✓`);
+            return true;
+          }
+        } catch (e) {}
+        updateAdhanOfflineUI();
+        return false;
+      }
+
+      async function updateAdhanOfflineUI() {
+        const st = document.getElementById("pt-adhan-offline-status");
+        const btn = document.getElementById("btn-pt-cache-adhan");
+        if (!st || !btn) return;
+        if (typeof caches === "undefined") { st.textContent = "المتصفح لا يدعم التخزين المحلي للصوت"; btn.classList.add("hidden"); return; }
+        const ps = getPrayerSettings();
+        const m = ADHAN_MUADHINS.find(x => x.id === ps.muadhinId) || ADHAN_MUADHINS[0];
+        try {
+          const cache = await caches.open(ADHAN_CACHE_NAME);
+          const hit = await cache.match(m.url);
+          if (hit) {
+            st.textContent = "محفوظ على جهازك — يعمل دون إنترنت ✓";
+            st.className = "text-[11px] font-bold text-[var(--primary)]";
+            btn.textContent = "حفظ جميع الأصوات (9)";
+          } else {
+            st.textContent = "غير محفوظ محلياً بعد";
+            st.className = "text-[11px] font-bold text-[var(--gold)]";
+            btn.textContent = "حفظ هذا الأذان بدون إنترنت";
+          }
+        } catch (e) {}
+      }
+
       function playAdhanAudio(isPreview) {
         const ps = getPrayerSettings();
         const m = ADHAN_MUADHINS.find(x => x.id === ps.muadhinId) || ADHAN_MUADHINS[0];
         const audio = document.getElementById("adhan-audio-player");
         if (!audio) return;
-        stopAdhanAudio();
-        audio.src = m.url;
+        if (adhanPlaying) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+        if (audio.getAttribute("src") !== m.url) {
+          audio.setAttribute("src", m.url);
+          try { audio.load(); } catch (e) {}
+        } else {
+          try { audio.currentTime = 0; } catch (e) {}
+        }
         adhanPlaying = true;
         updateAdhanTestBtn();
         audio.onended = () => { adhanPlaying = false; updateAdhanTestBtn(); };
@@ -7605,7 +7659,7 @@
           adhanPlaying = false;
           updateAdhanTestBtn();
           if (typeof playAlarmChime === "function") playAlarmChime();
-          if (isPreview) showToast("تعذّر تحميل بث الأذان حالياً — تحقق من الإنترنت");
+          if (isPreview) showToast("تعذّر تشغيل ملف الأذان — تحقق من الاتصال أو احفظه محلياً");
         };
         const p = audio.play();
         if (p && typeof p.catch === "function") {
@@ -7613,9 +7667,11 @@
             adhanPlaying = false;
             updateAdhanTestBtn();
             if (typeof playAlarmChime === "function") playAlarmChime();
-            if (isPreview) showToast("اضغط مجدداً للسماح بتشغيل الصوت في المتصفح");
+            if (isPreview) showToast("المتصفح منع التشغيل التلقائي — اضغط تجربة مرة أخرى");
           });
         }
+        // Cache silently in background so next time it works 100% offline!
+        ensureMuadhinCached(m, true);
       }
 
       function checkPrayerTimeAlerts() {
@@ -7829,6 +7885,7 @@
           }).join("");
         }
         updatePrayerLiveStrip();
+        updateAdhanOfflineUI();
       }
 
       function setPrayerCity(city) {
@@ -7872,8 +7929,32 @@
         const ps = getPrayerSettings();
         ps.muadhinId = e.target.value;
         saveState();
+        const m = ADHAN_MUADHINS.find(x => x.id === ps.muadhinId);
+        if (m) ensureMuadhinCached(m, true);
         if (adhanPlaying) playAdhanAudio(true);
         renderPrayerTimesTab();
+      });
+      document.getElementById("btn-pt-cache-adhan").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-pt-cache-adhan");
+        const ps = getPrayerSettings();
+        const m = ADHAN_MUADHINS.find(x => x.id === ps.muadhinId) || ADHAN_MUADHINS[0];
+        if (typeof caches === "undefined") { showToast("غير مدعوم في هذا المتصفح"); return; }
+        const cache = await caches.open(ADHAN_CACHE_NAME);
+        const hasCur = await cache.match(m.url);
+        if (btn) btn.disabled = true;
+        if (!hasCur) {
+          showToast("جاري حفظ الأذان المختار على جهازك...");
+          await ensureMuadhinCached(m, false);
+        } else {
+          let saved = 0;
+          showToast("جاري حفظ جميع أصوات الأذان (9 مؤذنين)...");
+          for (const item of ADHAN_MUADHINS) {
+            if (await ensureMuadhinCached(item, true)) saved++;
+          }
+          showToast(`تم حفظ ${saved} / ${ADHAN_MUADHINS.length} أصوات أذان للعمل بدون إنترنت ✓`);
+        }
+        if (btn) btn.disabled = false;
+        updateAdhanOfflineUI();
       });
       document.getElementById("btn-pt-test-adhan").addEventListener("click", () => {
         if (adhanPlaying) stopAdhanAudio();
