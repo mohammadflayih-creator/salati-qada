@@ -2012,24 +2012,31 @@
   <div id="campaign-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="campaign-modal-title">
     <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-xl fade-in">
       <div class="flex items-center justify-between">
-        <h3 id="campaign-modal-title" class="text-base font-bold text-[var(--foreground)]">حملة قضاء جديدة</h3>
+        <h3 id="campaign-modal-title" class="text-base font-bold text-[var(--foreground)]">حملة جديدة</h3>
         <button type="button" data-close-modal="campaign-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
+      <!-- Campaign Type Toggle -->
+      <div id="cmp-type-switch" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+        <button type="button" id="btn-cmp-type-qada" data-cmp-type="qada" class="btn-press py-2 px-2.5 rounded-lg text-xs font-bold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">حملة قضاء صلاة</button>
+        <button type="button" id="btn-cmp-type-khatma" data-cmp-type="khatma" class="btn-press py-2 px-2.5 rounded-lg text-xs font-bold transition-colors text-[var(--muted-foreground)]">حملة ختمة قرآنية</button>
+      </div>
+
       <div class="space-y-3">
         <label class="block space-y-1">
-          <span class="text-xs font-medium text-[var(--muted-foreground)]">اسم المتوفي / المتوفاة</span>
+          <span id="cmp-form-name-label" class="text-xs font-medium text-[var(--muted-foreground)]">اسم المتوفي / المتوفاة</span>
           <input id="cmp-form-name" type="text" maxlength="100" placeholder="مثال: المرحوم فلان بن فلان" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         </label>
 
         <label class="block space-y-1">
-          <span class="text-xs font-medium text-[var(--muted-foreground)]">دعاء أو ملاحظة (اختياري)</span>
-          <input id="cmp-form-note" type="text" maxlength="160" placeholder="رحم الله من قرأ الفاتحة وشارك في القضاء" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <span id="cmp-form-note-label" class="text-xs font-medium text-[var(--muted-foreground)]">دعاء أو ملاحظة (اختياري)</span>
+          <input id="cmp-form-note" type="text" maxlength="200" placeholder="رحم الله من قرأ الفاتحة وشارك في القضاء" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         </label>
 
-        <div class="space-y-2 pt-1">
+        <!-- Qada Prayer Section -->
+        <div id="cmp-qada-section" class="space-y-2 pt-1">
           <div class="flex items-center justify-between text-xs">
             <span class="font-medium text-[var(--foreground)]">عدد الأيام المطلوب قضاؤها</span>
             <span class="text-[var(--muted-foreground)]">لكل فرض</span>
@@ -2042,6 +2049,50 @@
             <button type="button" data-cmp-days="365" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">سنة (365)</button>
           </div>
           <div id="cmp-form-prayers" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1"></div>
+        </div>
+
+        <!-- Quran Khatma Section -->
+        <div id="cmp-khatma-section" class="hidden space-y-3 pt-1">
+          <div class="space-y-1.5">
+            <span class="block text-xs font-bold text-[var(--foreground)]">طريقة تقسيم الختمة</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-khatma-div="juz" class="khatma-div-btn btn-press rounded-xl p-2.5 border text-right transition-colors bg-[var(--primary)]/10 border-[var(--primary)] text-[var(--foreground)]">
+                <div class="text-xs font-extrabold">أجزاء القرآن</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">30 جزءاً (الأشهر)</div>
+              </button>
+              <button type="button" data-khatma-div="hizb" class="khatma-div-btn btn-press rounded-xl p-2.5 border text-right transition-colors bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]">
+                <div class="text-xs font-extrabold">الأحزاب</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">60 حزباً</div>
+              </button>
+              <button type="button" data-khatma-div="surah" class="khatma-div-btn btn-press rounded-xl p-2.5 border text-right transition-colors bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]">
+                <div class="text-xs font-extrabold">السور</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">114 سورة كاملة</div>
+              </button>
+              <button type="button" data-khatma-div="pages" class="khatma-div-btn btn-press rounded-xl p-2.5 border text-right transition-colors bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]">
+                <div class="text-xs font-extrabold">صفحات (حر)</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">حدد عدد الصفحات لكل حصة</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="cmp-khatma-pages-wrap" class="hidden space-y-2 rounded-xl bg-[var(--content)] border border-[var(--border)] p-3">
+            <div class="flex items-center justify-between text-xs">
+              <label for="cmp-khatma-pages-per" class="font-bold text-[var(--foreground)]">عدد الصفحات لكل مشارك</label>
+              <span id="cmp-khatma-pages-preview" class="text-[11px] text-[var(--primary)] font-semibold tabular-nums">31 حصة</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" data-khatma-pp="5" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] tabular-nums">5</button>
+              <button type="button" data-khatma-pp="10" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] tabular-nums">10</button>
+              <button type="button" data-khatma-pp="15" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] tabular-nums">15</button>
+              <button type="button" data-khatma-pp="20" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] tabular-nums">20</button>
+              <button type="button" data-khatma-pp="30" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] tabular-nums">30</button>
+              <input id="cmp-khatma-pages-per" type="number" min="1" max="302" value="20" class="w-16 rounded-lg bg-[var(--card)] border border-[var(--border)] px-2 py-1 text-xs font-bold tabular-nums text-center text-[var(--foreground)]" />
+            </div>
+          </div>
+
+          <div id="cmp-khatma-hint" class="text-[11px] text-[var(--muted-foreground)] leading-relaxed rounded-xl soft-gold/40 bg-[var(--content)] border border-[var(--gold-border)] p-2.5">
+            يستطيع كل مشارك حجز الجزء باسمه، فتح صفحاته مباشرةً داخل المصحف، ثم الضغط على «تمت القراءة». وعند اكتمال الختمة يظهر دعاء الختم باسم المُهدى إليه مع خيار بدء ختمة جديدة.
+          </div>
         </div>
       </div>
 
@@ -2062,6 +2113,26 @@
         </button>
       </div>
 
+      <!-- Direct Shareable Link Block (for Khatma) -->
+      <div id="cmp-live-link-block" class="hidden space-y-2 rounded-xl bg-[var(--content)] border border-[var(--gold-border)] p-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-extrabold text-[var(--foreground)]">رابط المشاركة المباشر</span>
+          <span id="cmp-live-link-status" class="px-2 py-0.5 rounded-full text-[11px] font-bold soft-gold text-[var(--gold)]">جاري تجهيز الرابط...</span>
+        </div>
+        <div class="flex items-center gap-2 min-w-0">
+          <input id="cmp-share-url" type="text" readonly dir="ltr" class="flex-1 min-w-0 rounded-lg bg-[var(--card)] border border-[var(--border)] px-2.5 py-1.5 text-[11px] text-[var(--foreground)] focus:outline-none" />
+          <button type="button" id="btn-copy-share-url" class="btn-press px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0 whitespace-nowrap">نسخ الرابط</button>
+        </div>
+        <p id="cmp-live-link-note" class="text-[11px] text-[var(--muted-foreground)] leading-relaxed"></p>
+        <details id="cmp-firestore-rules-hint" class="hidden text-[11px] text-[var(--muted-foreground)] space-y-1 pt-1">
+          <summary class="cursor-pointer font-bold text-[var(--primary)]">لتفعيل التحديث المباشر الفوري بين جميع الأجهزة (Firebase Rules)</summary>
+          <p class="leading-relaxed pt-1">أضف السطور التالية داخل Firestore Database ← Rules في لوحة Firebase ثم اضغط Publish:</p>
+          <pre dir="ltr" class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[10px] overflow-x-auto text-[var(--foreground)]">match /shared_khatmas/{id} {
+  allow read, write: if true;
+}</pre>
+        </details>
+      </div>
+
       <div id="cmp-share-only-block" class="space-y-2">
         <div class="text-xs font-semibold text-[var(--foreground)]">1. رسالة مشاركة للمجموعة (واتساب / تيليجرام)</div>
         <textarea id="cmp-share-text" rows="5" readonly class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 text-xs leading-relaxed text-[var(--foreground)] resize-none focus:outline-none"></textarea>
@@ -2070,7 +2141,7 @@
 
       <div id="cmp-merge-section" class="pt-3 border-t border-[var(--card-border)] space-y-2">
         <div id="cmp-merge-heading" class="text-xs font-semibold text-[var(--foreground)]">2. كود المزامنة (لدمج المشاركات بين الأجهزة)</div>
-        <p class="text-xs text-[var(--muted-foreground)]">انسخ كود الحملة وأرسله لصديقك، وعندما يعيده لك الصقه في المربع أدناه لدمج ما صلاه تلقائياً بدون تكرار.</p>
+        <p class="text-xs text-[var(--muted-foreground)]">انسخ كود الحملة وأرسله لصديقك، وعندما يعيده لك الصقه في المربع أدناه لدمج المشاركات تلقائياً بدون تكرار.</p>
         <div id="cmp-export-row" class="flex gap-2">
           <button type="button" id="btn-copy-sync-code" class="btn-press flex-1 py-2 rounded-xl card-surface text-xs font-medium text-[var(--foreground)]">نسخ كود المزامنة</button>
           <button type="button" id="btn-download-cmp" class="btn-press px-3 py-2 rounded-xl card-surface text-xs font-medium text-[var(--foreground)]">تحميل ملف</button>
@@ -2533,6 +2604,32 @@
     </div>
   </div>
 
+  <!-- Khatma Campaign Completion Modal -->
+  <div id="khatma-complete-modal" class="hidden fixed inset-0 z-[102] modal-backdrop items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="khatma-complete-title">
+    <div class="card-surface rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-[var(--gold)] fade-in">
+      <div class="islamic-hero px-4 py-4 text-center space-y-1 shrink-0 relative">
+        <button type="button" data-close-modal="khatma-complete-modal" class="btn-press absolute top-3 left-3 p-1.5 rounded-lg bg-white/15 text-white hover:bg-white/25" aria-label="إغلاق">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="text-2xl">✨📖✨</div>
+        <h3 id="khatma-complete-title" class="text-base sm:text-lg font-extrabold text-[#ffe388]">تقبّل الله! اكتملت الختمة القرآنية</h3>
+        <div id="khatma-complete-person" class="text-sm font-bold text-white"></div>
+        <div id="khatma-complete-meta" class="text-[11px] text-white/85"></div>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 text-center leading-loose" style="font-family: 'Amiri', serif; font-size: 18px;">
+        <p class="font-bold text-[var(--gold)]">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p>صَدَقَ اللَّهُ الْعَلِيُّ الْعَظِيمُ، وَبَلَّغَ رَسُولُهُ النَّبِيُّ الْكَرِيمُ، وَنَحْنُ عَلَىٰ ذَٰلِكَ مِنَ الشَّاهِدِينَ وَالشَّاكِرِينَ.</p>
+        <p>اللَّهُمَّ ارْحَمْنَا بِالْقُرْآنِ، وَاجْعَلْهُ لَنَا إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً. اللَّهُمَّ ذَكِّرْنَا مِنْهُ مَا نُسِّينَا، وَعَلِّمْنَا مِنْهُ مَا جَهِلْنَا، وَارْزُقْنَا تِلَاوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ، وَاجْعَلْهُ لَنَا حُجَّةً يَا رَبَّ الْعَالَمِينَ.</p>
+        <p id="khatma-complete-dedication" class="rounded-xl bg-[var(--content)] border border-[var(--gold-border)] p-3 text-[17px] text-[var(--foreground)]"></p>
+        <p class="font-bold text-[var(--primary)]">وَصَلَّى اللَّهُ عَلَىٰ مُحَمَّدٍ وَآلِهِ الطَّيِّبِينَ الطَّاهِرِينَ.</p>
+      </div>
+      <div class="p-3.5 border-t border-[var(--card-border)] flex flex-wrap gap-2 justify-center shrink-0">
+        <button type="button" id="btn-khatma-copy-congrats" class="btn-press flex-1 min-w-[140px] py-2.5 px-3 rounded-xl soft-gold border border-[var(--gold-border)] text-[var(--gold)] text-xs font-extrabold">نسخ رسالة التهنئة</button>
+        <button type="button" id="btn-khatma-start-next-round" class="btn-press flex-1 min-w-[150px] py-2.5 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">بدء ختمة جديدة لنفس الشخص</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Firebase SDK v10 (compat) for Cloud Accounts & Firestore Sync -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -2735,6 +2832,49 @@
 
       function normalizeCampaign(c) {
         if (!c || typeof c !== "object") return null;
+        const type = c.type === "khatma" ? "khatma" : "qada";
+        const id = String(c.id || `${type === "khatma" ? "kht" : "cmp"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
+        const base = {
+          id,
+          type,
+          deceasedName: String(c.deceasedName || (type === "khatma" ? "ختمة قرآنية" : "حملة قضاء")).slice(0, 120),
+          note: String(c.note || "").slice(0, 220),
+          createdAt: c.createdAt || isoDate(),
+          updatedAt: Number(c.updatedAt) || Date.now()
+        };
+        if (type === "khatma") {
+          const allowedDivs = ["juz", "hizb", "surah", "pages"];
+          const divisionType = allowedDivs.includes(c.divisionType) ? c.divisionType : "juz";
+          const pagesPerUnit = Math.max(1, Math.min(302, Math.floor(Number(c.pagesPerUnit) || 20)));
+          const round = Math.max(1, Math.floor(Number(c.round) || 1));
+          const completedRounds = Math.max(0, Math.floor(Number(c.completedRounds) || 0));
+          const rawItems = c.khatmaItems && typeof c.khatmaItems === "object" ? c.khatmaItems : {};
+          const khatmaItems = {};
+          Object.keys(rawItems).forEach(k => {
+            const it = rawItems[k];
+            if (!it || typeof it !== "object") return;
+            const st = it.status === "done" ? "done" : (it.status === "claimed" ? "claimed" : "available");
+            if (st === "available" && !it.canceled) return;
+            khatmaItems[String(k)] = {
+              status: st,
+              participant: String(it.participant || "").slice(0, 60),
+              ts: Number(it.ts) || Date.now(),
+              updatedAt: Number(it.updatedAt) || Number(it.ts) || Date.now(),
+              canceled: !!it.canceled
+            };
+          });
+          return {
+            ...base,
+            divisionType,
+            pagesPerUnit,
+            round,
+            completedRounds,
+            liveShared: !!c.liveShared,
+            khatmaItems,
+            targetPerPrayer: {},
+            entries: []
+          };
+        }
         const target = c.targetPerPrayer && typeof c.targetPerPrayer === "object" ? c.targetPerPrayer : {};
         const cleanTarget = {};
         BASE_PRAYERS.forEach(p => {
@@ -2742,10 +2882,7 @@
         });
         const entries = Array.isArray(c.entries) ? c.entries : [];
         return {
-          id: String(c.id || `cmp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
-          deceasedName: String(c.deceasedName || "حملة قضاء").slice(0, 120),
-          note: String(c.note || "").slice(0, 200),
-          createdAt: c.createdAt || isoDate(),
+          ...base,
           targetPerPrayer: cleanTarget,
           entries
         };
@@ -3820,6 +3957,558 @@
         return `${cnt} × ${labelFor(entry.prayerKey)}`;
       }
 
+      // ============================================================
+      // QURAN KHATMA CAMPAIGNS (Juz / Hizb / Surah / Custom Pages)
+      // ============================================================
+      let cmpModalType = "qada";
+      let cmpModalKhatmaDiv = "juz";
+      let khatmaFilter = "all";
+      let khatmaSurahQuery = "";
+      let khatmaActiveCompleteId = null;
+      let sharedKhatmaUnsubs = {};
+      let sharedKhatmaRulesNeeded = false;
+
+      function khatmaDivisionLabel(cmp) {
+        const d = (cmp && cmp.divisionType) || "juz";
+        if (d === "hizb") return "أحزاب (60 حزباً)";
+        if (d === "surah") return "سور (114 سورة)";
+        if (d === "pages") {
+          const pp = Math.max(1, Math.min(302, Number(cmp && cmp.pagesPerUnit) || 20));
+          return `صفحات (${pp} ص لكل حصة)`;
+        }
+        return "أجزاء (30 جزءاً)";
+      }
+
+      function getKhatmaUnits(cmp) {
+        const d = (cmp && cmp.divisionType) || "juz";
+        const units = [];
+        if (d === "hizb") {
+          for (let i = 0; i < MUSHAF_META.hs.length; i++) {
+            const start = MUSHAF_META.hs[i];
+            const end = i < MUSHAF_META.hs.length - 1 ? Math.max(start, MUSHAF_META.hs[i + 1] - 1) : 604;
+            units.push({
+              id: `h${i + 1}`,
+              index: i + 1,
+              label: `الحزب ${i + 1}`,
+              sublabel: `الجزء ${getJuzForPage(start)}`,
+              startPage: start,
+              endPage: end
+            });
+          }
+          return units;
+        }
+        if (d === "surah") {
+          for (let i = 0; i < QURAN_SURAHS.length; i++) {
+            const s = QURAN_SURAHS[i];
+            const start = MUSHAF_META.ss[i] || 1;
+            const nextStart = i < QURAN_SURAHS.length - 1 ? (MUSHAF_META.ss[i + 1] || 604) : 605;
+            const end = nextStart > start ? nextStart - 1 : start;
+            units.push({
+              id: `s${s[0]}`,
+              index: s[0],
+              label: s[1],
+              sublabel: `${s[2] === "M" ? "مكية" : "مدنية"} • ${s[3]} آية`,
+              startPage: start,
+              endPage: Math.min(604, end)
+            });
+          }
+          return units;
+        }
+        if (d === "pages") {
+          const pp = Math.max(1, Math.min(302, Math.floor(Number(cmp && cmp.pagesPerUnit) || 20)));
+          let idx = 1;
+          for (let start = 1; start <= 604; start += pp) {
+            const end = Math.min(604, start + pp - 1);
+            units.push({
+              id: `p${idx}`,
+              index: idx,
+              label: `الحصة ${idx}`,
+              sublabel: start === end ? `صفحة ${start}` : `${end - start + 1} صفحات`,
+              startPage: start,
+              endPage: end
+            });
+            idx++;
+          }
+          return units;
+        }
+        // Default: 30 Juzs
+        for (let i = 0; i < MUSHAF_META.js.length; i++) {
+          const start = MUSHAF_META.js[i];
+          const end = i < MUSHAF_META.js.length - 1 ? MUSHAF_META.js[i + 1] - 1 : 604;
+          units.push({
+            id: `j${i + 1}`,
+            index: i + 1,
+            label: JUZ_NAMES_AR[i + 1] || `الجزء ${i + 1}`,
+            sublabel: `جزء ${i + 1} من 30`,
+            startPage: start,
+            endPage: end
+          });
+        }
+        return units;
+      }
+
+      function computeKhatmaStats(cmp) {
+        const units = getKhatmaUnits(cmp);
+        const items = cmp.khatmaItems && typeof cmp.khatmaItems === "object" ? cmp.khatmaItems : {};
+        let done = 0;
+        let claimed = 0;
+        let available = 0;
+        const participants = {};
+        const ensurePart = (name) => {
+          const clean = (name || "مشارك").trim() || "مشارك";
+          if (!participants[clean]) participants[clean] = { name: clean, done: 0, claimed: 0 };
+          return participants[clean];
+        };
+
+        const enriched = units.map(u => {
+          const it = items[u.id];
+          if (it && !it.canceled && it.status === "done") {
+            done++;
+            ensurePart(it.participant).done++;
+            return { ...u, status: "done", participant: it.participant || "مشارك", updatedAt: it.updatedAt || it.ts || 0 };
+          }
+          if (it && !it.canceled && it.status === "claimed") {
+            claimed++;
+            ensurePart(it.participant).claimed++;
+            return { ...u, status: "claimed", participant: it.participant || "مشارك", updatedAt: it.updatedAt || it.ts || 0 };
+          }
+          available++;
+          return { ...u, status: "available", participant: "", updatedAt: 0 };
+        });
+
+        const total = units.length;
+        const donePct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+        const claimedPct = total > 0 ? Math.min(100 - donePct, Math.round((claimed / total) * 100)) : 0;
+        const participantList = Object.values(participants).sort((a, b) => (b.done * 2 + b.claimed) - (a.done * 2 + a.claimed));
+        return { units: enriched, total, done, claimed, available, donePct, claimedPct, participantList, allDone: total > 0 && done >= total };
+      }
+
+      function buildKhatmaCongratsMessage(cmp) {
+        const stats = computeKhatmaStats(cmp);
+        const names = stats.participantList.map(p => p.name).slice(0, 15).join("، ");
+        return [
+          `✨📖 الحمد لله الذي بنعمته تتم الصالحات ✨`,
+          `بفضل الله وتوفيقه اكتملت *الختمة القرآنية رقم ${cmp.round || 1}*`,
+          `المُهداة إلى روح / نيّة: ${cmp.deceasedName}`,
+          cmp.note ? `${cmp.note}` : "",
+          names ? `المشاركون في هذه الختمة المباركة: ${names}` : "",
+          `اللهم تقبّل منا ومنهم صالح الأعمال واجعل القرآن نوراً وشفيعاً يوم القيامة، وصلّى الله على محمد وآله الطيبين الطاهرين.`,
+          `powered by دار الفواطم للقرآن الكريم`
+        ].filter(Boolean).join("\n");
+      }
+
+      function openKhatmaCompleteModal(cmp) {
+        if (!cmp || cmp.type !== "khatma") return;
+        khatmaActiveCompleteId = cmp.id;
+        const stats = computeKhatmaStats(cmp);
+        document.getElementById("khatma-complete-person").textContent = `إلى روح / نيّة: ${cmp.deceasedName}`;
+        document.getElementById("khatma-complete-meta").textContent = `الختمة رقم ${cmp.round || 1} • ${khatmaDivisionLabel(cmp)} • ${stats.participantList.length} مشارك`;
+        const ded = cmp.note
+          ? `اللَّهُمَّ اجْعَلْ ثَوَابَ هَذِهِ الْخَتْمَةِ الْمُبَارَكَةِ هَدِيَّةً وَاصِلَةً إِلَىٰ رُوحِ / نِيَّةِ: ${cmp.deceasedName} — ${cmp.note}`
+          : `اللَّهُمَّ اجْعَلْ ثَوَابَ هَذِهِ الْخَتْمَةِ الْمُبَارَكَةِ هَدِيَّةً وَاصِلَةً إِلَىٰ رُوحِ / نِيَّةِ: ${cmp.deceasedName}، وَإِلَىٰ أَرْوَاحِ جَمِيعِ الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ.`;
+        document.getElementById("khatma-complete-dedication").textContent = ded;
+        const modal = document.getElementById("khatma-complete-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function startNextKhatmaRound(cmp) {
+        if (!cmp || cmp.type !== "khatma") return;
+        cmp.completedRounds = Math.max(0, Number(cmp.completedRounds) || 0) + 1;
+        cmp.round = (Number(cmp.round) || 1) + 1;
+        cmp.khatmaItems = {};
+        cmp.updatedAt = Date.now();
+        khatmaFilter = "all";
+        saveState();
+        pushSharedKhatma(cmp, true);
+        closeModal("khatma-complete-modal");
+        renderCampaigns();
+        showToast(`بدأتم الختمة رقم ${cmp.round} لـ «${cmp.deceasedName}» — تقبّل الله! 📖`);
+      }
+
+      // Base64URL helpers for compact self-contained #khatma= share links
+      function toBase64Url(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function fromBase64Url(b64url) {
+        let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function encodeCompactKhatmaUrl(cmp) {
+        const base = window.location.href.split("#")[0].split("?")[0];
+        if (cmp.liveShared) return `${base}?khatma=${encodeURIComponent(cmp.id)}`;
+        const compactItems = {};
+        Object.entries(cmp.khatmaItems || {}).forEach(([k, v]) => {
+          if (!v || v.canceled) return;
+          compactItems[k] = [v.status === "done" ? 1 : 0, v.participant || "", v.updatedAt || 0];
+        });
+        const payload = {
+          i: cmp.id,
+          n: cmp.deceasedName,
+          o: cmp.note || "",
+          d: cmp.divisionType || "juz",
+          p: cmp.pagesPerUnit || 20,
+          r: cmp.round || 1,
+          c: cmp.completedRounds || 0,
+          u: cmp.updatedAt || Date.now(),
+          m: compactItems
+        };
+        return `${base}#khatma=${toBase64Url(JSON.stringify(payload))}`;
+      }
+
+      function decodeCompactKhatmaHash(b64url) {
+        const p = JSON.parse(fromBase64Url(b64url));
+        if (!p || !p.i || !p.n) throw new Error("Invalid khatma hash");
+        const items = {};
+        Object.entries(p.m || {}).forEach(([k, arr]) => {
+          if (!Array.isArray(arr)) return;
+          items[k] = {
+            status: arr[0] === 1 ? "done" : "claimed",
+            participant: String(arr[1] || ""),
+            ts: Number(arr[2]) || Date.now(),
+            updatedAt: Number(arr[2]) || Date.now(),
+            canceled: false
+          };
+        });
+        return normalizeCampaign({
+          id: p.i,
+          type: "khatma",
+          deceasedName: p.n,
+          note: p.o || "",
+          divisionType: p.d || "juz",
+          pagesPerUnit: p.p || 20,
+          round: p.r || 1,
+          completedRounds: p.c || 0,
+          updatedAt: p.u || Date.now(),
+          liveShared: false,
+          khatmaItems: items
+        });
+      }
+
+      async function pushSharedKhatma(cmp, silent) {
+        if (!cmp || cmp.type !== "khatma" || !fbDb || !navigator.onLine) return false;
+        try {
+          await fbDb.collection("shared_khatmas").doc(cmp.id).set({
+            id: cmp.id,
+            type: "khatma",
+            deceasedName: cmp.deceasedName,
+            note: cmp.note || "",
+            divisionType: cmp.divisionType || "juz",
+            pagesPerUnit: cmp.pagesPerUnit || 20,
+            round: cmp.round || 1,
+            completedRounds: cmp.completedRounds || 0,
+            khatmaItems: cmp.khatmaItems || {},
+            createdAt: cmp.createdAt || isoDate(),
+            updatedAt: cmp.updatedAt || Date.now()
+          }, { merge: true });
+          cmp.liveShared = true;
+          sharedKhatmaRulesNeeded = false;
+          subscribeSharedKhatma(cmp.id);
+          return true;
+        } catch (err) {
+          if (err && err.code === "permission-denied") {
+            sharedKhatmaRulesNeeded = true;
+          }
+          if (!silent && err && err.code !== "permission-denied") {
+            showToast("تعذّر رفع الختمة للرابط المباشر حالياً — تم تجهيز رابط المشاركة المحمول");
+          }
+          return false;
+        }
+      }
+
+      function mergeKhatmaInPlace(target, incoming) {
+        let changed = 0;
+        if ((Number(incoming.round) || 1) > (Number(target.round) || 1)) {
+          target.round = incoming.round;
+          target.completedRounds = Math.max(Number(target.completedRounds) || 0, Number(incoming.completedRounds) || 0);
+          target.khatmaItems = { ...(incoming.khatmaItems || {}) };
+          target.updatedAt = incoming.updatedAt || Date.now();
+          return 1;
+        }
+        if ((Number(incoming.round) || 1) < (Number(target.round) || 1)) return 0;
+        if (!target.khatmaItems) target.khatmaItems = {};
+        Object.entries(incoming.khatmaItems || {}).forEach(([k, it]) => {
+          const prev = target.khatmaItems[k];
+          const prevT = prev ? (Number(prev.updatedAt) || Number(prev.ts) || 0) : -1;
+          const nextT = Number(it.updatedAt) || Number(it.ts) || 0;
+          if (!prev || nextT > prevT) {
+            target.khatmaItems[k] = it;
+            changed++;
+          }
+        });
+        if (incoming.deceasedName) target.deceasedName = incoming.deceasedName;
+        if (typeof incoming.note === "string") target.note = incoming.note;
+        if (incoming.liveShared) target.liveShared = true;
+        if (changed > 0) target.updatedAt = Math.max(Number(target.updatedAt) || 0, Number(incoming.updatedAt) || Date.now());
+        return changed;
+      }
+
+      function subscribeSharedKhatma(id) {
+        if (!fbDb || !id || sharedKhatmaUnsubs[id]) return;
+        try {
+          sharedKhatmaUnsubs[id] = fbDb.collection("shared_khatmas").doc(id).onSnapshot((snap) => {
+            if (!snap.exists) return;
+            const incoming = normalizeCampaign({ ...snap.data(), id: snap.id, type: "khatma", liveShared: true });
+            if (!incoming) return;
+            const existing = state.campaigns.find(c => c.id === incoming.id);
+            if (!existing) {
+              state.campaigns.push(incoming);
+              state.activeCampaignId = incoming.id;
+              saveState(true);
+              if (activeTab === "campaigns") renderCampaigns();
+              showToast(`تم الانضمام المباشر لختمة «${incoming.deceasedName}» ✓`);
+              return;
+            }
+            const changed = mergeKhatmaInPlace(existing, incoming);
+            if (changed > 0) {
+              saveState(true);
+              if (activeTab === "campaigns") renderCampaigns();
+            }
+          }, (err) => {
+            if (err && err.code === "permission-denied") sharedKhatmaRulesNeeded = true;
+            try { sharedKhatmaUnsubs[id](); } catch (e) {}
+            delete sharedKhatmaUnsubs[id];
+          });
+        } catch (e) {}
+      }
+
+      function checkIncomingKhatmaUrl() {
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          const qId = sp.get("khatma");
+          const hash = window.location.hash || "";
+          if (qId && /^[a-zA-Z0-9_-]{4,80}$/.test(qId)) {
+            switchTab("campaigns");
+            const existing = state.campaigns.find(c => c.id === qId);
+            if (existing) {
+              state.activeCampaignId = existing.id;
+              renderCampaigns();
+            }
+            if (fbDb) {
+              subscribeSharedKhatma(qId);
+              showToast("جاري فتح الختمة القرآنية المشتركة...");
+            }
+            return;
+          }
+          if (hash.startsWith("#khatma=")) {
+            const raw = hash.slice(8);
+            const incoming = decodeCompactKhatmaHash(raw);
+            const existing = state.campaigns.find(c => c.id === incoming.id);
+            if (!existing) {
+              state.campaigns.push(incoming);
+              state.activeCampaignId = incoming.id;
+              saveState();
+              showToast(`تمت إضافة ختمة «${incoming.deceasedName}» ✓`);
+            } else {
+              const ch = mergeKhatmaInPlace(existing, incoming);
+              state.activeCampaignId = existing.id;
+              saveState();
+              showToast(ch > 0 ? `تم تحديث ختمة «${existing.deceasedName}» (${ch} تعديل)` : `الختمة «${existing.deceasedName}» محدّثة بالفعل`);
+            }
+            switchTab("campaigns");
+            renderCampaigns();
+            try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+          }
+        } catch (e) {}
+      }
+
+      function renderKhatmaCampaignView(cmp, view) {
+        const stats = computeKhatmaStats(cmp);
+        const searchNorm = normalizeArabicSearch(khatmaSurahQuery);
+        const visibleUnits = stats.units.filter(u => {
+          if (khatmaFilter !== "all" && u.status !== khatmaFilter) return false;
+          if (cmp.divisionType === "surah" && searchNorm) {
+            return String(u.index) === searchNorm || normalizeArabicSearch(u.label).includes(searchNorm);
+          }
+          return true;
+        });
+
+        const unitCardsHtml = visibleUnits.length === 0
+          ? `<div class="col-span-full py-6 text-center text-xs text-[var(--muted-foreground)]">لا توجد نتائج مطابقة للفلتر الحالي.</div>`
+          : visibleUnits.map(u => {
+            const pageLabel = u.startPage === u.endPage ? `ص ${u.startPage}` : `ص ${u.startPage}–${u.endPage}`;
+            const cardCls = u.status === "done"
+              ? "bg-[var(--success)]/10 border-[var(--success)]/45"
+              : u.status === "claimed"
+                ? "bg-[var(--warning)]/10 border-[var(--gold-border)]"
+                : "bg-[var(--content)] border-[var(--border)]";
+            const statusBadge = u.status === "done"
+              ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold soft-success text-[var(--success)]">تمت القراءة ✓</span>`
+              : u.status === "claimed"
+                ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold soft-warning text-[var(--warning)]">محجوز</span>`
+                : `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">متاح</span>`;
+            const whoHtml = u.participant
+              ? `<div class="text-[11px] font-bold text-[var(--foreground)] truncate">${u.status === "done" ? "قرأه:" : "باسم:"} ${escapeHtml(u.participant)}</div>`
+              : `<div class="text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(u.sublabel)}</div>`;
+            let actionsHtml = "";
+            if (u.status === "available") {
+              actionsHtml = `
+                <button type="button" data-cmp-action="khatma-claim" data-unit-id="${escapeHtml(u.id)}" class="btn-press flex-1 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold">حجز</button>
+                <button type="button" data-cmp-action="khatma-read" data-start-page="${u.startPage}" data-unit-label="${escapeHtml(u.label)}" class="btn-press px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-[11px] font-bold" title="فتح في المصحف">📖</button>
+              `;
+            } else if (u.status === "claimed") {
+              actionsHtml = `
+                <button type="button" data-cmp-action="khatma-done" data-unit-id="${escapeHtml(u.id)}" class="btn-press flex-1 py-1.5 rounded-lg bg-[var(--success)] text-white text-[11px] font-bold">تمت القراءة</button>
+                <button type="button" data-cmp-action="khatma-read" data-start-page="${u.startPage}" data-unit-label="${escapeHtml(u.label)}" class="btn-press px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-[11px]" title="قراءة في المصحف">📖</button>
+                <button type="button" data-cmp-action="khatma-cancel" data-unit-id="${escapeHtml(u.id)}" class="btn-press px-1.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-[10px]" title="إلغاء الحجز">✕</button>
+              `;
+            } else {
+              actionsHtml = `
+                <button type="button" data-cmp-action="khatma-read" data-start-page="${u.startPage}" data-unit-label="${escapeHtml(u.label)}" class="btn-press flex-1 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-[11px] font-semibold">قراءة بالمصحف</button>
+                <button type="button" data-cmp-action="khatma-undo" data-unit-id="${escapeHtml(u.id)}" class="btn-press px-2 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] text-[10px]">تراجع</button>
+              `;
+            }
+            return `
+              <div class="rounded-xl border p-2.5 space-y-2 flex flex-col justify-between ${cardCls}">
+                <div class="space-y-1">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="text-xs sm:text-sm font-extrabold text-[var(--foreground)] leading-tight">${escapeHtml(u.label)}</div>
+                    ${statusBadge}
+                  </div>
+                  <div class="flex items-center justify-between gap-1 text-[10px] text-[var(--muted-foreground)] tabular-nums">
+                    <span>${pageLabel}</span>
+                    ${u.status !== "available" ? `<span>${escapeHtml(u.sublabel)}</span>` : ""}
+                  </div>
+                  ${whoHtml}
+                </div>
+                <div class="flex items-center gap-1.5 pt-0.5">${actionsHtml}</div>
+              </div>
+            `;
+          }).join("");
+
+        const participantsHtml = stats.participantList.length === 0
+          ? `<div class="py-4 text-center text-xs text-[var(--muted-foreground)]">كن أول من يحجز حصةً في هذه الختمة المباركة.</div>`
+          : stats.participantList.map((pt, idx) => `
+            <div class="py-2 flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-full soft-primary text-[var(--primary)] text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+                <span class="font-medium text-[var(--foreground)] truncate">${escapeHtml(pt.name)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0 text-xs tabular-nums">
+                <span class="px-2 py-0.5 rounded-full soft-success text-[var(--success)] font-medium">قرأ: ${pt.done}</span>
+                ${pt.claimed > 0 ? `<span class="px-2 py-0.5 rounded-full soft-warning text-[var(--warning)] font-medium">حجز: ${pt.claimed}</span>` : ""}
+              </div>
+            </div>
+          `).join("");
+
+        const filterPills = [
+          { k: "all", label: `الكل (${stats.total})` },
+          { k: "available", label: `متاح (${stats.available})` },
+          { k: "claimed", label: `محجوز (${stats.claimed})` },
+          { k: "done", label: `تم (${stats.done})` }
+        ].map(f => {
+          const active = khatmaFilter === f.k;
+          return `<button type="button" data-khatma-filter="${f.k}" class="btn-press whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-bold border ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]"}">${f.label}</button>`;
+        }).join("");
+
+        view.innerHTML = `
+          <!-- Khatma Hero -->
+          <div class="islamic-hero rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${stats.allDone ? "bg-[#f5c542] text-[#043d2c]" : "bg-white/15 text-[#ffe388]"} text-[11px] font-bold">
+                    ${stats.allDone ? "🎉 اكتملت الختمة بفضل الله" : "📖 ختمة قرآنية جماعية"}
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-white/90 text-[10px] font-semibold">${khatmaDivisionLabel(cmp)}</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-[#ffe388] text-[10px] font-bold tabular-nums">الختمة #${cmp.round || 1}${cmp.completedRounds > 0 ? ` • أُتمت ${cmp.completedRounds}` : ""}</span>
+                  ${cmp.liveShared ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#10b981]/25 text-[#a7f3d0] text-[10px] font-bold">مباشر سحابياً ✓</span>` : ""}
+                </div>
+                <h2 class="text-base sm:text-xl font-extrabold text-white pt-0.5">${escapeHtml(cmp.deceasedName)}</h2>
+                ${cmp.note ? `<p class="text-xs text-white/85 leading-relaxed">${escapeHtml(cmp.note)}</p>` : ""}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-cmp-action="share" class="btn-press px-3 py-1.5 rounded-xl bg-[#f5c542] text-[#043d2c] text-xs font-extrabold flex items-center gap-1">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  <span>رابط ومشاركة</span>
+                </button>
+                <button type="button" data-cmp-action="edit" class="btn-press p-1.5 rounded-xl bg-white/15 text-white hover:bg-white/25" title="تعديل الختمة" aria-label="تعديل الختمة">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </button>
+                <button type="button" data-cmp-action="delete" class="btn-press p-1.5 rounded-xl bg-white/15 text-white hover:bg-red-500/40" title="حذف الختمة" aria-label="حذف الختمة">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            ${stats.allDone ? `
+              <div class="rounded-xl bg-white/15 border border-[#f5c542]/60 p-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs text-white font-bold">ما شاء الله! أُنجزت جميع الحصص. يمكنكم قراءة دعاء الختم أو بدء ختمة جديدة لروح/نية ${escapeHtml(cmp.deceasedName)}.</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-cmp-action="khatma-show-dua" class="btn-press px-3 py-1.5 rounded-xl bg-white/20 text-[#ffe388] text-xs font-bold">دعاء الختم والتهنئة</button>
+                  <button type="button" data-cmp-action="khatma-new-round" class="btn-press px-3 py-1.5 rounded-xl bg-[#f5c542] text-[#043d2c] text-xs font-extrabold">بدء ختمة جديدة لنفس الشخص</button>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs text-white/90">
+                <span class="font-bold">تقدم الختمة الكلي</span>
+                <span class="tabular-nums"><strong class="text-[#ffe388]">${stats.donePct}%</strong> منجز ${stats.claimedPct > 0 ? `• ${stats.claimedPct}% محجوز` : ""}</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-white/20 overflow-hidden flex">
+                <div class="bar-fill h-full bg-[#34d399]" style="width: ${stats.donePct}%;"></div>
+                <div class="bar-fill h-full bg-[#f5c542]" style="width: ${stats.claimedPct}%;"></div>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 sm:gap-2 pt-1 text-center">
+                <div class="rounded-xl bg-white/10 p-2">
+                  <div class="text-[10px] sm:text-xs text-white/80">الإجمالي</div>
+                  <div class="text-sm sm:text-base font-extrabold tabular-nums text-white">${stats.total}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 p-2">
+                  <div class="text-[10px] sm:text-xs text-white/80">منجز</div>
+                  <div class="text-sm sm:text-base font-extrabold tabular-nums text-[#6ee7b7]">${stats.done}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 p-2">
+                  <div class="text-[10px] sm:text-xs text-white/80">محجوز</div>
+                  <div class="text-sm sm:text-base font-extrabold tabular-nums text-[#ffe388]">${stats.claimed}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 p-2">
+                  <div class="text-[10px] sm:text-xs text-white/80">متاح</div>
+                  <div class="text-sm sm:text-base font-extrabold tabular-nums text-white">${stats.available}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Participant Name + Filters + Quick Claim -->
+          <div class="card-surface rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-end gap-2">
+              <label class="flex-1 min-w-[180px] space-y-1">
+                <span class="text-xs font-bold text-[var(--foreground)]">اسمك للمشاركة وحجز الحصص</span>
+                <input id="khatma-part-name" type="text" maxlength="50" value="${escapeHtml(getActiveParticipantDefault())}" placeholder="اكتب اسمك هنا (مثال: أحمد / فاطمة)" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              </label>
+              ${stats.available > 0 ? `<button type="button" data-cmp-action="khatma-claim-first" class="btn-press px-3.5 py-2 rounded-xl soft-gold border border-[var(--gold-border)] text-[var(--gold)] text-xs font-extrabold whitespace-nowrap">احجز لي أول متاح</button>` : ""}
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">${filterPills}</div>
+
+            ${cmp.divisionType === "surah" ? `
+              <input id="khatma-surah-search" type="search" value="${escapeHtml(khatmaSurahQuery)}" placeholder="ابحث باسم السورة أو رقمها..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            ` : ""}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 pt-1">${unitCardsHtml}</div>
+          </div>
+
+          <!-- Participants Ranking -->
+          <div class="card-surface rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">المشاركون في الختمة (${stats.participantList.length})</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">بارك الله في المساهمين</span>
+            </div>
+            <div class="divide-y divide-[var(--card-border)]">${participantsHtml}</div>
+          </div>
+        `;
+      }
+
       function renderCampaigns() {
         renderAccountUI();
         const pillsWrap = document.getElementById("campaign-pills");
@@ -3828,24 +4517,18 @@
 
         const cmp = getActiveCampaign();
         if (!cmp) {
-          pillsWrap.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">حملات القضاء الجماعية</span>`;
+          pillsWrap.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">حملات القضاء والختمات</span>`;
           view.innerHTML = `
             <div class="islamic-hero rounded-2xl p-6 sm:p-8 text-center space-y-4">
-              <div class="w-14 h-14 rounded-2xl soft-primary ring-primary-soft text-[var(--primary)] mx-auto flex items-center justify-center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
+              <div class="w-14 h-14 rounded-2xl bg-white/15 text-[#ffe388] mx-auto flex items-center justify-center text-2xl">📖</div>
               <div class="space-y-1.5 max-w-md mx-auto">
-                <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)]">لا توجد حملات قضاء نشطة حالياً</h2>
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">يمكن لمجموعة من الأشخاص الاتفاق على حملة قضاء صلاة لأي شخص متوفى، وحجز الصلوات وتوزيعها بينهم دون تكرار.</p>
+                <h2 class="text-base sm:text-lg font-bold text-white">لا توجد حملات نشطة حالياً</h2>
+                <p class="text-xs sm:text-sm text-white/85 leading-relaxed">أنشئ حملة <strong>قضاء صلوات</strong> أو <strong>ختمة قرآنية جماعية</strong> (أجزاء / أحزاب / سور / صفحات) وشاركها مع العائلة والمجموعة.</p>
               </div>
               <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                <button type="button" data-cmp-action="create-new" class="btn-press px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold">إنشاء حملة جديدة</button>
-                <button type="button" data-cmp-action="import-only" class="btn-press px-4 py-2.5 rounded-xl card-surface text-[var(--foreground)] text-xs sm:text-sm font-medium">الانضمام بكود مزامنة</button>
+                <button type="button" data-cmp-action="create-khatma" class="btn-press px-4 py-2.5 rounded-xl bg-[#f5c542] text-[#043d2c] text-xs sm:text-sm font-extrabold">إنشاء ختمة قرآنية</button>
+                <button type="button" data-cmp-action="create-new" class="btn-press px-4 py-2.5 rounded-xl bg-white/15 border border-white/30 text-white text-xs sm:text-sm font-semibold">حملة قضاء صلاة</button>
+                <button type="button" data-cmp-action="import-only" class="btn-press px-4 py-2.5 rounded-xl bg-white/10 text-white/90 text-xs sm:text-sm font-medium">الانضمام بكود مزامنة</button>
               </div>
             </div>
           `;
@@ -3854,8 +4537,15 @@
 
         pillsWrap.innerHTML = state.campaigns.map(c => {
           const active = c.id === cmp.id;
-          return `<button type="button" data-select-campaign="${escapeHtml(c.id)}" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-medium border ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]"}">${escapeHtml(c.deceasedName)}</button>`;
+          const icon = c.type === "khatma" ? "📖" : "🕌";
+          return `<button type="button" data-select-campaign="${escapeHtml(c.id)}" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-medium border flex items-center gap-1 ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]"}"><span>${icon}</span><span>${escapeHtml(c.deceasedName)}</span></button>`;
         }).join("");
+
+        if (cmp.type === "khatma") {
+          if (cmp.liveShared) subscribeSharedKhatma(cmp.id);
+          renderKhatmaCampaignView(cmp, view);
+          return;
+        }
 
         const stats = computeCampaignStats(cmp);
         const allDone = stats.totalTarget > 0 && stats.totalDone >= stats.totalTarget;
@@ -4091,16 +4781,68 @@
         showToast(kind === "claim" ? `تم حجز المشاركة باسم ${name}` : `تقبل الله من ${name} — تم التسجيل`);
       }
 
-      function openCampaignModal(cmpToEdit) {
+      function syncCampaignModalTypeUI() {
+        const isKhatma = cmpModalType === "khatma";
+        const qBtn = document.getElementById("btn-cmp-type-qada");
+        const kBtn = document.getElementById("btn-cmp-type-khatma");
+        if (qBtn) {
+          qBtn.className = `btn-press py-2 px-2.5 rounded-lg text-xs font-bold transition-colors ${!isKhatma ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}`;
+        }
+        if (kBtn) {
+          kBtn.className = `btn-press py-2 px-2.5 rounded-lg text-xs font-bold transition-colors ${isKhatma ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}`;
+        }
+        document.getElementById("cmp-qada-section").classList.toggle("hidden", isKhatma);
+        document.getElementById("cmp-khatma-section").classList.toggle("hidden", !isKhatma);
+        document.getElementById("cmp-form-name-label").textContent = isKhatma ? "اسم المُهدى إليه / النيّة" : "اسم المتوفي / المتوفاة";
+        document.getElementById("cmp-form-name").placeholder = isKhatma ? "مثال: المرحومة فواطم ميثم صبيح / قضاء حاجة" : "مثال: المرحوم فلان بن فلان";
+        document.getElementById("cmp-form-note-label").textContent = isKhatma ? "دعاء أو إهداء خاص (اختياري)" : "دعاء أو ملاحظة (اختياري)";
+        document.getElementById("cmp-form-note").placeholder = isKhatma ? "اللهم اجعل ثواب هذه الختمة هديةً واصلةً إلى روحه/روحها الطاهرة" : "رحم الله من قرأ الفاتحة وشارك في القضاء";
+        if (!editingCampaignId) {
+          document.getElementById("campaign-modal-title").textContent = isKhatma ? "إنشاء حملة ختمة قرآنية" : "إنشاء حملة قضاء جديدة";
+        }
+        syncKhatmaDivisionUI();
+      }
+
+      function syncKhatmaDivisionUI() {
+        document.querySelectorAll(".khatma-div-btn").forEach(btn => {
+          const active = btn.dataset.khatmaDiv === cmpModalKhatmaDiv;
+          btn.className = `khatma-div-btn btn-press rounded-xl p-2.5 border text-right transition-colors ${active ? "bg-[var(--primary)]/10 border-[var(--primary)] text-[var(--foreground)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]"}`;
+        });
+        const ppWrap = document.getElementById("cmp-khatma-pages-wrap");
+        if (ppWrap) ppWrap.classList.toggle("hidden", cmpModalKhatmaDiv !== "pages");
+        const ppInp = document.getElementById("cmp-khatma-pages-per");
+        const ppPrev = document.getElementById("cmp-khatma-pages-preview");
+        if (ppInp && ppPrev) {
+          const pp = Math.max(1, Math.min(302, Math.floor(Number(ppInp.value) || 20)));
+          const cnt = Math.ceil(604 / pp);
+          ppPrev.textContent = `${cnt} حصة`;
+        }
+      }
+
+      function openCampaignModal(cmpToEdit, preferredType) {
         editingCampaignId = cmpToEdit ? cmpToEdit.id : null;
-        document.getElementById("campaign-modal-title").textContent = cmpToEdit ? "تعديل الحملة" : "إنشاء حملة قضاء جديدة";
+        cmpModalType = cmpToEdit ? (cmpToEdit.type === "khatma" ? "khatma" : "qada") : (preferredType === "khatma" ? "khatma" : "qada");
+        cmpModalKhatmaDiv = (cmpToEdit && cmpToEdit.divisionType) ? cmpToEdit.divisionType : "juz";
+
+        const typeSwitch = document.getElementById("cmp-type-switch");
+        if (typeSwitch) typeSwitch.classList.toggle("hidden", !!cmpToEdit);
+
+        document.getElementById("campaign-modal-title").textContent = cmpToEdit
+          ? (cmpModalType === "khatma" ? "تعديل الختمة القرآنية" : "تعديل الحملة")
+          : (cmpModalType === "khatma" ? "إنشاء حملة ختمة قرآنية" : "إنشاء حملة قضاء جديدة");
         document.getElementById("cmp-form-name").value = cmpToEdit ? cmpToEdit.deceasedName : "";
-        document.getElementById("cmp-form-note").value = cmpToEdit ? cmpToEdit.note : "رحم الله من قرأ سورة الفاتحة وشارك في القضاء";
+        document.getElementById("cmp-form-note").value = cmpToEdit
+          ? cmpToEdit.note
+          : (cmpModalType === "khatma"
+            ? "اللهم اجعل ثواب هذه الختمة هديةً واصلةً إلى روحه الطاهرة، رحم الله من شارك وقرأ الفاتحة"
+            : "رحم الله من قرأ سورة الفاتحة وشارك في القضاء");
+        const ppInp = document.getElementById("cmp-khatma-pages-per");
+        if (ppInp) ppInp.value = String((cmpToEdit && cmpToEdit.pagesPerUnit) || 20);
 
         const wrap = document.getElementById("cmp-form-prayers");
-        const list = BASE_PRAYERS.filter(p => p.key !== "witr" || state.settings.includeWitr || (cmpToEdit && (cmpToEdit.targetPerPrayer.witr || 0) > 0));
+        const list = BASE_PRAYERS.filter(p => p.key !== "witr" || state.settings.includeWitr || (cmpToEdit && cmpToEdit.targetPerPrayer && (cmpToEdit.targetPerPrayer.witr || 0) > 0));
         wrap.innerHTML = list.map(p => {
-          const val = cmpToEdit ? (cmpToEdit.targetPerPrayer[p.key] || 0) : (p.key === "witr" ? 0 : 30);
+          const val = cmpToEdit && cmpToEdit.targetPerPrayer ? (cmpToEdit.targetPerPrayer[p.key] || 0) : (p.key === "witr" ? 0 : 30);
           return `
             <label class="block space-y-1">
               <span class="text-xs text-[var(--muted-foreground)]">${p.key === "fajr" ? state.settings.fajrLabel : p.label}</span>
@@ -4109,6 +4851,7 @@
           `;
         }).join("");
 
+        syncCampaignModalTypeUI();
         const modal = document.getElementById("campaign-modal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
@@ -4117,11 +4860,57 @@
       function saveCampaignFromModal() {
         const name = document.getElementById("cmp-form-name").value.trim();
         if (!name) {
-          showToast("يرجى إدخال اسم المتوفي أو المتوفاة");
+          showToast(cmpModalType === "khatma" ? "يرجى إدخال اسم المُهدى إليه أو النيّة" : "يرجى إدخال اسم المتوفي أو المتوفاة");
           document.getElementById("cmp-form-name").focus();
           return;
         }
         const note = document.getElementById("cmp-form-note").value.trim();
+
+        if (cmpModalType === "khatma") {
+          const ppInp = document.getElementById("cmp-khatma-pages-per");
+          const pagesPerUnit = Math.max(1, Math.min(302, Math.floor(Number(ppInp ? ppInp.value : 20) || 20)));
+          let savedCmp = null;
+          if (editingCampaignId) {
+            const existing = state.campaigns.find(c => c.id === editingCampaignId);
+            if (existing) {
+              existing.deceasedName = name;
+              existing.note = note;
+              existing.updatedAt = Date.now();
+              if (existing.divisionType !== cmpModalKhatmaDiv || (cmpModalKhatmaDiv === "pages" && existing.pagesPerUnit !== pagesPerUnit)) {
+                existing.divisionType = cmpModalKhatmaDiv;
+                existing.pagesPerUnit = pagesPerUnit;
+                existing.khatmaItems = {};
+              }
+              savedCmp = existing;
+            }
+            showToast("تم تحديث بيانات الختمة القرآنية ✓");
+          } else {
+            const newCmp = normalizeCampaign({
+              id: `kht_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+              type: "khatma",
+              deceasedName: name,
+              note,
+              divisionType: cmpModalKhatmaDiv,
+              pagesPerUnit,
+              round: 1,
+              completedRounds: 0,
+              createdAt: isoDate(),
+              updatedAt: Date.now(),
+              khatmaItems: {}
+            });
+            state.campaigns.push(newCmp);
+            state.activeCampaignId = newCmp.id;
+            khatmaFilter = "all";
+            savedCmp = newCmp;
+            showToast("تم إنشاء حملة الختمة القرآنية المباركة 📖");
+          }
+          saveState();
+          if (savedCmp) pushSharedKhatma(savedCmp, true);
+          closeModal("campaign-modal");
+          renderCampaigns();
+          return;
+        }
+
         const targetPerPrayer = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0 };
         BASE_PRAYERS.forEach(p => {
           const el = document.getElementById(`cmp-target-${p.key}`);
@@ -4139,14 +4928,17 @@
             existing.deceasedName = name;
             existing.note = note;
             existing.targetPerPrayer = targetPerPrayer;
+            existing.updatedAt = Date.now();
           }
           showToast("تم تحديث بيانات الحملة");
         } else {
           const newCmp = {
             id: `cmp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            type: "qada",
             deceasedName: name,
             note,
             createdAt: isoDate(),
+            updatedAt: Date.now(),
             targetPerPrayer,
             entries: []
           };
@@ -4170,6 +4962,9 @@
       function decodeSyncCode(raw) {
         const trimmed = String(raw || "").trim();
         if (!trimmed) throw new Error("Empty");
+        if (trimmed.includes("#khatma=")) {
+          return decodeCompactKhatmaHash(trimmed.split("#khatma=")[1].split("&")[0].trim());
+        }
         let jsonStr = trimmed;
         if (trimmed.startsWith("RAFEEQ1:")) {
           const b64 = trimmed.slice(8).replace(/\s+/g, "");
@@ -4180,11 +4975,31 @@
         }
         const parsed = JSON.parse(jsonStr);
         const cmp = parsed.campaign ? parsed.campaign : parsed;
-        if (!cmp || !cmp.deceasedName || !cmp.targetPerPrayer) throw new Error("Bad format");
+        if (!cmp || !cmp.deceasedName) throw new Error("Bad format");
+        if (cmp.type !== "khatma" && !cmp.targetPerPrayer) throw new Error("Bad format");
         return normalizeCampaign(cmp);
       }
 
-      function buildShareMessage(campaign) {
+      function buildShareMessage(campaign, shareUrl) {
+        if (campaign.type === "khatma") {
+          const stats = computeKhatmaStats(campaign);
+          const availList = stats.units.filter(u => u.status === "available").slice(0, 10).map(u => u.label).join("، ");
+          const moreCount = Math.max(0, stats.available - 10);
+          const lines = [
+            `📖✨ حملة ختمة قرآنية جماعية (الختمة #${campaign.round || 1})`,
+            `بنية الأجر والثواب لـ: ${campaign.deceasedName}`,
+            campaign.note ? `${campaign.note}` : "",
+            `التقسيم: ${khatmaDivisionLabel(campaign)}`,
+            ``,
+            `📊 التقدم: ${stats.done} / ${stats.total} منجز (${stats.donePct}%) • محجوز: ${stats.claimed} • متاح: ${stats.available}`,
+            availList ? `⏳ من المتاح حالياً: ${availList}${moreCount > 0 ? ` (+${moreCount} أخرى)` : ""}` : `🎉 اكتملت جميع حصص هذه الختمة بفضل الله!`,
+            shareUrl ? `\n🔗 افتح الرابط للمشاركة والحجز مباشرة:\n${shareUrl}` : "",
+            ``,
+            `جزاكم الله خيراً ورحم الله من قرأ الفاتحة وشارك.`,
+            `powered by دار الفواطم للقرآن الكريم`
+          ];
+          return lines.filter((l, idx, arr) => !(l === "" && arr[idx - 1] === "")).join("\n");
+        }
         const stats = computeCampaignStats(campaign);
         const lines = [
           `🕊 حملة قضاء صلاة جماعية`,
@@ -4203,17 +5018,51 @@
         return lines.filter((l, idx, arr) => !(l === "" && arr[idx - 1] === "")).join("\n");
       }
 
+      function updateShareLinkUI(campaign) {
+        const block = document.getElementById("cmp-live-link-block");
+        const st = document.getElementById("cmp-live-link-status");
+        const urlInp = document.getElementById("cmp-share-url");
+        const noteEl = document.getElementById("cmp-live-link-note");
+        const rulesHint = document.getElementById("cmp-firestore-rules-hint");
+        if (!block) return;
+        const isKhatma = campaign && campaign.type === "khatma";
+        block.classList.toggle("hidden", !isKhatma);
+        if (!isKhatma) return;
+        const shareUrl = encodeCompactKhatmaUrl(campaign);
+        if (urlInp) urlInp.value = shareUrl;
+        document.getElementById("cmp-share-text").value = buildShareMessage(campaign, shareUrl);
+        if (campaign.liveShared) {
+          st.textContent = "مباشر سحابياً ✓";
+          st.className = "px-2 py-0.5 rounded-full text-[11px] font-bold soft-success text-[var(--success)]";
+          noteEl.textContent = "أي شخص يفتح هذا الرابط سيشاهد الحجوزات والقراءات تتحدث مباشرةً بين جميع الأجهزة.";
+          if (rulesHint) rulesHint.classList.add("hidden");
+        } else {
+          st.textContent = "رابط مشاركة محمول ✓";
+          st.className = "px-2 py-0.5 rounded-full text-[11px] font-bold soft-gold text-[var(--gold)]";
+          noteEl.textContent = "يعمل الرابط فوراً لإضافة الختمة وحالة الأجزاء على هاتف أي مشارك. وللدمج لاحقاً استخدم كود المزامنة أدناه أو فعّل التحديث المباشر من قواعد Firebase.";
+          if (rulesHint) rulesHint.classList.toggle("hidden", !sharedKhatmaRulesNeeded && !!fbDb && navigator.onLine);
+        }
+      }
+
       function openShareModal(campaign) {
         const hasCmp = !!campaign;
-        document.getElementById("cmp-share-title").textContent = hasCmp ? "مشاركة ومزامنة الحملة" : "الانضمام إلى حملة عبر كود المزامنة";
+        const isKhatma = hasCmp && campaign.type === "khatma";
+        document.getElementById("cmp-share-title").textContent = hasCmp
+          ? (isKhatma ? "رابط ومشاركة الختمة القرآنية" : "مشاركة ومزامنة الحملة")
+          : "الانضمام إلى حملة أو ختمة عبر كود/رابط";
         document.getElementById("cmp-share-only-block").classList.toggle("hidden", !hasCmp);
         document.getElementById("cmp-export-row").classList.toggle("hidden", !hasCmp);
+        document.getElementById("cmp-live-link-block").classList.toggle("hidden", !isKhatma);
         const mergeSec = document.getElementById("cmp-merge-section");
         mergeSec.classList.toggle("pt-3", hasCmp);
         mergeSec.classList.toggle("border-t", hasCmp);
-        document.getElementById("cmp-merge-heading").textContent = hasCmp ? "2. كود المزامنة (لدمج المشاركات بين الأجهزة)" : "الصق كود المزامنة الوارد من المجموعة";
+        document.getElementById("cmp-merge-heading").textContent = hasCmp ? "2. كود المزامنة (لدمج المشاركات بين الأجهزة)" : "الصق كود المزامنة أو رابط الختمة الوارد من المجموعة";
         if (hasCmp) {
-          document.getElementById("cmp-share-text").value = buildShareMessage(campaign);
+          document.getElementById("cmp-share-text").value = buildShareMessage(campaign, isKhatma ? encodeCompactKhatmaUrl(campaign) : "");
+          if (isKhatma) {
+            updateShareLinkUI(campaign);
+            pushSharedKhatma(campaign, true).then(() => updateShareLinkUI(campaign));
+          }
         }
         document.getElementById("cmp-merge-input").value = "";
         const modal = document.getElementById("campaign-share-modal");
@@ -4256,7 +5105,17 @@
             saveState();
             closeModal("campaign-share-modal");
             renderCampaigns();
-            showToast(`تمت إضافة حملة «${incoming.deceasedName}»`);
+            showToast(`تمت إضافة ${incoming.type === "khatma" ? "ختمة" : "حملة"} «${incoming.deceasedName}» ✓`);
+            return;
+          }
+          if (incoming.type === "khatma" && existing.type === "khatma") {
+            const changed = mergeKhatmaInPlace(existing, incoming);
+            state.activeCampaignId = existing.id;
+            saveState();
+            pushSharedKhatma(existing, true);
+            closeModal("campaign-share-modal");
+            renderCampaigns();
+            showToast(`تم دمج الختمة بنجاح (${changed} تحديث) ✓`);
             return;
           }
           const byId = new Map();
@@ -4285,7 +5144,7 @@
           renderCampaigns();
           showToast(`تم الدمج بنجاح (إضافة: ${added}، تحديث: ${updated})`);
         } catch (err) {
-          showToast("كود المزامنة غير صالح — تأكد من نسخه كاملاً");
+          showToast("كود المزامنة أو الرابط غير صالح — تأكد من نسخه كاملاً");
         }
       }
 
@@ -4526,6 +5385,54 @@
       document.getElementById("btn-new-campaign").addEventListener("click", () => openCampaignModal(null));
       document.getElementById("btn-save-campaign").addEventListener("click", saveCampaignFromModal);
 
+      document.querySelectorAll("[data-cmp-type]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          cmpModalType = btn.dataset.cmpType === "khatma" ? "khatma" : "qada";
+          if (!editingCampaignId) {
+            const noteEl = document.getElementById("cmp-form-note");
+            if (noteEl && (!noteEl.value.trim() || noteEl.value.includes("رحم الله من"))) {
+              noteEl.value = cmpModalType === "khatma"
+                ? "اللهم اجعل ثواب هذه الختمة هديةً واصلةً إلى روحه الطاهرة، رحم الله من شارك وقرأ الفاتحة"
+                : "رحم الله من قرأ سورة الفاتحة وشارك في القضاء";
+            }
+          }
+          syncCampaignModalTypeUI();
+        });
+      });
+
+      document.querySelectorAll(".khatma-div-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          cmpModalKhatmaDiv = btn.dataset.khatmaDiv || "juz";
+          syncKhatmaDivisionUI();
+        });
+      });
+
+      document.querySelectorAll("[data-khatma-pp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("cmp-khatma-pages-per");
+          if (inp) inp.value = btn.dataset.khatmaPp;
+          syncKhatmaDivisionUI();
+        });
+      });
+      document.getElementById("cmp-khatma-pages-per").addEventListener("input", syncKhatmaDivisionUI);
+
+      document.getElementById("btn-copy-share-url").addEventListener("click", () => {
+        const val = document.getElementById("cmp-share-url").value;
+        if (val) copyText(val, "تم نسخ رابط الختمة — أرسله للمجموعة ✓");
+      });
+
+      document.getElementById("btn-khatma-copy-congrats").addEventListener("click", () => {
+        const cmp = state.campaigns.find(c => c.id === khatmaActiveCompleteId) || getActiveCampaign();
+        if (cmp && cmp.type === "khatma") {
+          copyText(buildKhatmaCongratsMessage(cmp), "تم نسخ رسالة تهنئة الختمة ✓");
+        }
+      });
+
+      document.getElementById("btn-khatma-start-next-round").addEventListener("click", () => {
+        const cmp = state.campaigns.find(c => c.id === khatmaActiveCompleteId) || getActiveCampaign();
+        if (cmp && cmp.type === "khatma") startNextKhatmaRound(cmp);
+      });
+
       document.querySelectorAll("[data-cmp-days]").forEach(btn => {
         btn.addEventListener("click", () => {
           const days = Number(btn.dataset.cmpDays) || 30;
@@ -4540,11 +5447,46 @@
         const btn = e.target.closest("[data-select-campaign]");
         if (!btn) return;
         state.activeCampaignId = btn.dataset.selectCampaign;
+        khatmaFilter = "all";
+        khatmaSurahQuery = "";
         saveState();
         renderCampaigns();
       });
 
+      document.getElementById("campaign-view").addEventListener("input", (e) => {
+        if (e.target && e.target.id === "khatma-part-name") {
+          state.activeParticipantName = e.target.value.trim();
+        } else if (e.target && e.target.id === "khatma-surah-search") {
+          khatmaSurahQuery = e.target.value || "";
+          const pos = e.target.selectionStart || khatmaSurahQuery.length;
+          renderCampaigns();
+          const newInp = document.getElementById("khatma-surah-search");
+          if (newInp) {
+            newInp.focus();
+            try { newInp.setSelectionRange(pos, pos); } catch (err) {}
+          }
+        }
+      });
+
+      function getKhatmaParticipantOrWarn() {
+        const inp = document.getElementById("khatma-part-name");
+        const name = (inp ? inp.value : (state.activeParticipantName || "")).trim();
+        if (!name) {
+          showToast("اكتب اسمك أولاً في خانة «اسمك للمشاركة»");
+          if (inp) inp.focus();
+          return null;
+        }
+        state.activeParticipantName = name;
+        return name;
+      }
+
       document.getElementById("campaign-view").addEventListener("click", (e) => {
+        const filterBtn = e.target.closest("[data-khatma-filter]");
+        if (filterBtn) {
+          khatmaFilter = filterBtn.dataset.khatmaFilter || "all";
+          renderCampaigns();
+          return;
+        }
         const qtyBtn = e.target.closest("[data-cmp-qty]");
         if (qtyBtn) {
           const cntInp = document.getElementById("cmp-part-count");
@@ -4555,7 +5497,11 @@
         if (!btn) return;
         const action = btn.dataset.cmpAction;
         if (action === "create-new") {
-          openCampaignModal(null);
+          openCampaignModal(null, "qada");
+          return;
+        }
+        if (action === "create-khatma") {
+          openCampaignModal(null, "khatma");
           return;
         }
         if (action === "import-only") {
@@ -4564,6 +5510,101 @@
         }
         const cmp = getActiveCampaign();
         if (!cmp) return;
+
+        // Quran Khatma actions
+        if (cmp.type === "khatma") {
+          if (!cmp.khatmaItems) cmp.khatmaItems = {};
+          const uid = btn.dataset.unitId;
+          if (action === "khatma-read") {
+            const p = parseInt(btn.dataset.startPage, 10) || 1;
+            const ul = btn.dataset.unitLabel || "";
+            openMushafFullscreen(p, false);
+            showMushafToast(`${ul} (ص ${p}) — ختمة ${cmp.deceasedName}`, 3200);
+            return;
+          }
+          if (action === "khatma-claim" && uid) {
+            const name = getKhatmaParticipantOrWarn();
+            if (!name) return;
+            const now = Date.now();
+            cmp.khatmaItems[uid] = { status: "claimed", participant: name, ts: now, updatedAt: now, canceled: false };
+            cmp.updatedAt = now;
+            saveState();
+            pushSharedKhatma(cmp, true);
+            renderCampaigns();
+            showToast(`تم حجز الحصة باسم ${name} — تقبّل الله! 📖`);
+            return;
+          }
+          if (action === "khatma-claim-first") {
+            const name = getKhatmaParticipantOrWarn();
+            if (!name) return;
+            const stats = computeKhatmaStats(cmp);
+            const first = stats.units.find(u => u.status === "available");
+            if (!first) { showToast("لا توجد حصص متاحة حالياً"); return; }
+            const now = Date.now();
+            cmp.khatmaItems[first.id] = { status: "claimed", participant: name, ts: now, updatedAt: now, canceled: false };
+            cmp.updatedAt = now;
+            saveState();
+            pushSharedKhatma(cmp, true);
+            renderCampaigns();
+            showToast(`تم حجز ${first.label} باسم ${name} ✓`);
+            return;
+          }
+          if (action === "khatma-done" && uid) {
+            const cur = cmp.khatmaItems[uid];
+            const name = (cur && cur.participant) || getKhatmaParticipantOrWarn();
+            if (!name) return;
+            const now = Date.now();
+            cmp.khatmaItems[uid] = { status: "done", participant: name, ts: (cur && cur.ts) || now, updatedAt: now, canceled: false };
+            cmp.updatedAt = now;
+            saveState();
+            pushSharedKhatma(cmp, true);
+            const after = computeKhatmaStats(cmp);
+            renderCampaigns();
+            if (after.allDone) {
+              openKhatmaCompleteModal(cmp);
+            } else {
+              showToast(`تقبّل الله من ${name} — تم تسجيل القراءة ✓`);
+            }
+            return;
+          }
+          if (action === "khatma-cancel" && uid) {
+            const now = Date.now();
+            cmp.khatmaItems[uid] = { status: "available", participant: "", ts: now, updatedAt: now, canceled: true };
+            cmp.updatedAt = now;
+            saveState();
+            pushSharedKhatma(cmp, true);
+            renderCampaigns();
+            showToast("تم إلغاء الحجز وإرجاع الحصة للمتاح");
+            return;
+          }
+          if (action === "khatma-undo" && uid) {
+            const cur = cmp.khatmaItems[uid];
+            const now = Date.now();
+            if (cur) {
+              cmp.khatmaItems[uid] = { status: "claimed", participant: cur.participant || "", ts: cur.ts || now, updatedAt: now, canceled: false };
+              cmp.updatedAt = now;
+              saveState();
+              pushSharedKhatma(cmp, true);
+              renderCampaigns();
+              showToast("تم التراجع وإرجاع الحصة إلى «محجوز»");
+            }
+            return;
+          }
+          if (action === "khatma-show-dua") {
+            openKhatmaCompleteModal(cmp);
+            return;
+          }
+          if (action === "khatma-new-round") {
+            openConfirm(
+              "بدء ختمة جديدة؟",
+              `سيتم أرشفة اكتمال الختمة رقم ${cmp.round || 1} وفتح الختمة رقم ${(cmp.round || 1) + 1} لنفس الشخص «${cmp.deceasedName}» مع إعادة جميع الحصص كمتاحة.`,
+              () => startNextKhatmaRound(cmp),
+              "بدء ختمة جديدة"
+            );
+            return;
+          }
+        }
+
         if (action === "add-claim") {
           addCampaignEntry("claim");
         } else if (action === "add-done") {
@@ -4604,8 +5645,12 @@
         } else if (action === "delete") {
           openConfirm(
             "حذف الحملة؟",
-            `هل أنت متأكد من حذف حملة «${cmp.deceasedName}» وجميع مساهماتها من هذا الجهاز؟`,
+            `هل أنت متأكد من حذف ${cmp.type === "khatma" ? "ختمة" : "حملة"} «${cmp.deceasedName}» وجميع مساهماتها من هذا الجهاز؟`,
             () => {
+              if (sharedKhatmaUnsubs[cmp.id]) {
+                try { sharedKhatmaUnsubs[cmp.id](); } catch (err) {}
+                delete sharedKhatmaUnsubs[cmp.id];
+              }
               state.campaigns = state.campaigns.filter(c => c.id !== cmp.id);
               state.activeCampaignId = state.campaigns.length ? state.campaigns[0].id : null;
               saveState();
@@ -8069,6 +9114,7 @@
       renderAll();
       initSafetyLayer();
       initFirebase();
+      checkIncomingKhatmaUrl();
       renderHijriTodayChip();
     })();
   </script>
