@@ -923,6 +923,16 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <!-- In-App Adhan Alert Banner (shown when a prayer alarm triggers) -->
+  <div id="adhan-alert-banner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[105] w-[92vw] max-w-md islamic-hero rounded-2xl p-4 shadow-2xl border-2 border-[#f5cf60] flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <div id="adhan-alert-title" class="text-sm font-extrabold text-[#ffe388]">حان الآن وقت الصلاة</div>
+      <div id="adhan-alert-sub" class="text-xs text-[#d6f0e3] truncate">—</div>
+    </div>
+    <button type="button" id="btn-stop-adhan" class="btn-press px-3.5 py-2 rounded-xl bg-[#b91c1c] text-white text-xs font-extrabold shrink-0">إيقاف الأذان</button>
+  </div>
+  <audio id="adhan-audio-player" preload="none"></audio>
+
   <!-- Quick Splash Screen (3 seconds) -->
   <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 text-center cursor-pointer" role="status" aria-live="polite">
     <!-- Subtle Islamic geometric background ring -->
@@ -1302,14 +1312,14 @@
         <div id="prayers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- TAB: SHIA JAFARI PRAYER TIMES (matching حقيبة المؤمن) -->
+      <!-- TAB: PRAYER TIMES (clean layout + per-prayer bell + Adhan & settings panel below) -->
       <section id="tab-times" class="tab-panel hidden fade-in space-y-4">
         <!-- Hero Next Prayer Card -->
         <div class="islamic-hero rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-start justify-between gap-3 flex-wrap">
             <div class="space-y-1 min-w-0">
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[#ffe388] text-[11px] font-bold">
-                <span>المذهب الجعفري</span>
+                <span id="pt-hero-method-badge">المذهب الجعفري</span>
                 <span>•</span>
                 <span id="pt-hero-city">بغداد</span>
               </div>
@@ -1329,53 +1339,85 @@
             </div>
             <div id="pt-next-time" class="text-2xl sm:text-3xl font-extrabold text-[#ffe388] tabular-nums shrink-0" dir="rtl">--:--</div>
           </div>
-          <div id="pt-method-note" class="text-[11px] text-[#bfe3d2] leading-relaxed">الحساب الفلكي وفق الطريقة الجعفرية (مطابق لتطبيق حقيبة المؤمن — يعمل دون إنترنت تماماً).</div>
         </div>
 
-        <!-- Region Picker & Worldwide City Search -->
-        <div class="card-surface rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-extrabold text-[var(--foreground)]">اختر المدينة / المنطقة</h3>
-            <button type="button" id="btn-pt-toggle-adjust" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] font-bold text-[var(--primary)]">تعديل يدوي</button>
-          </div>
-
-          <!-- Quick Iraqi Holy Cities & Capitals -->
-          <div id="pt-quick-cities" class="flex flex-wrap gap-1.5"></div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <select id="pt-city-select" aria-label="اختر المدينة" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
-            <select id="pt-method-select" aria-label="طريقة الحساب" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
-              <option value="jafari">الطريقة الجعفرية (معهد ليفا / حقيبة المؤمن 16° / 4°)</option>
-              <option value="tehran">معهد الجيوفيزياء — طهران (17.7° / 4.5°)</option>
-            </select>
-          </div>
-
-          <!-- Worldwide City Search (via Open-Meteo Geocoding) -->
-          <div class="space-y-2">
+        <!-- Clean Minimal Region Picker (no cluttered chips or method dropdown) -->
+        <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
+          <div class="grid grid-cols-1 gap-2">
+            <select id="pt-city-select" aria-label="اختر المدينة أو المنطقة" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2.5 text-xs sm:text-sm font-bold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
             <div class="flex items-center gap-2">
-              <input id="pt-city-search" type="search" placeholder="ابحث عن أي مدينة في العالم (مثال: السماوة، ديربورن، لندن)..." class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              <input id="pt-city-search" type="search" placeholder="ابحث عن أي مدينة في العالم..." class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
               <button type="button" id="btn-pt-city-search" class="btn-press px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0">بحث</button>
             </div>
             <div id="pt-search-results" class="hidden grid grid-cols-1 gap-1.5"></div>
           </div>
-
-          <!-- Manual Minute Adjustments (Collapsible) -->
-          <div id="pt-adjust-panel" class="hidden pt-2 border-t border-[var(--card-border)] space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-[var(--foreground)]">ضبط الدقائق يدوياً (±15 دقيقة)</div>
-              <button type="button" id="btn-pt-reset-offsets" class="btn-press text-[11px] font-bold text-[var(--primary)] underline">تصفير الكل</button>
-            </div>
-            <div id="pt-offsets-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-          </div>
         </div>
 
-        <!-- 7 Authentic Prayer Times Cards -->
+        <!-- 7 Prayer Times Cards (each with its own Notification Bell icon) -->
         <div id="pt-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
-        <!-- Quick Link to Daily Alarm -->
-        <div class="card-surface rounded-2xl p-3.5 flex items-center justify-between gap-3 flex-wrap">
-          <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">يمكنك ضبط منبّهات يومية لقضاء الصلوات أو الأذان من نافذة المنبّه المتعدد.</div>
-          <button type="button" id="btn-pt-open-alarm" class="btn-press px-3.5 py-2 rounded-xl soft-gold text-[var(--gold)] border border-[var(--gold-border)] text-xs font-bold shrink-0">ضبط منبّه</button>
+        <!-- Collapsible Settings Panel BELOW Prayer Times (Method, Adhan Muadhin, Manual Adjust, Calendar Export) -->
+        <div class="card-surface rounded-2xl overflow-hidden">
+          <button type="button" id="btn-pt-toggle-settings" class="btn-press w-full px-4 py-3.5 flex items-center justify-between gap-2 text-right hover:bg-[var(--content)]/60">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl prayer-icon-medallion flex items-center justify-center shrink-0">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold text-[var(--foreground)]">ضبط إعدادات المواقيت والأذان</div>
+                <div id="pt-settings-summary" class="text-[11px] text-[var(--muted-foreground)] truncate">طريقة الحساب • صوت المؤذن • تعديل الدقائق</div>
+              </div>
+            </div>
+            <svg id="pt-settings-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-[var(--gold)] shrink-0 transition-transform duration-200"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div id="pt-settings-panel" class="hidden px-4 pb-4 pt-3 border-t border-[var(--card-border)] space-y-4">
+            <!-- 1. Calculation Method / Madhhab -->
+            <div class="space-y-1.5">
+              <label for="pt-method-select" class="block text-xs font-extrabold text-[var(--foreground)]">طريقة الحساب حسب المذهب</label>
+              <select id="pt-method-select" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                <option value="jafari">المذهب الجعفري — معهد ليفا / حقيبة المؤمن (16° / 4°)</option>
+                <option value="tehran">المذهب الجعفري — جامعة طهران (17.7° / 4.5°)</option>
+                <option value="mwl">أهل السنة — رابطة العالم الإسلامي (18° / غروب)</option>
+                <option value="makkah">أهل السنة — أم القرى (18.5° / غروب)</option>
+              </select>
+            </div>
+
+            <!-- 2. Adhan Audio Toggle + 5 Real Muadhins -->
+            <div class="space-y-2.5 pt-3 border-t border-[var(--card-border)]">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-[var(--foreground)]">تفعيل صوت الأذان عند التنبيه</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">يُشغَّل تلقائياً عند دخول وقت الصلاة المفعّل</div>
+                </div>
+                <button type="button" id="btn-pt-adhan-toggle" class="btn-press px-3 py-1.5 rounded-xl border text-xs font-extrabold shrink-0 bg-[var(--primary)] text-[#ffe388] border-[var(--gold)]">مُفعّل ✓</button>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="pt-muadhin-select" class="block text-xs font-bold text-[var(--foreground)]">صوت المؤذن</label>
+                <div class="flex items-center gap-2">
+                  <select id="pt-muadhin-select" class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+                  <button type="button" id="btn-pt-test-adhan" class="btn-press px-3.5 py-2 rounded-xl soft-gold border border-[var(--gold-border)] text-[var(--gold)] text-xs font-extrabold shrink-0">▶ تجربة</button>
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">يتطلب بث صوت المؤذن اتصالاً بالإنترنت (يعمل تنبيه النغمة الهادئة تلقائياً دون إنترنت). بالنسبة لصوت الشيخ شبر معلة، لا يتوفر رابط MP3 مباشر حالياً في المكتبات الصوتية المفتوحة — ويمكن إضافته مباشرةً إذا أرفقت ملفه الصوتي.</div>
+              </div>
+            </div>
+
+            <!-- 3. Manual Minute Adjustments (±15 min) -->
+            <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">ضبط الدقائق يدوياً (±15 دقيقة)</div>
+                <button type="button" id="btn-pt-reset-offsets" class="btn-press text-[11px] font-bold text-[var(--primary)] underline">تصفير الكل</button>
+              </div>
+              <div id="pt-offsets-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            </div>
+
+            <!-- 4. Closed-App Reliability Note + .ics Export -->
+            <div class="space-y-2 pt-3 border-t border-[var(--card-border)]">
+              <div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">ملاحظة مهمة: إشعارات المتصفح وصوت الأذان تعمل عندما يكون التطبيق مفتوحاً أو بالخلفية. لضمان تنبيه أكيد حتى عند إغلاق التطبيق تماماً على آيفون أو أندرويد، أضف الأوقات المفعّلة إلى تقويم الهاتف.</div>
+              <button type="button" id="btn-pt-export-ics" class="btn-press w-full py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">تصدير تنبيهات الصلاة إلى تقويم الهاتف (.ics)</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -7387,23 +7429,43 @@
         { key: "midnight", label: "منتصف الليل الشرعي", note: "المتوسط بين الغروب والفجر (آخر وقت العشاءين)", minor: true }
       ];
 
+      const ADHAN_MUADHINS = [
+        { id: "amer", name: "عامر الكاظمي", url: "https://shiavoice.com/stream-8h6nr" },
+        { id: "maytham", name: "الشيخ ميثم التمار (مقام حجاز)", url: "https://shiavoice.com/stream-rBs5V" },
+        { id: "jalil", name: "جليل الكربلائي", url: "https://shiavoice.com/stream-UKMYP" },
+        { id: "moazzin", name: "رحيم مؤذن زاده أردبيلي", url: "https://shiavoice.com/stream-j7q3b" },
+        { id: "nizar", name: "نزار القطري", url: "https://shiavoice.com/stream-PywJt" }
+      ];
+      const PT_METHODS = {
+        jafari: { badge: "المذهب الجعفري", label: "جعفري (حقيبة المؤمن)", fAng: 16.0, mAng: 4.0, isJafari: true },
+        tehran: { badge: "المذهب الجعفري", label: "جعفري (طهران)", fAng: 17.7, mAng: 4.5, isJafari: true },
+        mwl: { badge: "أهل السنة", label: "رابطة العالم الإسلامي", fAng: 18.0, mAng: null, isJafari: false },
+        makkah: { badge: "أهل السنة", label: "أم القرى", fAng: 18.5, mAng: null, isJafari: false }
+      };
+      const PT_FIRED_KEY = "salati_pt_fired_v1";
+
       function getPrayerSettings() {
         if (!state.prayerSettings || typeof state.prayerSettings !== "object") {
           state.prayerSettings = {
-            cityId: "baghdad",
-            cityName: "بغداد",
-            lat: 33.3152,
-            lng: 44.3661,
-            tz: 3,
+            cityId: "baghdad", cityName: "بغداد", lat: 33.3152, lng: 44.3661, tz: 3,
             method: "jafari",
+            adhanEnabled: true,
+            muadhinId: "amer",
+            alerts: { imsak: false, fajr: false, sunrise: false, dhuhr: false, sunset: false, maghrib: false, midnight: false },
             offsets: { imsak: 0, fajr: 0, sunrise: 0, dhuhr: 0, sunset: 0, maghrib: 0, midnight: 0 }
           };
         }
         const ps = state.prayerSettings;
         if (!ps.offsets || typeof ps.offsets !== "object") ps.offsets = {};
-        PT_DEFS.forEach(d => { ps.offsets[d.key] = Math.max(-15, Math.min(15, Math.round(Number(ps.offsets[d.key]) || 0))); });
+        if (!ps.alerts || typeof ps.alerts !== "object") ps.alerts = {};
+        PT_DEFS.forEach(d => {
+          ps.offsets[d.key] = Math.max(-15, Math.min(15, Math.round(Number(ps.offsets[d.key]) || 0)));
+          ps.alerts[d.key] = !!ps.alerts[d.key];
+        });
         if (!isFinite(Number(ps.lat)) || !isFinite(Number(ps.lng))) { ps.lat = 33.3152; ps.lng = 44.3661; ps.tz = 3; ps.cityName = "بغداد"; ps.cityId = "baghdad"; }
-        if (ps.method !== "tehran") ps.method = "jafari";
+        if (!PT_METHODS[ps.method]) ps.method = "jafari";
+        if (typeof ps.adhanEnabled !== "boolean") ps.adhanEnabled = true;
+        if (!ADHAN_MUADHINS.some(m => m.id === ps.muadhinId)) ps.muadhinId = "amer";
         return ps;
       }
 
@@ -7434,13 +7496,12 @@
           const diff = rtd(Math.acos(Math.max(-1, Math.min(1, val)))) / 15;
           return noon + (ccw ? -diff : diff);
         }
-        const fAng = method === "tehran" ? 17.7 : 16.0;
-        const mAng = method === "tehran" ? 4.5 : 4.0;
-        const fajr = sunAngle(fAng, 5 / 24, true) + tz - lng / 15;
+        const cfg = PT_METHODS[method] || PT_METHODS.jafari;
+        const fajr = sunAngle(cfg.fAng, 5 / 24, true) + tz - lng / 15;
         const sunrise = sunAngle(0.833, 6 / 24, true) + tz - lng / 15;
         const dhuhr = midDay(12 / 24) + tz - lng / 15;
         const sunset = sunAngle(0.833, 18 / 24, false) + tz - lng / 15;
-        const maghrib = sunAngle(mAng, 18 / 24, false) + tz - lng / 15;
+        const maghrib = cfg.mAng != null ? sunAngle(cfg.mAng, 18 / 24, false) + tz - lng / 15 : sunset;
         const midnight = sunset + fixH(fajr - sunset) / 2;
         return {
           imsak: fixH(fajr - 10 / 60),
@@ -7458,17 +7519,19 @@
         const d = new Date(shiftedMs);
         return {
           dateObj: new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()),
+          dateKey: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`,
           secOfDay: d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds()
         };
       }
 
       function getAdjustedPrayerMinutes(dateObj) {
         const ps = getPrayerSettings();
+        const cfg = PT_METHODS[ps.method] || PT_METHODS.jafari;
         const raw = computeJafariTimesHours(dateObj, Number(ps.lat), Number(ps.lng), Number(ps.tz), ps.method);
         const tomDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + 1);
         const rawTom = computeJafariTimesHours(tomDate, Number(ps.lat), Number(ps.lng), Number(ps.tz), ps.method);
-        // Exact Shia Jafari legal midnight: midpoint between today's Sunset and tomorrow's Fajr
-        let nightDur = rawTom.fajr - raw.sunset;
+        const endRef = cfg.isJafari ? rawTom.fajr : rawTom.sunrise;
+        let nightDur = endRef - raw.sunset;
         if (nightDur < 0) nightDur += 24;
         raw.midnight = (raw.sunset + nightDur / 2) % 24;
 
@@ -7503,7 +7566,6 @@
             return { key: k, def: PT_DEFS.find(d => d.key === k), mins: minsMap[k], diffSec: targetSec - nowSec, minsMap, ps, tomorrow: false };
           }
         }
-        // After Maghrib: next prayer is tomorrow's Fajr
         const tom = new Date(cityNow.dateObj.getFullYear(), cityNow.dateObj.getMonth(), cityNow.dateObj.getDate() + 1);
         const tomMap = getAdjustedPrayerMinutes(tom);
         const diffSec = (86400 - nowSec) + tomMap.fajr * 60;
@@ -7512,10 +7574,136 @@
 
       function formatCountdownHMS(sec) {
         const s = Math.max(0, Math.floor(sec));
-        const hh = Math.floor(s / 3600);
-        const mm = Math.floor((s % 3600) / 60);
-        const ss = s % 60;
-        return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+        return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      }
+
+      // ---- Adhan Audio Player & Preview ----
+      let adhanPlaying = false;
+      function updateAdhanTestBtn() {
+        const b = document.getElementById("btn-pt-test-adhan");
+        if (b) b.textContent = adhanPlaying ? "⏹ إيقاف" : "▶ تجربة";
+      }
+      function stopAdhanAudio() {
+        const audio = document.getElementById("adhan-audio-player");
+        if (audio) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+        adhanPlaying = false;
+        updateAdhanTestBtn();
+        const banner = document.getElementById("adhan-alert-banner");
+        if (banner) banner.classList.add("hidden");
+      }
+      function playAdhanAudio(isPreview) {
+        const ps = getPrayerSettings();
+        const m = ADHAN_MUADHINS.find(x => x.id === ps.muadhinId) || ADHAN_MUADHINS[0];
+        const audio = document.getElementById("adhan-audio-player");
+        if (!audio) return;
+        stopAdhanAudio();
+        audio.src = m.url;
+        adhanPlaying = true;
+        updateAdhanTestBtn();
+        audio.onended = () => { adhanPlaying = false; updateAdhanTestBtn(); };
+        audio.onerror = () => {
+          adhanPlaying = false;
+          updateAdhanTestBtn();
+          if (typeof playAlarmChime === "function") playAlarmChime();
+          if (isPreview) showToast("تعذّر تحميل بث الأذان حالياً — تحقق من الإنترنت");
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            adhanPlaying = false;
+            updateAdhanTestBtn();
+            if (typeof playAlarmChime === "function") playAlarmChime();
+            if (isPreview) showToast("اضغط مجدداً للسماح بتشغيل الصوت في المتصفح");
+          });
+        }
+      }
+
+      function checkPrayerTimeAlerts() {
+        const ps = getPrayerSettings();
+        const cityNow = getCityNowParts(ps.tz);
+        const minsMap = getAdjustedPrayerMinutes(cityNow.dateObj);
+        const nowMin = Math.floor(cityNow.secOfDay / 60);
+        let firedMap = {};
+        try { firedMap = JSON.parse(localStorage.getItem(PT_FIRED_KEY) || "{}") || {}; } catch (e) {}
+        let changed = false;
+
+        PT_DEFS.forEach(def => {
+          if (!ps.alerts[def.key]) return;
+          const targetMin = minsMap[def.key];
+          const diff = nowMin - targetMin;
+          const fk = `${cityNow.dateKey}_${def.key}`;
+          if (diff >= 0 && diff <= 2 && !firedMap[fk]) {
+            firedMap[fk] = Date.now();
+            changed = true;
+            const title = `حان الآن وقت ${def.label}`;
+            const mName = (ADHAN_MUADHINS.find(x => x.id === ps.muadhinId) || ADHAN_MUADHINS[0]).name;
+            const sub = `${ps.cityName} • ${formatMinutesAr12(targetMin)}${ps.adhanEnabled ? " • " + mName : ""}`;
+            const banner = document.getElementById("adhan-alert-banner");
+            if (banner) {
+              document.getElementById("adhan-alert-title").textContent = title;
+              document.getElementById("adhan-alert-sub").textContent = sub;
+              banner.classList.remove("hidden");
+            }
+            if (ps.adhanEnabled) playAdhanAudio(false);
+            else if (typeof playAlarmChime === "function") playAlarmChime();
+            if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+              try {
+                const n = new Notification(title, { body: sub, icon: "./icons/icon-192.png", tag: fk });
+                n.onclick = () => { window.focus(); n.close(); };
+              } catch (e) {}
+            }
+          }
+        });
+        if (changed) {
+          // Prune old fired keys
+          const keys = Object.keys(firedMap);
+          if (keys.length > 35) keys.slice(0, keys.length - 20).forEach(k => delete firedMap[k]);
+          try { localStorage.setItem(PT_FIRED_KEY, JSON.stringify(firedMap)); } catch (e) {}
+        }
+      }
+
+      function exportPrayerTimesIcs() {
+        const ps = getPrayerSettings();
+        const enabledDefs = PT_DEFS.filter(d => ps.alerts[d.key]);
+        if (!enabledDefs.length) {
+          showToast("فعّل علامة المنبه أمام صلاة واحدة على الأقل أولاً");
+          return;
+        }
+        const cityNow = getCityNowParts(ps.tz);
+        const minsMap = getAdjustedPrayerMinutes(cityNow.dateObj);
+        const y = cityNow.dateObj.getFullYear();
+        const m = String(cityNow.dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(cityNow.dateObj.getDate()).padStart(2, "0");
+        let lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//salati//PrayerTimes//AR", "CALSCALE:GREGORIAN"];
+        enabledDefs.forEach(def => {
+          const hh = String(Math.floor(minsMap[def.key] / 60)).padStart(2, "0");
+          const mm = String(minsMap[def.key] % 60).padStart(2, "0");
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:salati-${def.key}-${y}${m}${d}@salati`,
+            `DTSTAMP:${y}${m}${d}T000000Z`,
+            `DTSTART:${y}${m}${d}T${hh}${mm}00`,
+            `DURATION:PT5M`,
+            `SUMMARY:${def.label} — ${ps.cityName}`,
+            "RRULE:FREQ=DAILY",
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:حان الآن وقت ${def.label}`,
+            "TRIGGER:PT0M",
+            "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "salati-prayer-times.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast("تم تنزيل ملف التقويم — افتحه لإضافة تنبيهات يومية ثابتة لهاتفك ✓");
       }
 
       function updatePrayerLiveStrip() {
@@ -7538,7 +7726,6 @@
 
       function initPrayerCityControls() {
         const sel = document.getElementById("pt-city-select");
-        const quick = document.getElementById("pt-quick-cities");
         if (sel && !sel.options.length) {
           const groups = {};
           PRAYER_CITIES.forEach(c => { (groups[c.grp] = groups[c.grp] || []).push(c); });
@@ -7554,44 +7741,75 @@
             sel.appendChild(og);
           });
         }
-        if (quick) {
-          const ps = getPrayerSettings();
-          quick.innerHTML = PRAYER_CITIES.filter(c => c.quick).map(c => {
-            const act = ps.cityId === c.id;
-            return `<button type="button" data-pt-quick="${c.id}" class="btn-press px-2.5 py-1 rounded-full text-xs font-bold border ${act ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--gold)]"}">${c.name}</button>`;
-          }).join("");
+        const mSel = document.getElementById("pt-muadhin-select");
+        if (mSel && !mSel.options.length) {
+          ADHAN_MUADHINS.forEach(m => {
+            const opt = document.createElement("option");
+            opt.value = m.id;
+            opt.textContent = m.name;
+            mSel.appendChild(opt);
+          });
         }
       }
 
       function renderPrayerTimesTab() {
         initPrayerCityControls();
         const ps = getPrayerSettings();
+        const cfg = PT_METHODS[ps.method] || PT_METHODS.jafari;
         const info = getNextPrayerInfo();
         const now = new Date();
         const hj = typeof gregorianToHijri === "function" ? gregorianToHijri(now) : null;
+
+        document.getElementById("pt-hero-method-badge").textContent = cfg.badge;
         document.getElementById("pt-hero-city").textContent = ps.cityName;
         document.getElementById("pt-hero-dates").textContent = (hj && typeof HIJRI_MONTHS_AR !== "undefined" ? `${hj.day} ${HIJRI_MONTHS_AR[hj.month]} ${hj.year} هـ • ` : "")
           + now.toLocaleDateString("ar-IQ", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
         const sel = document.getElementById("pt-city-select");
         if (sel && PRAYER_CITIES.some(c => c.id === ps.cityId)) sel.value = ps.cityId;
         const mSel = document.getElementById("pt-method-select");
         if (mSel) mSel.value = ps.method;
+        const muSel = document.getElementById("pt-muadhin-select");
+        if (muSel) muSel.value = ps.muadhinId;
+        const muName = (ADHAN_MUADHINS.find(x => x.id === ps.muadhinId) || ADHAN_MUADHINS[0]).name;
+        const sumEl = document.getElementById("pt-settings-summary");
+        if (sumEl) sumEl.textContent = `${cfg.label} • ${ps.adhanEnabled ? "الأذان: " + muName : "الأذان متوقف"}`;
+
+        const aBtn = document.getElementById("btn-pt-adhan-toggle");
+        if (aBtn) {
+          aBtn.textContent = ps.adhanEnabled ? "مُفعّل ✓" : "مُغلق";
+          aBtn.classList.toggle("bg-[var(--primary)]", ps.adhanEnabled);
+          aBtn.classList.toggle("text-[#ffe388]", ps.adhanEnabled);
+          aBtn.classList.toggle("border-[var(--gold)]", ps.adhanEnabled);
+          aBtn.classList.toggle("bg-[var(--content)]", !ps.adhanEnabled);
+          aBtn.classList.toggle("text-[var(--muted-foreground)]", !ps.adhanEnabled);
+          aBtn.classList.toggle("border-[var(--border)]", !ps.adhanEnabled);
+        }
 
         const grid = document.getElementById("pt-list-grid");
         if (grid) {
           grid.innerHTML = PT_DEFS.map(def => {
             const isNext = info.key === def.key && !info.tomorrow;
             const off = ps.offsets[def.key] || 0;
-            return `<div class="card-surface rounded-2xl px-4 py-3 flex items-center justify-between gap-3 ${isNext ? "ptime-next" : ""}">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
+            const isAlertOn = !!ps.alerts[def.key];
+            const tParts = formatMinutesAr12(info.minsMap[def.key]).split(" ");
+            return `<div class="card-surface rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2.5 ${isNext ? "ptime-next" : ""}">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-sm font-extrabold text-[var(--foreground)]">${def.label}</span>
                   ${isNext ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">القادمة</span>` : ""}
                   ${off ? `<span class="text-[10px] text-[var(--gold)] font-bold tabular-nums">(${off > 0 ? "+" : ""}${off} د)</span>` : ""}
                 </div>
                 <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${def.note}</div>
               </div>
-              <div class="text-base sm:text-lg font-extrabold tabular-nums shrink-0 ${def.minor ? "text-[var(--muted-foreground)]" : "text-[var(--primary)]"}" dir="rtl"><span dir="ltr">${formatMinutesAr12(info.minsMap[def.key]).split(" ")[0]}</span> <span class="text-xs font-bold">${formatMinutesAr12(info.minsMap[def.key]).split(" ")[1]}</span></div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-base sm:text-lg font-extrabold tabular-nums ${def.minor ? "text-[var(--muted-foreground)]" : "text-[var(--primary)]"}" dir="rtl"><span dir="ltr">${tParts[0]}</span> <span class="text-xs font-bold">${tParts[1]}</span></div>
+                <button type="button" data-pt-alert="${def.key}" aria-label="${isAlertOn ? "إيقاف منبه " : "تفعيل منبه "}${def.label}" title="${isAlertOn ? "إيقاف المنبه والأذان" : "تفعيل المنبه والأذان"}" class="btn-press w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${isAlertOn ? "bg-[var(--primary)] text-[#ffe388] border-[var(--gold)] shadow-sm" : "bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--gold)]"}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${isAlertOn ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                  </svg>
+                </button>
+              </div>
             </div>`;
           }).join("");
         }
@@ -7626,24 +7844,60 @@
       }
 
       document.getElementById("today-next-prayer-chip").addEventListener("click", () => switchTab("times"));
-      document.getElementById("pt-quick-cities").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-pt-quick]");
-        if (!btn) return;
-        const c = PRAYER_CITIES.find(x => x.id === btn.dataset.ptQuick);
-        if (c) setPrayerCity(c);
-      });
       document.getElementById("pt-city-select").addEventListener("change", (e) => {
         const c = PRAYER_CITIES.find(x => x.id === e.target.value);
         if (c) setPrayerCity(c);
       });
+      document.getElementById("btn-pt-toggle-settings").addEventListener("click", () => {
+        const panel = document.getElementById("pt-settings-panel");
+        const chev = document.getElementById("pt-settings-chevron");
+        const hidden = panel.classList.toggle("hidden");
+        if (chev) chev.style.transform = hidden ? "" : "rotate(180deg)";
+      });
       document.getElementById("pt-method-select").addEventListener("change", (e) => {
         const ps = getPrayerSettings();
-        ps.method = e.target.value === "tehran" ? "tehran" : "jafari";
+        ps.method = PT_METHODS[e.target.value] ? e.target.value : "jafari";
         saveState();
         renderPrayerTimesTab();
+        showToast(`تم تحديث طريقة الحساب: ${PT_METHODS[ps.method].label} ✓`);
       });
-      document.getElementById("btn-pt-toggle-adjust").addEventListener("click", () => {
-        document.getElementById("pt-adjust-panel").classList.toggle("hidden");
+      document.getElementById("btn-pt-adhan-toggle").addEventListener("click", () => {
+        const ps = getPrayerSettings();
+        ps.adhanEnabled = !ps.adhanEnabled;
+        saveState();
+        renderPrayerTimesTab();
+        showToast(ps.adhanEnabled ? "تم تفعيل صوت الأذان ✓" : "تم إيقاف صوت الأذان (سيبقى الإشعار النصي)");
+      });
+      document.getElementById("pt-muadhin-select").addEventListener("change", (e) => {
+        const ps = getPrayerSettings();
+        ps.muadhinId = e.target.value;
+        saveState();
+        if (adhanPlaying) playAdhanAudio(true);
+        renderPrayerTimesTab();
+      });
+      document.getElementById("btn-pt-test-adhan").addEventListener("click", () => {
+        if (adhanPlaying) stopAdhanAudio();
+        else playAdhanAudio(true);
+      });
+      document.getElementById("btn-stop-adhan").addEventListener("click", stopAdhanAudio);
+      document.getElementById("btn-pt-export-ics").addEventListener("click", exportPrayerTimesIcs);
+      document.getElementById("pt-list-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pt-alert]");
+        if (!btn) return;
+        const ps = getPrayerSettings();
+        const k = btn.dataset.ptAlert;
+        const def = PT_DEFS.find(d => d.key === k);
+        ps.alerts[k] = !ps.alerts[k];
+        saveState();
+        renderPrayerTimesTab();
+        if (ps.alerts[k]) {
+          if (typeof Notification !== "undefined" && Notification.permission === "default") {
+            try { Notification.requestPermission(); } catch (err) {}
+          }
+          showToast(`تم تفعيل منبه ${def ? def.label : ""}${ps.adhanEnabled ? " مع الأذان" : ""} ✓`);
+        } else {
+          showToast(`تم إيقاف منبه ${def ? def.label : ""}`);
+        }
       });
       document.getElementById("btn-pt-reset-offsets").addEventListener("click", () => {
         const ps = getPrayerSettings();
@@ -7662,10 +7916,6 @@
         saveState();
         renderPrayerTimesTab();
       });
-      document.getElementById("btn-pt-open-alarm").addEventListener("click", () => {
-        const b = document.getElementById("btn-open-alarm");
-        if (b) b.click();
-      });
       document.getElementById("btn-pt-gps").addEventListener("click", () => {
         if (!navigator.geolocation) { showToast("تحديد الموقع غير مدعوم في هذا المتصفح"); return; }
         showToast("جاري تحديد موقعك...");
@@ -7677,9 +7927,7 @@
           try {
             const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=ar`);
             const d = await r.json();
-            if (d.city || d.locality || d.principalSubdivision) {
-              name = d.city || d.locality || d.principalSubdivision;
-            }
+            if (d.city || d.locality || d.principalSubdivision) name = d.city || d.locality || d.principalSubdivision;
           } catch (e) {}
           setPrayerCity({ id: "gps", name, lat, lng, tz });
         }, () => showToast("تعذّر الحصول على الموقع — اختر مدينتك يدوياً من القائمة"), { timeout: 10000 });
@@ -7711,7 +7959,6 @@
         if (!btn || !window._ptSearchHits) return;
         const c = window._ptSearchHits[parseInt(btn.dataset.ptHit, 10)];
         if (!c) return;
-        // Derive UTC offset for the chosen IANA timezone accurately
         let tz = -new Date().getTimezoneOffset() / 60;
         if (c.timezone) {
           try {
@@ -7727,6 +7974,8 @@
       });
 
       setInterval(updatePrayerLiveStrip, 1000);
+      setInterval(checkPrayerTimeAlerts, 5000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) checkPrayerTimeAlerts(); });
 
       // Boot
             syncThemeSwitchUI();
