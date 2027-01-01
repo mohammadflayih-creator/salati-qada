@@ -1860,13 +1860,6 @@
           <span>هذا التطبيق صدقة جارية لروح المرحومة الشابة فواطم ميثم صبيح</span>
         </div>
         <div class="text-xs text-[#cde0d7]">نسألكم قراءة سورة الفاتحة والدعاء لها بالرحمة والمغفرة • <span dir="ltr">powered by</span> <span class="text-[#f3d98d] font-bold">دار الفواطم للقرآن الكريم</span></div>
-        <div class="pt-1.5 flex flex-wrap items-center justify-center gap-3 text-xs">
-          <button type="button" id="btn-footer-support" class="btn-press text-[#f5df9f] hover:underline underline-offset-4 font-semibold">الدعم والتواصل</button>
-          <span class="text-[#d4af5a]/50">•</span>
-          <button type="button" id="btn-footer-alarm" class="btn-press text-[#e0ede7] hover:text-[#f5df9f] font-medium">المنبه والتنبيهات</button>
-          <span class="text-[#d4af5a]/50">•</span>
-          <button type="button" id="btn-footer-auth" class="btn-press text-[#e0ede7] hover:text-[#f5df9f] font-medium">الحساب والحملات</button>
-        </div>
       </div>
     </footer>
   </div>
@@ -5119,7 +5112,6 @@
 
       document.getElementById("btn-open-alarm").addEventListener("click", openAlarmModal);
       document.getElementById("btn-settings-alarm").addEventListener("click", openAlarmModal);
-      document.getElementById("btn-footer-alarm").addEventListener("click", openAlarmModal);
 
       document.getElementById("btn-alarm-alert-dismiss").addEventListener("click", () => {
         document.getElementById("alarm-alert-banner").classList.add("hidden");
@@ -5337,7 +5329,6 @@
       }
 
       document.getElementById("btn-open-support").addEventListener("click", openSupportModal);
-      document.getElementById("btn-footer-support").addEventListener("click", openSupportModal);
       document.getElementById("btn-copy-app-url").addEventListener("click", () => {
         copyText(window.location.href, "تم نسخ رابط التطبيق للمشاركة");
       });
@@ -5698,10 +5689,6 @@
       }
 
       document.getElementById("btn-open-auth").addEventListener("click", () => openAuthModal("register"));
-      document.getElementById("btn-footer-auth").addEventListener("click", () => {
-        switchTab("campaigns");
-        if (!getCurrentAccount()) openAuthModal("register");
-      });
 
       document.querySelectorAll("[data-auth-tab]").forEach(btn => {
         btn.addEventListener("click", () => switchAuthTab(btn.dataset.authTab));
@@ -7392,12 +7379,12 @@
       ];
       const PT_DEFS = [
         { key: "imsak", label: "الإمساك", note: "احتياط قبل الفجر بـ 10 دقائق", minor: true },
-        { key: "fajr", label: "صلاة الفجر", note: "الفجر الصادق" },
-        { key: "sunrise", label: "الشروق", note: "طلوع الشمس", minor: true },
-        { key: "dhuhr", label: "صلاة الظهر", note: "الزوال الشرعي" },
-        { key: "sunset", label: "الغروب", note: "غروب الشمس", minor: true },
-        { key: "maghrib", label: "صلاة المغرب", note: "ذهاب الحمرة المشرقية" },
-        { key: "midnight", label: "منتصف الليل الشرعي", note: "المتوسط بين الغروب والفجر" }
+        { key: "fajr", label: "صلاة الفجر", note: "الفجر الصادق (بداية وقت الصبح)" },
+        { key: "sunrise", label: "الشروق", note: "طلوع الشمس (انتهاء وقت صلاة الفجر)", minor: true },
+        { key: "dhuhr", label: "صلاة الظهر", note: "الزوال الشرعي (بداية وقت الظهرين)" },
+        { key: "sunset", label: "الغروب", note: "غروب قرص الشمس", minor: true },
+        { key: "maghrib", label: "صلاة المغرب", note: "ذهاب الحمرة المشرقية (بداية وقت العشاءين)" },
+        { key: "midnight", label: "منتصف الليل الشرعي", note: "المتوسط بين الغروب والفجر (آخر وقت العشاءين)", minor: true }
       ];
 
       function getPrayerSettings() {
@@ -7466,9 +7453,25 @@
         };
       }
 
+      function getCityNowParts(tzOffsetHours) {
+        const shiftedMs = Date.now() + Number(tzOffsetHours) * 3600000;
+        const d = new Date(shiftedMs);
+        return {
+          dateObj: new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()),
+          secOfDay: d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds()
+        };
+      }
+
       function getAdjustedPrayerMinutes(dateObj) {
         const ps = getPrayerSettings();
         const raw = computeJafariTimesHours(dateObj, Number(ps.lat), Number(ps.lng), Number(ps.tz), ps.method);
+        const tomDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate() + 1);
+        const rawTom = computeJafariTimesHours(tomDate, Number(ps.lat), Number(ps.lng), Number(ps.tz), ps.method);
+        // Exact Shia Jafari legal midnight: midpoint between today's Sunset and tomorrow's Fajr
+        let nightDur = rawTom.fajr - raw.sunset;
+        if (nightDur < 0) nightDur += 24;
+        raw.midnight = (raw.sunset + nightDur / 2) % 24;
+
         const out = {};
         PT_DEFS.forEach(def => {
           let mins = Math.round(raw[def.key] * 60) + (Number(ps.offsets[def.key]) || 0);
@@ -7488,19 +7491,20 @@
       }
 
       function getNextPrayerInfo() {
-        const now = new Date();
         const ps = getPrayerSettings();
-        const minsMap = getAdjustedPrayerMinutes(now);
-        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-        const majorOrder = ["fajr", "sunrise", "dhuhr", "maghrib", "midnight"];
-        for (const k of majorOrder) {
+        const cityNow = getCityNowParts(ps.tz);
+        const minsMap = getAdjustedPrayerMinutes(cityNow.dateObj);
+        const nowSec = cityNow.secOfDay;
+        // ONLY actual Sharia prayer times — NEVER Sunrise, Sunset, Imsak, or Midnight!
+        const prayerOrder = ["fajr", "dhuhr", "maghrib"];
+        for (const k of prayerOrder) {
           const targetSec = minsMap[k] * 60;
           if (targetSec > nowSec) {
-            return { key: k, def: PT_DEFS.find(d => d.key === k), mins: minsMap[k], diffSec: targetSec - nowSec, minsMap, ps };
+            return { key: k, def: PT_DEFS.find(d => d.key === k), mins: minsMap[k], diffSec: targetSec - nowSec, minsMap, ps, tomorrow: false };
           }
         }
-        // Tomorrow's Fajr
-        const tom = new Date(now.getTime() + 86400000);
+        // After Maghrib: next prayer is tomorrow's Fajr
+        const tom = new Date(cityNow.dateObj.getFullYear(), cityNow.dateObj.getMonth(), cityNow.dateObj.getDate() + 1);
         const tomMap = getAdjustedPrayerMinutes(tom);
         const diffSec = (86400 - nowSec) + tomMap.fajr * 60;
         return { key: "fajr", def: PT_DEFS.find(d => d.key === "fajr"), mins: tomMap.fajr, diffSec, minsMap, ps, tomorrow: true };
@@ -7518,7 +7522,7 @@
         const info = getNextPrayerInfo();
         const chipLbl = document.getElementById("today-pt-label");
         const chipCd = document.getElementById("today-pt-countdown");
-        if (chipLbl) chipLbl.textContent = `القادمة: ${info.def.label} (${formatMinutesAr12(info.mins)}) • ${info.ps.cityName}`;
+        if (chipLbl) chipLbl.textContent = `الصلاة القادمة: ${info.def.label}${info.tomorrow ? " (غداً)" : ""} (${formatMinutesAr12(info.mins)}) • ${info.ps.cityName}`;
         if (chipCd) chipCd.textContent = `المتبقي: ${formatCountdownHMS(info.diffSec)}`;
 
         const heroName = document.getElementById("pt-next-name");
@@ -7566,7 +7570,7 @@
         const now = new Date();
         const hj = typeof gregorianToHijri === "function" ? gregorianToHijri(now) : null;
         document.getElementById("pt-hero-city").textContent = ps.cityName;
-        document.getElementById("pt-hero-dates").textContent = (hj && typeof HIJRI_MONTHS_AR !== "undefined" ? `${hj.day} ${HIJRI_MONTHS_AR[hj.month - 1]} ${hj.year} هـ • ` : "")
+        document.getElementById("pt-hero-dates").textContent = (hj && typeof HIJRI_MONTHS_AR !== "undefined" ? `${hj.day} ${HIJRI_MONTHS_AR[hj.month]} ${hj.year} هـ • ` : "")
           + now.toLocaleDateString("ar-IQ", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
         const sel = document.getElementById("pt-city-select");
         if (sel && PRAYER_CITIES.some(c => c.id === ps.cityId)) sel.value = ps.cityId;

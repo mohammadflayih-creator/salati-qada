@@ -1,4 +1,4 @@
-const CACHE_NAME = "salati-qada-v18";
+const CACHE_NAME = "salati-qada-v19";
 const APP_SHELL = [
   "./",
   "./index.html",
