@@ -1008,6 +1008,14 @@
             <span>رسالة اليوم</span>
           </button>
 
+          <button type="button" id="btn-open-announcements" class="relative btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full header-action-btn flex items-center justify-center hover:border-[var(--gold)]" title="تبليغات دار الفواطم" aria-label="عرض تبليغات وفعاليات دار الفواطم">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 11 18-5v12L3 14v-3z"/>
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+            </svg>
+            <span id="ann-unread-badge" class="hidden absolute -top-1 -left-1 min-w-[17px] h-[17px] px-1 rounded-full bg-red-500 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-[#063628] tabular-nums">0</span>
+          </button>
+
           <button type="button" id="btn-open-alarm" class="relative btn-press w-8 h-8 sm:w-9 sm:h-9 rounded-full header-action-btn flex items-center justify-center  hover:border-[var(--gold)]" title="المنبه والتنبيهات" aria-label="إعدادات المنبه والتنبيهات">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
@@ -1160,6 +1168,22 @@
             <button type="button" id="btn-today-verse-modal" class="btn-press px-2.5 py-1.5 rounded-xl soft-gold text-[var(--gold)] text-xs font-semibold">تأمل</button>
           </div>
         </div>
+
+        <!-- Latest Dar Al-Fawatim Announcement Strip (shown when unread or pinned exists) -->
+        <button type="button" id="today-announcement-strip" class="hidden btn-press w-full text-right rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2.5 border border-[var(--gold-border)] soft-gold hover:border-[var(--gold)]">
+          <div class="min-w-0 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[var(--primary)] text-[#ffe388] flex items-center justify-center shrink-0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <div id="today-ann-badge" class="text-[11px] font-extrabold text-[var(--primary)] truncate">تبليغ من دار الفواطم</div>
+              <div id="today-ann-title" class="text-xs sm:text-sm font-bold text-[var(--foreground)] truncate"></div>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-[var(--primary)] shrink-0 whitespace-nowrap">التفاصيل ←</span>
+        </button>
 
         <!-- Compact Today Hijri Date & Occasion Strip -->
         <button type="button" id="today-hijri-chip" class="btn-press w-full text-right card-surface rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2.5 hover:border-[var(--gold)]">
@@ -1553,6 +1577,66 @@
           </svg>
           <span>تُحفظ الحملات محلياً على جهازك؛ يمكنك مشاركة ملخص الحملة أو كود المزامنة عبر واتساب/تيليجرام ودمج مساهمات المجموعة تلقائياً دون تكرار.</span>
         </p>
+      </section>
+
+      <!-- TAB 1C: DAR AL-FAWATIM ANNOUNCEMENTS / EVENTS BOARD -->
+      <section id="tab-announcements" class="tab-panel hidden fade-in space-y-4">
+        <!-- Hero -->
+        <div class="islamic-hero rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2.5">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-[#ffe388] text-[11px] font-bold">📢 دار الفواطم للقرآن الكريم</span>
+                <span id="ann-sync-pill" class="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 text-white/90 text-[10px] font-semibold">جاري التحقق...</span>
+              </div>
+              <h2 class="text-base sm:text-xl font-extrabold text-white pt-0.5">التبليغات والفعاليات القادمة</h2>
+              <p class="text-xs text-white/85 leading-relaxed">رسائل وإعلانات دار الفواطم للمشتركين حول الفعاليات القرآنية والمجالس والحملات القادمة.</p>
+            </div>
+            <button type="button" id="btn-ann-back" class="btn-press px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-xs font-bold shrink-0">← رجوع</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btn-ann-mark-all-read" class="btn-press px-3 py-1.5 rounded-xl bg-white/15 text-white text-[11px] font-semibold">تحديد الكل كمقروء</button>
+              <button type="button" id="btn-ann-enable-notifs" class="btn-press px-3 py-1.5 rounded-xl bg-white/10 text-[#ffe388] text-[11px] font-semibold">تفعيل إشعارات التبليغات</button>
+            </div>
+            <button type="button" id="btn-ann-new" class="hidden btn-press px-3.5 py-1.5 rounded-xl bg-[#f5c542] text-[#043d2c] text-xs font-extrabold flex items-center gap-1">
+              <span>+ نشر تبليغ جديد</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Rules Notice (only visible to admin if Firestore rules not yet enabled) -->
+        <div id="ann-admin-rules-card" class="hidden card-surface rounded-2xl p-3.5 space-y-2 border border-[var(--gold-border)]">
+          <div class="text-xs font-extrabold text-[var(--gold)]">ملاحظة لإدارة دار الفواطم — تفعيل البث المباشر لكل المشتركين</div>
+          <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+            التبليغات المحفوظة الآن تظهر على جهازك فقط لأن قواعد أمان Firestore لم تُفعّل لقسم <code dir="ltr" class="font-mono text-[var(--foreground)]">announcements</code> بعد. لإرسال التبليغات مباشرةً لجميع هواتف المشتركين (وقصر النشر والتعديل على حساب الإدارة فقط)، أضف القاعدة التالية في <strong>Firebase Console ← Firestore Database ← Rules</strong> ثم اضغط <strong>Publish</strong>:
+          </p>
+          <pre dir="ltr" class="p-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[10px] overflow-x-auto text-[var(--foreground)]">match /announcements/{id} {
+  allow read: if true;
+  allow write: if request.auth != null
+    &amp;&amp; request.auth.token.email == "mohammadflayih2000@gmail.com";
+}</pre>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="ann-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-ann-filter="all" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent">الكل</button>
+          <button type="button" data-ann-filter="event" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]">فعاليات قادمة</button>
+          <button type="button" data-ann-filter="khatma" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]">ختمات وحملات</button>
+          <button type="button" data-ann-filter="lecture" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]">دروس ومحاضرات</button>
+          <button type="button" data-ann-filter="important" class="btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]">تبليغ مهم</button>
+        </div>
+
+        <!-- Announcements List -->
+        <div id="ann-list" class="space-y-3"></div>
+
+        <!-- Subtle Admin Access Footer Link -->
+        <div id="ann-admin-footer" class="text-center pt-1">
+          <button type="button" id="btn-ann-admin-login" class="btn-press text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] underline">
+            إدارة التبليغات (خاص بحساب دار الفواطم)
+          </button>
+        </div>
       </section>
 
       <!-- TAB 2: CALCULATOR -->
@@ -2630,6 +2714,71 @@
     </div>
   </div>
 
+  <!-- Dar Al-Fawatim Announcement Composer Modal (Admin Only) -->
+  <div id="announcement-modal" class="hidden fixed inset-0 z-[102] modal-backdrop items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="ann-modal-title">
+    <div class="card-surface rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-3.5 shadow-2xl border border-[var(--gold)] fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="ann-modal-title" class="text-base font-extrabold text-[var(--foreground)]">نشر تبليغ جديد من دار الفواطم</h3>
+        <button type="button" data-close-modal="announcement-modal" class="btn-press p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block space-y-1">
+          <span class="text-xs font-bold text-[var(--foreground)]">عنوان التبليغ / الفعالية</span>
+          <input id="ann-form-title" type="text" maxlength="100" placeholder="مثال: مجلس ختمة قرآنية ليلة الجمعة" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </label>
+
+        <label class="block space-y-1">
+          <span class="text-xs font-bold text-[var(--foreground)]">التصنيف</span>
+          <select id="ann-form-category" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm font-semibold text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="event">فعالية قادمة</option>
+            <option value="khatma">ختمة / حملة جماعية</option>
+            <option value="lecture">درس / محاضرة</option>
+            <option value="important">تبليغ مهم</option>
+          </select>
+        </label>
+
+        <label class="block space-y-1">
+          <span class="text-xs font-bold text-[var(--foreground)]">نص الرسالة للمشتركين</span>
+          <textarea id="ann-form-body" rows="4" maxlength="1200" placeholder="اكتب تفاصيل التبليغ أو الدعوة للمشاركة..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm leading-relaxed text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+        </label>
+
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">تاريخ الفعالية (اختياري)</span>
+            <input id="ann-form-date" type="date" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-2.5 py-2 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">الوقت (اختياري)</span>
+            <input id="ann-form-time" type="time" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-2.5 py-2 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="text-xs font-medium text-[var(--muted-foreground)]">المكان / العنوان (اختياري)</span>
+          <input id="ann-form-location" type="text" maxlength="140" placeholder="مثال: مقر دار الفواطم / بث مباشر تيليجرام" class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs sm:text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </label>
+
+        <label class="block space-y-1">
+          <span class="text-xs font-medium text-[var(--muted-foreground)]">رابط خارجي للتسجيل أو التفاصيل (اختياري)</span>
+          <input id="ann-form-link" type="url" dir="ltr" maxlength="300" placeholder="https://..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </label>
+
+        <label class="flex items-center gap-2 pt-0.5 cursor-pointer select-none">
+          <input id="ann-form-pinned" type="checkbox" class="w-4 h-4 accent-[var(--primary)] rounded" />
+          <span class="text-xs font-bold text-[var(--foreground)]">تثبيت هذا التبليغ في أعلى القائمة والصفحة الرئيسية</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" data-close-modal="announcement-modal" class="btn-press px-3.5 py-2 rounded-xl card-surface text-xs font-medium">إلغاء</button>
+        <button type="button" id="btn-save-announcement" class="btn-press px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">نشر التبليغ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Firebase SDK v10 (compat) for Cloud Accounts & Firestore Sync -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -3249,6 +3398,8 @@
           renderHijriCalendar();
         } else if (tab === "times") {
           renderPrayerTimesTab();
+        } else if (tab === "announcements") {
+          if (typeof renderAnnouncements === "function") renderAnnouncements();
         }
       }
 
@@ -6457,10 +6608,12 @@
                 saveState(true);
               }
               renderAccountUI();
+              if (typeof renderAnnouncements === "function") renderAnnouncements();
               syncWithCloudOnLogin();
             } else {
               cloudSyncStatus = "signed_out";
               renderAccountUI();
+              if (typeof renderAnnouncements === "function") renderAnnouncements();
               if (typeof updateBackupReminderBanner === "function") updateBackupReminderBanner();
             }
           });
@@ -9103,6 +9256,468 @@
       setInterval(checkPrayerTimeAlerts, 5000);
       document.addEventListener("visibilitychange", () => { if (!document.hidden) checkPrayerTimeAlerts(); });
 
+      // ============================================================
+      // DAR AL-FAWATIM ANNOUNCEMENTS / EVENTS BOARD
+      // ============================================================
+      const ANN_LOCAL_KEY = "salati_announcements_v1";
+      const ANN_READ_KEY = "salati_ann_read_ids_v1";
+      const ANN_ADMIN_EMAILS = ["mohammadflayih2000@gmail.com"];
+      const ANN_CAT_META = {
+        event: { label: "فعالية قادمة", cls: "soft-gold text-[var(--gold)] border border-[var(--gold-border)]" },
+        khatma: { label: "ختمة / حملة", cls: "soft-success text-[var(--success)] border border-[var(--success)]/35" },
+        lecture: { label: "درس / محاضرة", cls: "soft-primary text-[var(--primary)] border border-[var(--primary)]/30" },
+        important: { label: "تبليغ مهم", cls: "bg-red-500/12 text-red-600 dark:text-red-400 border border-red-500/35" }
+      };
+
+      let announcements = [];
+      let annReadIds = new Set();
+      let annFilter = "all";
+      let annEditingId = null;
+      let annSyncMode = "loading"; // live | local_fallback | offline | rules_blocked
+      let annUnsub = null;
+      let annInitialLoadDone = false;
+      let annPreviousTab = "today";
+
+      function isAnnouncementAdmin() {
+        return !!(fbUser && fbUser.email && ANN_ADMIN_EMAILS.includes(String(fbUser.email).toLowerCase()));
+      }
+
+      function loadAnnouncementsLocal() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(ANN_LOCAL_KEY) || "[]");
+          if (Array.isArray(raw)) announcements = raw.map(normalizeAnnouncement).filter(Boolean);
+        } catch (e) { announcements = []; }
+        try {
+          const r = JSON.parse(localStorage.getItem(ANN_READ_KEY) || "[]");
+          if (Array.isArray(r)) annReadIds = new Set(r.map(String));
+        } catch (e) { annReadIds = new Set(); }
+      }
+
+      function saveAnnouncementsLocal() {
+        try { localStorage.setItem(ANN_LOCAL_KEY, JSON.stringify(announcements.slice(0, 100))); } catch (e) {}
+        try { localStorage.setItem(ANN_READ_KEY, JSON.stringify(Array.from(annReadIds).slice(-200))); } catch (e) {}
+      }
+
+      function normalizeAnnouncement(a) {
+        if (!a || typeof a !== "object" || !a.id) return null;
+        const cat = ANN_CAT_META[a.category] ? a.category : "event";
+        const link = String(a.link || "").trim();
+        const safeLink = /^https?:\/\//i.test(link) ? link.slice(0, 300) : "";
+        return {
+          id: String(a.id),
+          title: String(a.title || "تبليغ من دار الفواطم").slice(0, 120),
+          body: String(a.body || "").slice(0, 1500),
+          category: cat,
+          eventDate: /^\d{4}-\d{2}-\d{2}$/.test(String(a.eventDate || "")) ? String(a.eventDate) : "",
+          eventTime: /^\d{2}:\d{2}$/.test(String(a.eventTime || "")) ? String(a.eventTime) : "",
+          location: String(a.location || "").slice(0, 160),
+          link: safeLink,
+          pinned: !!a.pinned,
+          localOnly: !!a.localOnly,
+          createdAt: Number(a.createdAt) || Date.now(),
+          updatedAt: Number(a.updatedAt) || Number(a.createdAt) || Date.now()
+        };
+      }
+
+      function sortAnnouncements(list) {
+        return [...list].sort((a, b) => {
+          if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+      }
+
+      function getUnreadAnnouncements() {
+        return announcements.filter(a => !annReadIds.has(a.id));
+      }
+
+      function updateAnnouncementBadgesAndStrip() {
+        const unread = getUnreadAnnouncements();
+        const badge = document.getElementById("ann-unread-badge");
+        if (badge) {
+          if (unread.length > 0) {
+            badge.textContent = unread.length > 9 ? "9+" : String(unread.length);
+            badge.classList.remove("hidden");
+          } else {
+            badge.classList.add("hidden");
+          }
+        }
+        const strip = document.getElementById("today-announcement-strip");
+        const stBadge = document.getElementById("today-ann-badge");
+        const stTitle = document.getElementById("today-ann-title");
+        if (strip && stBadge && stTitle) {
+          const sorted = sortAnnouncements(announcements);
+          const featured = unread.length > 0 ? sortAnnouncements(unread)[0] : sorted.find(a => a.pinned);
+          if (featured) {
+            const meta = ANN_CAT_META[featured.category] || ANN_CAT_META.event;
+            stBadge.textContent = unread.length > 0
+              ? `تبليغ جديد من دار الفواطم • ${meta.label}`
+              : `مثبّت من دار الفواطم • ${meta.label}`;
+            stTitle.textContent = featured.title;
+            strip.classList.remove("hidden");
+          } else {
+            strip.classList.add("hidden");
+          }
+        }
+      }
+
+      function formatAnnouncementWhen(ts) {
+        const d = new Date(ts || Date.now());
+        const todayStr = isoDate(new Date());
+        const dStr = isoDate(d);
+        if (dStr === todayStr) return `اليوم • ${d.toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })}`;
+        return d.toLocaleDateString("ar-IQ", { year: "numeric", month: "long", day: "numeric" });
+      }
+
+      function buildAnnouncementShareText(a) {
+        const meta = ANN_CAT_META[a.category] || ANN_CAT_META.event;
+        const lines = [
+          `📢 ${meta.label} — دار الفواطم للقرآن الكريم`,
+          `*${a.title}*`,
+          "",
+          a.body
+        ];
+        if (a.eventDate) lines.push("", `🗓 الموعد: ${a.eventDate}${a.eventTime ? ` الساعة ${a.eventTime}` : ""}`);
+        if (a.location) lines.push(`📍 المكان: ${a.location}`);
+        if (a.link) lines.push(`🔗 الرابط: ${a.link}`);
+        lines.push("", "powered by دار الفواطم للقرآن الكريم");
+        return lines.join("\n");
+      }
+
+      function exportAnnouncementIcs(a) {
+        if (!a || !a.eventDate) return;
+        const dPart = a.eventDate.replace(/-/g, "");
+        let dtStart = `DTSTART;VALUE=DATE:${dPart}`;
+        let dtEnd = "";
+        if (a.eventTime) {
+          const [hh, mm] = a.eventTime.split(":").map(x => parseInt(x, 10) || 0);
+          const tStr = `${String(hh).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
+          const endH = (hh + 1) % 24;
+          const endDStr = hh === 23 ? isoDate(addDays(new Date(a.eventDate + "T12:00:00"), 1)).replace(/-/g, "") : dPart;
+          dtStart = `DTSTART:${dPart}T${tStr}`;
+          dtEnd = `DTEND:${endDStr}T${String(endH).padStart(2, "0")}${String(mm).padStart(2, "0")}00`;
+        }
+        const escIcs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Dar Al-Fawatim//Salati//AR",
+          "BEGIN:VEVENT",
+          `UID:${a.id}@salati.fawatim`,
+          `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").split(".")[0]}Z`,
+          dtStart,
+          dtEnd,
+          `SUMMARY:${escIcs(a.title)}`,
+          `DESCRIPTION:${escIcs(a.body)}`,
+          a.location ? `LOCATION:${escIcs(a.location)}` : "",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].filter(Boolean).join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `fawatim-event-${a.eventDate}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast("تم تحميل موعد الفعالية لإضافته لتقويم الهاتف ✓");
+      }
+
+      function renderAnnouncements() {
+        updateAnnouncementBadgesAndStrip();
+        const isAdmin = isAnnouncementAdmin();
+        const newBtn = document.getElementById("btn-ann-new");
+        const adminFooter = document.getElementById("ann-admin-footer");
+        const rulesCard = document.getElementById("ann-admin-rules-card");
+        const syncPill = document.getElementById("ann-sync-pill");
+        const notifBtn = document.getElementById("btn-ann-enable-notifs");
+        const listEl = document.getElementById("ann-list");
+
+        if (newBtn) newBtn.classList.toggle("hidden", !isAdmin);
+        if (adminFooter) adminFooter.classList.toggle("hidden", isAdmin);
+        if (rulesCard) rulesCard.classList.toggle("hidden", !(isAdmin && annSyncMode === "rules_blocked"));
+
+        if (notifBtn && typeof Notification !== "undefined") {
+          notifBtn.textContent = Notification.permission === "granted"
+            ? "إشعارات التبليغات مُفعّلة ✓"
+            : "تفعيل إشعارات التبليغات";
+        }
+
+        if (syncPill) {
+          if (annSyncMode === "live") {
+            syncPill.textContent = "بث مباشر ✓";
+            syncPill.className = "inline-flex items-center px-2 py-0.5 rounded-full bg-[#10b981]/25 text-[#a7f3d0] text-[10px] font-bold";
+          } else if (annSyncMode === "rules_blocked") {
+            syncPill.textContent = isAdmin ? "بانتظار قواعد Firebase" : "تُحدّث عند الاتصال";
+            syncPill.className = isAdmin
+              ? "inline-flex items-center px-2 py-0.5 rounded-full bg-[#f5c542]/25 text-[#ffe388] text-[10px] font-bold"
+              : "inline-flex items-center px-2 py-0.5 rounded-full bg-white/15 text-white/90 text-[10px] font-semibold";
+          } else if (!navigator.onLine) {
+            syncPill.textContent = "عرض بدون إنترنت";
+            syncPill.className = "inline-flex items-center px-2 py-0.5 rounded-full bg-white/15 text-white/90 text-[10px] font-semibold";
+          } else {
+            syncPill.textContent = "محفوظ محلياً";
+            syncPill.className = "inline-flex items-center px-2 py-0.5 rounded-full bg-white/15 text-white/90 text-[10px] font-semibold";
+          }
+        }
+
+        document.querySelectorAll("[data-ann-filter]").forEach(btn => {
+          const active = btn.dataset.annFilter === annFilter;
+          btn.className = `btn-press whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent" : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]"}`;
+        });
+
+        if (!listEl) return;
+        const sorted = sortAnnouncements(announcements).filter(a => annFilter === "all" || a.category === annFilter);
+        if (sorted.length === 0) {
+          listEl.innerHTML = `
+            <div class="card-surface rounded-2xl p-6 sm:p-8 text-center space-y-2.5">
+              <div class="w-12 h-12 rounded-2xl soft-gold text-[var(--gold)] mx-auto flex items-center justify-center text-xl">📢</div>
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${annFilter === "all" ? "لا توجد تبليغات حالياً" : "لا توجد تبليغات ضمن هذا التصنيف"}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] max-w-sm mx-auto leading-relaxed">ستظهر هنا رسائل دار الفواطم للقرآن الكريم حول الفعاليات القادمة والختمات والمجالس فور نشرها بإذن الله.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = sorted.map(a => {
+          const meta = ANN_CAT_META[a.category] || ANN_CAT_META.event;
+          const isUnread = !annReadIds.has(a.id);
+          return `
+            <article class="card-surface rounded-2xl p-4 space-y-2.5 border ${isUnread ? "border-[var(--gold)] shadow-sm" : "border-[var(--card-border)]"}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${meta.cls}">${meta.label}</span>
+                  ${a.pinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold soft-gold text-[var(--gold)]">مثبّت 📌</span>` : ""}
+                  ${isUnread ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500 text-white">جديد</span>` : ""}
+                  ${a.localOnly ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">محلي فقط</span>` : ""}
+                </div>
+                <span class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${escapeHtml(formatAnnouncementWhen(a.createdAt))}</span>
+              </div>
+
+              <div class="space-y-1">
+                <h3 class="text-sm sm:text-base font-extrabold text-[var(--foreground)]">${escapeHtml(a.title)}</h3>
+                <p class="text-xs sm:text-sm text-[var(--foreground)]/90 leading-relaxed whitespace-pre-line">${escapeHtml(a.body)}</p>
+              </div>
+
+              ${(a.eventDate || a.location) ? `
+                <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 space-y-1 text-xs">
+                  ${a.eventDate ? `<div class="font-bold text-[var(--primary)]">🗓 الموعد: <span dir="ltr" class="inline-block tabular-nums">${escapeHtml(a.eventDate)}${a.eventTime ? ` • ${escapeHtml(a.eventTime)}` : ""}</span></div>` : ""}
+                  ${a.location ? `<div class="text-[var(--foreground)]">📍 المكان: ${escapeHtml(a.location)}</div>` : ""}
+                </div>
+              ` : ""}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--card-border)]">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-ann-action="share" data-id="${escapeHtml(a.id)}" class="btn-press px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">نسخ ومشاركة</button>
+                  ${a.eventDate ? `<button type="button" data-ann-action="ics" data-id="${escapeHtml(a.id)}" class="btn-press px-2.5 py-1.5 rounded-lg soft-gold text-[var(--gold)] border border-[var(--gold-border)] text-xs font-bold">حفظ بالتقويم</button>` : ""}
+                  ${a.link ? `<a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" class="btn-press px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">فتح الرابط ↗</a>` : ""}
+                  ${isUnread ? `<button type="button" data-ann-action="read" data-id="${escapeHtml(a.id)}" class="btn-press px-2.5 py-1.5 rounded-lg soft-success text-[var(--success)] text-xs font-semibold">تمت القراءة</button>` : ""}
+                </div>
+                ${isAdmin ? `
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-ann-action="pin" data-id="${escapeHtml(a.id)}" class="btn-press px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] font-semibold text-[var(--foreground)]">${a.pinned ? "إلغاء التثبيت" : "تثبيت"}</button>
+                    <button type="button" data-ann-action="edit" data-id="${escapeHtml(a.id)}" class="btn-press px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] font-semibold text-[var(--foreground)]">تعديل</button>
+                    <button type="button" data-ann-action="delete" data-id="${escapeHtml(a.id)}" class="btn-press px-2 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[11px] font-semibold text-red-500">حذف</button>
+                  </div>
+                ` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function openAnnouncementModal(annToEdit) {
+        if (!isAnnouncementAdmin()) {
+          showToast("النشر مخصّص لحساب إدارة دار الفواطم");
+          return;
+        }
+        annEditingId = annToEdit ? annToEdit.id : null;
+        document.getElementById("ann-modal-title").textContent = annToEdit ? "تعديل التبليغ" : "نشر تبليغ جديد من دار الفواطم";
+        document.getElementById("btn-save-announcement").textContent = annToEdit ? "حفظ التعديلات" : "نشر التبليغ";
+        document.getElementById("ann-form-title").value = annToEdit ? annToEdit.title : "";
+        document.getElementById("ann-form-category").value = annToEdit ? annToEdit.category : "event";
+        document.getElementById("ann-form-body").value = annToEdit ? annToEdit.body : "";
+        document.getElementById("ann-form-date").value = annToEdit ? (annToEdit.eventDate || "") : "";
+        document.getElementById("ann-form-time").value = annToEdit ? (annToEdit.eventTime || "") : "";
+        document.getElementById("ann-form-location").value = annToEdit ? (annToEdit.location || "") : "";
+        document.getElementById("ann-form-link").value = annToEdit ? (annToEdit.link || "") : "";
+        document.getElementById("ann-form-pinned").checked = !!(annToEdit && annToEdit.pinned);
+        const modal = document.getElementById("announcement-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      async function saveAnnouncementFromModal() {
+        if (!isAnnouncementAdmin()) return;
+        const title = document.getElementById("ann-form-title").value.trim();
+        const body = document.getElementById("ann-form-body").value.trim();
+        if (!title || !body) {
+          showToast("يرجى كتابة عنوان التبليغ ونص الرسالة");
+          return;
+        }
+        const now = Date.now();
+        const existing = annEditingId ? announcements.find(x => x.id === annEditingId) : null;
+        const id = existing ? existing.id : `ann_${now}_${Math.random().toString(36).slice(2, 6)}`;
+        const linkRaw = document.getElementById("ann-form-link").value.trim();
+        if (linkRaw && !/^https?:\/\//i.test(linkRaw)) {
+          showToast("الرابط يجب أن يبدأ بـ https:// أو http://");
+          return;
+        }
+        const payload = normalizeAnnouncement({
+          id,
+          title,
+          body,
+          category: document.getElementById("ann-form-category").value,
+          eventDate: document.getElementById("ann-form-date").value,
+          eventTime: document.getElementById("ann-form-time").value,
+          location: document.getElementById("ann-form-location").value.trim(),
+          link: linkRaw,
+          pinned: document.getElementById("ann-form-pinned").checked,
+          localOnly: false,
+          createdAt: existing ? existing.createdAt : now,
+          updatedAt: now
+        });
+
+        let pushed = false;
+        if (fbDb && navigator.onLine) {
+          try {
+            await fbDb.collection("announcements").doc(id).set(payload, { merge: true });
+            pushed = true;
+            annSyncMode = "live";
+          } catch (err) {
+            if (err && err.code === "permission-denied") annSyncMode = "rules_blocked";
+          }
+        }
+        if (!pushed) payload.localOnly = true;
+        if (existing) {
+          announcements = announcements.map(x => x.id === id ? payload : x);
+        } else {
+          announcements.unshift(payload);
+        }
+        annReadIds.add(id);
+        saveAnnouncementsLocal();
+        closeModal("announcement-modal");
+        renderAnnouncements();
+        showToast(pushed ? "تم نشر التبليغ وإرساله مباشرةً للمشتركين ✓" : "تم حفظ التبليغ محلياً (فعّل قواعد Firebase للبث للجميع)");
+      }
+
+      function subscribeAnnouncements() {
+        if (!fbDb || annUnsub) return;
+        try {
+          annUnsub = fbDb.collection("announcements").orderBy("createdAt", "desc").limit(50).onSnapshot((snap) => {
+            const remote = [];
+            snap.forEach(doc => {
+              const norm = normalizeAnnouncement({ ...doc.data(), id: doc.id, localOnly: false });
+              if (norm) remote.push(norm);
+            });
+            const localDrafts = announcements.filter(a => a.localOnly);
+            const prevIds = new Set(announcements.map(a => a.id));
+            announcements = [...remote, ...localDrafts];
+            annSyncMode = "live";
+            saveAnnouncementsLocal();
+            if (annInitialLoadDone) {
+              const brandNew = remote.filter(r => !prevIds.has(r.id) && !annReadIds.has(r.id));
+              if (brandNew.length > 0) {
+                const latest = brandNew[0];
+                showToast(`📢 تبليغ جديد من دار الفواطم: ${latest.title}`);
+                if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+                  try { new Notification(`تبليغ من دار الفواطم: ${latest.title}`, { body: latest.body.slice(0, 140), icon: "./icons/icon-192.png" }); } catch (e) {}
+                }
+              }
+            }
+            annInitialLoadDone = true;
+            updateAnnouncementBadgesAndStrip();
+            if (activeTab === "announcements") renderAnnouncements();
+          }, (err) => {
+            if (err && err.code === "permission-denied") annSyncMode = "rules_blocked";
+            else annSyncMode = navigator.onLine ? "local_fallback" : "offline";
+            updateAnnouncementBadgesAndStrip();
+            if (activeTab === "announcements") renderAnnouncements();
+          });
+        } catch (e) {}
+      }
+
+      function initAnnouncements() {
+        loadAnnouncementsLocal();
+        annSyncMode = navigator.onLine ? "local_fallback" : "offline";
+        updateAnnouncementBadgesAndStrip();
+        subscribeAnnouncements();
+      }
+
+      function openAnnouncementsTab() {
+        if (activeTab && activeTab !== "announcements") annPreviousTab = activeTab;
+        switchTab("announcements");
+        renderAnnouncements();
+      }
+
+      document.getElementById("btn-open-announcements").addEventListener("click", openAnnouncementsTab);
+      document.getElementById("today-announcement-strip").addEventListener("click", openAnnouncementsTab);
+      document.getElementById("btn-ann-back").addEventListener("click", () => switchTab(annPreviousTab || "today"));
+      document.getElementById("btn-ann-new").addEventListener("click", () => openAnnouncementModal(null));
+      document.getElementById("btn-save-announcement").addEventListener("click", saveAnnouncementFromModal);
+      document.getElementById("btn-ann-mark-all-read").addEventListener("click", () => {
+        announcements.forEach(a => annReadIds.add(a.id));
+        saveAnnouncementsLocal();
+        renderAnnouncements();
+        showToast("تم تحديد جميع التبليغات كمقروءة ✓");
+      });
+      document.getElementById("btn-ann-enable-notifs").addEventListener("click", async () => {
+        if (typeof Notification === "undefined") { showToast("المتصفح لا يدعم الإشعارات"); return; }
+        const res = await Notification.requestPermission();
+        renderAnnouncements();
+        showToast(res === "granted" ? "تم تفعيل إشعارات تبليغات دار الفواطم ✓" : "لم يتم منح إذن الإشعارات");
+      });
+      document.getElementById("btn-ann-admin-login").addEventListener("click", () => {
+        if (typeof openAuthModal === "function") openAuthModal("login");
+        showToast("سجّل الدخول بحساب إدارة دار الفواطم (mohammadflayih2000@gmail.com)");
+      });
+      document.getElementById("ann-filter-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ann-filter]");
+        if (!btn) return;
+        annFilter = btn.dataset.annFilter || "all";
+        renderAnnouncements();
+      });
+      document.getElementById("ann-list").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-ann-action]");
+        if (!btn) return;
+        const action = btn.dataset.annAction;
+        const id = btn.dataset.id;
+        const a = announcements.find(x => x.id === id);
+        if (!a) return;
+        if (action === "share") {
+          copyText(buildAnnouncementShareText(a), "تم نسخ التبليغ لمشاركته ✓");
+        } else if (action === "ics") {
+          exportAnnouncementIcs(a);
+        } else if (action === "read") {
+          annReadIds.add(a.id);
+          saveAnnouncementsLocal();
+          renderAnnouncements();
+        } else if (action === "pin" && isAnnouncementAdmin()) {
+          a.pinned = !a.pinned;
+          a.updatedAt = Date.now();
+          if (fbDb && navigator.onLine && !a.localOnly) {
+            try { await fbDb.collection("announcements").doc(a.id).set({ pinned: a.pinned, updatedAt: a.updatedAt }, { merge: true }); } catch (err) {}
+          }
+          saveAnnouncementsLocal();
+          renderAnnouncements();
+          showToast(a.pinned ? "تم تثبيت التبليغ في الأعلى ✓" : "تم إلغاء التثبيت");
+        } else if (action === "edit" && isAnnouncementAdmin()) {
+          openAnnouncementModal(a);
+        } else if (action === "delete" && isAnnouncementAdmin()) {
+          openConfirm("حذف التبليغ؟", `هل أنت متأكد من حذف تبليغ «${a.title}»؟`, async () => {
+            announcements = announcements.filter(x => x.id !== a.id);
+            annReadIds.delete(a.id);
+            if (fbDb && navigator.onLine && !a.localOnly) {
+              try { await fbDb.collection("announcements").doc(a.id).delete(); } catch (err) {}
+            }
+            saveAnnouncementsLocal();
+            renderAnnouncements();
+            showToast("تم حذف التبليغ");
+          }, "حذف");
+        }
+      });
+
       // Boot
             syncThemeSwitchUI();
       syncAlarmSummary();
@@ -9114,6 +9729,7 @@
       renderAll();
       initSafetyLayer();
       initFirebase();
+      initAnnouncements();
       checkIncomingKhatmaUrl();
       renderHijriTodayChip();
     })();
