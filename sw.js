@@ -1,10 +1,11 @@
-const CACHE_NAME = "salati-qada-v28";
+const CACHE_NAME = "salati-qada-v29";
 const AUDIO_CACHE = "salati-adhan-audio-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./tailwindcss.min.js",
+  "./ramadan_data.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",

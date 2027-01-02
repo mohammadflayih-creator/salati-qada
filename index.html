@@ -1077,6 +1077,74 @@
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
     }
+
+    /* Ramadan 1448 Suite Styles */
+    .ramadan-hero {
+      background: linear-gradient(145deg, #063f2e 0%, #0b5d44 52%, #073828 100%);
+      border: 1.5px solid rgba(245, 197, 66, 0.55);
+      box-shadow: 0 14px 34px rgba(6, 62, 44, 0.28);
+    }
+    .rm-subtab-btn {
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .rm-subtab-btn.active {
+      background: linear-gradient(135deg, #0b5d44 0%, #073e2d 100%);
+      color: #ffe388;
+      border-color: rgba(245, 197, 66, 0.72);
+      box-shadow: 0 4px 12px rgba(7, 62, 45, 0.22);
+    }
+    #dua-reader-modal.dua-night .dua-sheet {
+      background: #0e1613;
+      color: #f4efe3;
+      border-color: rgba(245, 197, 66, 0.35);
+    }
+    #dua-reader-modal.dua-night .dua-body-text {
+      color: #f3ede0;
+    }
+    #dua-reader-modal.dua-night .dua-toolbar {
+      background: #08120f;
+      border-color: rgba(245, 197, 66, 0.28);
+    }
+    #dua-reader-modal.dua-night #dua-reader-title {
+      color: #ffe388;
+    }
+    #dua-reader-modal.dua-night #dua-reader-sub {
+      color: #b7d4c9;
+    }
+    #dua-reader-modal.dua-night .dua-toolbar button.card-surface {
+      background: #14261f;
+      color: #ffe388;
+      border-color: rgba(245, 197, 66, 0.45);
+    }
+    .dua-body-text {
+      line-height: 2.25;
+      white-space: pre-line;
+      text-align: right;
+    }
+    #tasbih-tap-btn {
+      background: radial-gradient(circle at 35% 28%, #138462 0%, #0b5d44 55%, #06392a 100%);
+      border: 4px solid #e2b338;
+      box-shadow: 0 14px 36px rgba(6, 62, 44, 0.32), inset 0 2px 10px rgba(255, 232, 163, 0.35);
+      transition: transform 0.09s ease, box-shadow 0.12s ease;
+    }
+    #tasbih-tap-btn:active {
+      transform: scale(0.94);
+      box-shadow: 0 6px 16px rgba(6, 62, 44, 0.32), inset 0 2px 14px rgba(255, 232, 163, 0.45);
+    }
+    .ramadan-lantern-sway {
+      transform-origin: top center;
+      animation: rmSway 4.2s ease-in-out infinite;
+    }
+    @keyframes rmSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #rm-imsakiyah-print-wrap, #rm-imsakiyah-print-wrap * { visibility: visible !important; }
+      #rm-imsakiyah-print-wrap { position: fixed; inset: 0; padding: 14px; background: #fff !important; color: #000 !important; overflow: visible !important; }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
@@ -1223,6 +1291,24 @@
         </div>
       </div>
 
+      <!-- Subtle Ramadan Header Touch (auto during Ramadan month 9, or preview/off toggle) -->
+      <div id="ramadan-header-banner" class="hidden rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs ramadan-hero">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="ramadan-lantern-sway shrink-0 text-[#f5cf60]" width="20" height="24" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="12" y1="0" x2="12" y2="5"/>
+            <path d="M9 5h6l2 4H7l2-4Z" fill="#f5cf60" fill-opacity="0.25"/>
+            <path d="M7 9l-1 10 3 5h6l3-5-1-10H7Z" fill="#f5cf60" fill-opacity="0.18"/>
+            <circle cx="12" cy="15" r="2.2" fill="#ffe9a0" stroke="none"/>
+            <path d="M9 24h6l-1 3h-4l-1-3Z"/>
+          </svg>
+          <div class="min-w-0 leading-tight">
+            <div id="rm-header-title" class="font-extrabold text-[#ffe388] truncate">رمضان مبارك • تقبّل الله طاعاتكم</div>
+            <div id="rm-header-sub" class="text-[10.5px] text-[#d5efe5] truncate tabular-nums"></div>
+          </div>
+        </div>
+        <button type="button" id="btn-rm-header-open" class="btn-press px-2.5 py-1.5 rounded-xl bg-[#f5c542] text-[#072a1f] text-[11px] font-extrabold shrink-0">رمضان ←</button>
+      </div>
+
       <!-- Demo Banner -->
       <div id="demo-banner" class="hidden rounded-xl soft-warning ring-warning-soft px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
@@ -1253,13 +1339,19 @@
         </div>
       </div>
 
-      <!-- Navigation Tabs (symmetrical 4×2 on mobile, single row on desktop) -->
-      <nav aria-label="التنقل الرئيسي" class="nav-strip rounded-2xl p-1.5 grid grid-cols-4 sm:flex sm:flex-nowrap items-center gap-1">
+      <!-- Navigation Tabs (symmetrical 3×3 on mobile, single row on desktop) -->
+      <nav aria-label="التنقل الرئيسي" class="nav-strip rounded-2xl p-1.5 grid grid-cols-3 sm:flex sm:flex-nowrap items-center gap-1">
         <button type="button" data-tab="today" class="nav-tab btn-press flex-1 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
           </svg>
           <span>اليوم</span>
+        </button>
+        <button type="button" data-tab="ramadan" class="nav-tab btn-press flex-1 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span>رمضان</span>
         </button>
         <button type="button" data-tab="times" class="nav-tab btn-press flex-1 whitespace-nowrap px-1.5 sm:px-2 py-2 rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1793,6 +1885,343 @@
           <button type="button" id="btn-ann-admin-login" class="btn-press text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--primary)] underline">
             إدارة التبليغات (خاص بحساب دار الفواطم)
           </button>
+        </div>
+      </section>
+
+      <!-- TAB: RAMADAN 1448 SUITE -->
+      <section id="tab-ramadan" class="tab-panel hidden fade-in space-y-4">
+        <!-- Hero Countdown Card -->
+        <div class="ramadan-hero rounded-3xl p-4 sm:p-5 text-white relative overflow-hidden">
+          <svg class="absolute -left-5 -top-5 w-28 h-28 text-[#f5cf60] opacity-[0.12] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M70 18a34 34 0 1 0 12 65A28 28 0 1 1 70 18Z" fill="currentColor" fill-opacity="0.35"/>
+            <polygon points="72,22 75,30 83,30 77,35 79,43 72,38 65,43 67,35 61,30 69,30" fill="currentColor"/>
+          </svg>
+          <div class="relative flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="inline-flex items-center gap-1.5 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 border border-[#f5c542]/45 text-[#ffe388]">
+                  <span id="rm-hero-badge">شهر رمضان المبارك 1448 هـ</span>
+                </div>
+                <h2 id="rm-hero-title" class="text-lg sm:text-xl font-extrabold text-white pt-1">العدّاد التنازلي لحلول الشهر الفضيل</h2>
+                <p id="rm-hero-sub" class="text-[11px] sm:text-xs text-[#d5efe5]">حسب توقيت <span id="rm-hero-city">بغداد</span></p>
+              </div>
+              <div id="rm-theme-mode-wrap" class="shrink-0">
+                <select id="rm-banner-mode" aria-label="زينة رمضان بالواجهة" class="rounded-xl bg-white/10 border border-[#f5c542]/45 text-[#ffe388] text-[10.5px] font-bold px-2 py-1.5 focus:outline-none">
+                  <option value="auto" class="text-[#0b2a1e]">الزينة: تلقائي</option>
+                  <option value="on" class="text-[#0b2a1e]">الزينة: دائماً</option>
+                  <option value="off" class="text-[#0b2a1e]">الزينة: إيقاف</option>
+                </select>
+              </div>
+            </div>
+            <div id="rm-countdown-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 text-center pt-1">
+              <div class="rounded-2xl bg-black/20 border border-[#f5c542]/30 px-2 py-2.5">
+                <div id="rm-cd-1" class="text-xl sm:text-2xl font-black text-[#ffe388] tabular-nums">--</div>
+                <div id="rm-cd-1-lbl" class="text-[10px] text-[#d5efe5] font-semibold">يوم</div>
+              </div>
+              <div class="rounded-2xl bg-black/20 border border-[#f5c542]/30 px-2 py-2.5">
+                <div id="rm-cd-2" class="text-xl sm:text-2xl font-black text-[#ffe388] tabular-nums">--</div>
+                <div id="rm-cd-2-lbl" class="text-[10px] text-[#d5efe5] font-semibold">ساعة</div>
+              </div>
+              <div class="rounded-2xl bg-black/20 border border-[#f5c542]/30 px-2 py-2.5">
+                <div id="rm-cd-3" class="text-xl sm:text-2xl font-black text-[#ffe388] tabular-nums">--</div>
+                <div id="rm-cd-3-lbl" class="text-[10px] text-[#d5efe5] font-semibold">دقيقة</div>
+              </div>
+              <div class="hidden sm:block rounded-2xl bg-black/20 border border-[#f5c542]/30 px-2 py-2.5">
+                <div id="rm-cd-4" class="text-xl sm:text-2xl font-black text-[#ffe388] tabular-nums">--</div>
+                <div id="rm-cd-4-lbl" class="text-[10px] text-[#d5efe5] font-semibold">ثانية</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-0.5 text-[11px]">
+              <div class="rounded-xl bg-white/10 px-3 py-1.5 flex items-center justify-between">
+                <span class="text-[#d5efe5]">الإمساك</span>
+                <strong id="rm-today-imsak" class="text-[#ffe388] tabular-nums">--:--</strong>
+              </div>
+              <div class="rounded-xl bg-white/10 px-3 py-1.5 flex items-center justify-between">
+                <span class="text-[#d5efe5]">الإفطار (المغرب)</span>
+                <strong id="rm-today-iftar" class="text-[#ffe388] tabular-nums">--:--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Sub-Tabs Pill Bar -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="أقسام رمضان">
+          <button type="button" data-rm-tab="imsakiyah" class="rm-subtab-btn active btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">الإمساكية</button>
+          <button type="button" data-rm-tab="duas" class="rm-subtab-btn btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">الأدعية</button>
+          <button type="button" data-rm-tab="qadr" class="rm-subtab-btn btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">ليالي القدر</button>
+          <button type="button" data-rm-tab="wird" class="rm-subtab-btn btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">وِرد الختمة</button>
+          <button type="button" data-rm-tab="fasting" class="rm-subtab-btn btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">قضاء الصيام</button>
+          <button type="button" data-rm-tab="tasbih" class="rm-subtab-btn btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">المسبحة</button>
+          <button type="button" data-rm-tab="zakat" class="rm-subtab-btn btn-press px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">زكاة الفطرة</button>
+        </div>
+
+        <!-- 1) IMSAKIYAH & SPECIAL ALARMS -->
+        <div id="rm-panel-imsakiyah" class="rm-panel space-y-3">
+          <div class="card-surface rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-[var(--foreground)]">منبّهات السحور وما قبل الإفطار</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+                <div>
+                  <div class="font-bold text-[var(--foreground)]">قبل الإفطار بـ 10 دقائق</div>
+                  <div class="text-[10.5px] text-[var(--muted-foreground)]">تذكير للدعاء والصدقة عند المغرب</div>
+                </div>
+                <input type="checkbox" id="rm-alert-iftar" class="w-4 h-4 accent-[#0b5d44]" />
+              </label>
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] cursor-pointer">
+                <div>
+                  <div class="font-bold text-[var(--foreground)]">السحور (قبل الإمساك بـ 45 د)</div>
+                  <div class="text-[10.5px] text-[var(--muted-foreground)]">تذكير للسحور ودعاء البهاء</div>
+                </div>
+                <input type="checkbox" id="rm-alert-suhoor" class="w-4 h-4 accent-[#0b5d44]" />
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <button type="button" id="btn-rm-export-ics" class="btn-press px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">إضافة لتقويم الهاتف (.ics)</button>
+              <button type="button" id="btn-rm-print-imsak" class="btn-press px-3 py-2 rounded-xl card-surface font-bold text-[var(--foreground)]">طباعة الإمساكية</button>
+              <button type="button" id="btn-rm-share-imsak" class="btn-press px-3 py-2 rounded-xl card-surface font-bold text-[var(--primary)]">مشاركة اليوم واتساب</button>
+            </div>
+          </div>
+
+          <div id="rm-imsakiyah-print-wrap" class="card-surface rounded-2xl p-3 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 id="rm-imsak-heading" class="text-sm font-extrabold text-[var(--foreground)]">إمساكية شهر رمضان المبارك 1448 هـ</h3>
+                <p id="rm-imsak-note" class="text-[10.5px] text-[var(--muted-foreground)]">مواقيت فلكية تقديرية — تعتمد البداية والنهاية رسمياً على رؤية الهلال.</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table class="w-full text-[9.8px] sm:text-xs text-center border-collapse">
+                <thead class="bg-[var(--primary)] text-[var(--primary-foreground)]">
+                  <tr>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap">اليوم</th>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap">التاريخ</th>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap">الإمساك</th>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap">الفجر</th>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap">الظهر</th>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap">الإفطار</th>
+                    <th class="py-2 px-1 font-bold whitespace-nowrap"><span class="sm:hidden">ن. الليل</span><span class="hidden sm:inline">منتصف الليل</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rm-imsak-tbody" class="divide-y divide-[var(--border)] tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) DUAS (30 DAILY + 11 MAJOR MAFATIH) -->
+        <div id="rm-panel-duas" class="rm-panel hidden space-y-3">
+          <div class="card-surface rounded-2xl p-4 space-y-3 border border-[var(--gold-border)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-[var(--foreground)]">دعاء اليوم من شهر رمضان</h3>
+                <p class="text-[11px] text-[var(--muted-foreground)]">حسب مفاتيح الجنان • متوفر بالكامل بدون إنترنت</p>
+              </div>
+              <select id="rm-daily-dua-select" aria-label="اختر يوم رمضان" class="rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--foreground)]"></select>
+            </div>
+            <div id="rm-daily-dua-preview" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 text-sm sm:text-base font-semibold leading-loose text-[var(--foreground)]" style="font-family: 'Amiri', 'Tajawal', serif;"></div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-rm-daily-open" class="btn-press px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">فتح بوضع القراءة المريحة</button>
+              <button type="button" id="btn-rm-daily-copy" class="btn-press px-3.5 py-2 rounded-xl card-surface text-xs font-bold text-[var(--foreground)]">نسخ الدعاء</button>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-sm font-extrabold text-[var(--foreground)]">الأدعية الرئيسية في شهر رمضان (بدون نت)</h3>
+            <div id="rm-major-duas-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 3) LAYLAT AL-QADR CHECKLIST -->
+        <div id="rm-panel-qadr" class="rm-panel hidden space-y-3">
+          <div class="card-surface rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-[var(--foreground)]">إحياء ليالي القدر المباركة</h3>
+                <p class="text-[11px] text-[var(--muted-foreground)]">سجّل إنجازك خطوة بخطوة مع فتح الدعاء أو السورة مباشرةً</p>
+              </div>
+              <button type="button" id="btn-rm-qadr-reset" class="btn-press text-[11px] font-bold text-[var(--muted-foreground)] hover:text-[var(--danger)] underline">تصفير الليلة</button>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
+              <button type="button" data-qadr-night="common" class="rm-qadr-night-btn btn-press py-2 rounded-xl border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">المشتركة</button>
+              <button type="button" data-qadr-night="19" class="rm-qadr-night-btn btn-press py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">ليلة 19</button>
+              <button type="button" data-qadr-night="21" class="rm-qadr-night-btn btn-press py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">ليلة 21</button>
+              <button type="button" data-qadr-night="23" class="rm-qadr-night-btn btn-press py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">ليلة 23</button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span id="rm-qadr-progress-label" class="text-[var(--foreground)]">الأعمال المشتركة</span>
+                <span id="rm-qadr-progress-count" class="text-[var(--primary)] tabular-nums">0 / 0</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+                <div id="rm-qadr-progress-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #0b5d44, #e2b338);"></div>
+              </div>
+            </div>
+            <div id="rm-qadr-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 4) RAMADAN DAILY KHATMA WIRD -->
+        <div id="rm-panel-wird" class="rm-panel hidden space-y-3">
+          <div class="card-surface rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-[var(--foreground)]">ختمة رمضان الشخصية (وِرد الصلوات)</h3>
+                <p class="text-[11px] text-[var(--muted-foreground)]">تقسيم تلقائي مريح بعد كل صلاة مع فتح الصفحة مباشرةً في المصحف</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+              <button type="button" data-rm-khatma="1" class="rm-khatma-goal-btn btn-press py-2 rounded-xl border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">ختمة واحدة (جزء/يوم)</button>
+              <button type="button" data-rm-khatma="2" class="rm-khatma-goal-btn btn-press py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">ختمتان (جزآن/يوم)</button>
+              <button type="button" data-rm-khatma="3" class="rm-khatma-goal-btn btn-press py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">3 ختمات (3 أجزاء)</button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-[var(--foreground)]">إجمالي التقدّم في الشهر</span>
+                <span id="rm-wird-total-lbl" class="text-[var(--primary)] tabular-nums">0 / 30 يوماً (0%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+                <div id="rm-wird-total-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #0b5d44, #e2b338);"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="btn-rm-wird-prev" class="btn-press px-3 py-1.5 rounded-xl card-surface text-xs font-bold">← اليوم السابق</button>
+              <div id="rm-wird-day-title" class="text-sm font-extrabold text-[var(--foreground)] tabular-nums">اليوم 1 من رمضان</div>
+              <button type="button" id="btn-rm-wird-next" class="btn-press px-3 py-1.5 rounded-xl card-surface text-xs font-bold">اليوم التالي →</button>
+            </div>
+            <div id="rm-wird-slots" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 5) QADA FASTING TRACKER -->
+        <div id="rm-panel-fasting" class="rm-panel hidden space-y-3">
+          <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-[var(--foreground)]">متابعة قضاء الصيام</h3>
+                <p class="text-[11px] text-[var(--muted-foreground)]">بنفس بساطة قضاء الصلوات • يُحفظ تلقائياً في النسخة الاحتياطية والسحابة</p>
+              </div>
+              <button type="button" id="btn-rm-fast-share" class="btn-press px-3 py-1.5 rounded-xl card-surface text-[11px] font-bold text-[var(--primary)]">مشاركة التقرير</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-3">
+                <div id="rm-fast-owed" class="text-2xl font-black text-[var(--foreground)] tabular-nums">0</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">المطلوب (أيام)</div>
+              </div>
+              <div class="rounded-2xl soft-success border border-[var(--success)]/30 p-3">
+                <div id="rm-fast-done" class="text-2xl font-black text-[var(--success)] tabular-nums">0</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">المنجز</div>
+              </div>
+              <div class="rounded-2xl soft-gold border border-[var(--gold-border)] p-3">
+                <div id="rm-fast-rem" class="text-2xl font-black text-[#8f6400] tabular-nums">0</div>
+                <div class="text-[11px] text-[var(--muted-foreground)] font-semibold">المتبقي</div>
+              </div>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--border)]">
+              <div id="rm-fast-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background: linear-gradient(90deg, #0b5d44, #e2b338);"></div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-rm-fast-add" class="btn-press flex-1 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-extrabold">+1 تم قضاء يوم</button>
+              <button type="button" id="btn-rm-fast-undo" class="btn-press px-4 py-3 rounded-2xl card-surface text-xs font-bold text-[var(--foreground)]">-1 تراجع</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs border-t border-[var(--border)]">
+              <div class="space-y-1">
+                <label for="rm-fast-owed-input" class="font-bold text-[var(--foreground)]">تعديل إجمالي الأيام المطلوبة</label>
+                <div class="flex gap-1.5">
+                  <input id="rm-fast-owed-input" type="number" min="0" max="5000" value="0" class="flex-1 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 font-bold tabular-nums text-[var(--foreground)]" />
+                  <button type="button" id="btn-rm-fast-save" class="btn-press px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">حفظ</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label for="rm-fast-dedication" class="font-bold text-[var(--foreground)]">نيّة الصيام / عن روح (اختياري)</label>
+                <input id="rm-fast-dedication" type="text" maxlength="80" placeholder="مثلاً: عن ذمتي، أو عن روح المرحومة..." class="w-full rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-[var(--foreground)]" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6) SMART TASBIH (ZAHRA + DAY ADHKAR + FREE) -->
+        <div id="rm-panel-tasbih" class="rm-panel hidden space-y-3">
+          <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4 text-center">
+            <div class="flex flex-wrap justify-center gap-1.5 text-[11px] font-bold">
+              <button type="button" data-tasbih-mode="zahra" class="rm-tasbih-mode-btn btn-press px-3 py-2 rounded-xl border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">تسبيحة الزهراء</button>
+              <button type="button" data-tasbih-mode="day" class="rm-tasbih-mode-btn btn-press px-3 py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">ذكر اليوم</button>
+              <button type="button" data-tasbih-mode="istighfar" class="rm-tasbih-mode-btn btn-press px-3 py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">الاستغفار</button>
+              <button type="button" data-tasbih-mode="salawat" class="rm-tasbih-mode-btn btn-press px-3 py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">الصلوات</button>
+              <button type="button" data-tasbih-mode="free" class="rm-tasbih-mode-btn btn-press px-3 py-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">عدّاد حر</button>
+            </div>
+
+            <div class="space-y-1">
+              <div id="rm-tasbih-phrase" class="text-xl sm:text-2xl font-extrabold text-[var(--primary)] leading-relaxed" style="font-family: 'Amiri', 'Tajawal', serif;">اللهُ أَكْبَرُ</div>
+              <div id="rm-tasbih-stage" class="text-xs font-semibold text-[var(--muted-foreground)]">المرحلة 1 من 3 • الهدف 34</div>
+            </div>
+
+            <div class="flex justify-center py-2">
+              <button type="button" id="tasbih-tap-btn" class="w-44 h-44 sm:w-48 sm:h-48 rounded-full flex flex-col items-center justify-center text-white select-none cursor-pointer focus:outline-none">
+                <span id="rm-tasbih-count" class="text-5xl font-black text-[#ffe388] tabular-nums leading-none">0</span>
+                <span id="rm-tasbih-target" class="mt-2 text-xs font-bold text-[#d5efe5] tabular-nums">/ 34</span>
+                <span class="mt-1 text-[10px] text-white/75">اضغط للتسبيح</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 text-xs">
+              <button type="button" id="btn-rm-tasbih-reset" class="btn-press px-4 py-2 rounded-xl card-surface font-bold text-[var(--foreground)]">تصفير العدّاد</button>
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] cursor-pointer font-semibold">
+                <input type="checkbox" id="rm-tasbih-vibrate" class="accent-[#0b5d44]" checked />
+                <span>اهتزاز خفيف</span>
+              </label>
+            </div>
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)] tabular-nums">
+              إجمالي تسبيحاتك المحفوظة: <span id="rm-tasbih-total" class="text-[var(--primary)]">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7) ZAKAT AL-FITRAH CALCULATOR -->
+        <div id="rm-panel-zakat" class="rm-panel hidden space-y-3">
+          <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="text-sm font-extrabold text-[var(--foreground)]">حاسبة زكاة الفطرة</h3>
+              <p class="text-[11px] text-[var(--muted-foreground)]">احسب مقدار زكاة الفطرة لجميع أفراد العائلة بسهولة</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px] font-bold">
+              <button type="button" data-fitrah-type="wheat" class="rm-fitrah-btn btn-press py-2 px-2 rounded-xl border bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">طحين / حنطة</button>
+              <button type="button" data-fitrah-type="rice" class="rm-fitrah-btn btn-press py-2 px-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">تمن (أرز)</button>
+              <button type="button" data-fitrah-type="dates" class="rm-fitrah-btn btn-press py-2 px-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">تمر</button>
+              <button type="button" data-fitrah-type="custom" class="rm-fitrah-btn btn-press py-2 px-2 rounded-xl border bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]">مبلغ مخصص</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="space-y-1">
+                <label for="rm-zakat-count" class="font-bold text-[var(--foreground)]">عدد أفراد العائلة (شاملاً المعيل)</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="btn-rm-zakat-minus" class="btn-press w-10 h-10 rounded-xl card-surface font-black text-base">-</button>
+                  <input id="rm-zakat-count" type="number" min="1" max="100" value="4" class="flex-1 h-10 rounded-xl bg-[var(--content)] border border-[var(--border)] text-center font-black text-base tabular-nums text-[var(--foreground)]" />
+                  <button type="button" id="btn-rm-zakat-plus" class="btn-press w-10 h-10 rounded-xl card-surface font-black text-base">+</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label for="rm-zakat-rate" class="font-bold text-[var(--foreground)]">مقدار الفرد الواحد (دينار عراقي — 3 كغم)</label>
+                <input id="rm-zakat-rate" type="number" min="0" step="250" value="2000" class="w-full h-10 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 font-black text-base tabular-nums text-[var(--foreground)]" />
+              </div>
+            </div>
+
+            <div class="rounded-2xl ramadan-hero p-4 text-center space-y-1">
+              <div class="text-[11px] font-bold text-[#d5efe5]">إجمالي زكاة الفطرة المطلوبة</div>
+              <div id="rm-zakat-total" class="text-2xl sm:text-3xl font-black text-[#ffe388] tabular-nums">8,000 د.ع</div>
+              <div id="rm-zakat-sub" class="text-[11px] text-[#d5efe5] tabular-nums">4 أفراد × 2,000 د.ع</div>
+            </div>
+
+            <div class="rounded-xl soft-gold border border-[var(--gold-border)] p-3 text-[11px] text-[var(--foreground)] leading-relaxed">
+              <strong>ملاحظة شرعية مهمة:</strong> تختلف قيمة الفرد الواحد سنوياً حسب إعلان مكاتب المرجعية الدينية وأسعار السوق المحلية (3 كغم من القوت الغالب). يمكنك تعديل مبلغ الفرد أعلاه ليطابق إعلان السنة الحالية تماماً. وتجب بإهلال شوال، ويُستحب إخراجها قبل صلاة العيد.
+            </div>
+
+            <button type="button" id="btn-rm-zakat-share" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold">نسخ / مشاركة الحساب عبر واتساب</button>
+          </div>
         </div>
       </section>
 
@@ -2998,6 +3427,33 @@
     </div>
   </div>
 
+  <!-- Full-Height Comfortable Dua Reader Modal (with Night Mode & Font Sizing) -->
+  <div id="dua-reader-modal" class="hidden fixed inset-0 z-[106] modal-backdrop items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="dua-reader-title">
+    <div class="dua-sheet w-full max-w-2xl h-[92vh] rounded-3xl overflow-hidden shadow-2xl border border-[var(--gold-border)] bg-[var(--card)] flex flex-col">
+      <div class="dua-toolbar px-4 py-3 flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--content)] shrink-0">
+        <div class="min-w-0">
+          <h3 id="dua-reader-title" class="text-sm sm:text-base font-extrabold truncate text-[var(--primary)]"></h3>
+          <p id="dua-reader-sub" class="text-[10.5px] text-[var(--muted-foreground)] truncate"></p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" id="btn-dua-font-minus" class="btn-press w-8 h-8 rounded-lg card-surface text-xs font-black" title="تصغير الخط">أ-</button>
+          <button type="button" id="btn-dua-font-plus" class="btn-press w-8 h-8 rounded-lg card-surface text-xs font-black" title="تكبير الخط">أ+</button>
+          <button type="button" id="btn-dua-night" class="btn-press px-2.5 h-8 rounded-lg card-surface text-[11px] font-bold" title="الوضع الليلي">ليلي</button>
+          <button type="button" id="btn-dua-copy" class="btn-press px-2.5 h-8 rounded-lg card-surface text-[11px] font-bold" title="نسخ الدعاء">نسخ</button>
+          <button type="button" id="btn-dua-close" class="btn-press w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center" aria-label="إغلاق">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7">
+        <div id="dua-reader-body" class="dua-body-text text-xl font-medium text-[var(--foreground)]" style="font-family: 'Amiri', 'Tajawal', serif; font-size: 21px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline Verified Mafatih al-Jinan Ramadan Duas -->
+  <script src="./ramadan_data.js"></script>
+
   <!-- Firebase SDK v10 (compat) for Cloud Accounts & Firestore Sync -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -3619,6 +4075,8 @@
           renderPrayerTimesTab();
         } else if (tab === "announcements") {
           if (typeof renderAnnouncements === "function") renderAnnouncements();
+        } else if (tab === "ramadan") {
+          if (typeof renderRamadanTab === "function") renderRamadanTab();
         }
       }
 
@@ -10263,6 +10721,809 @@
         }
       });
 
+      // ============================================================
+      // RAMADAN 1448 COMPLETE SUITE (Offline-Safe, Synced in state.ramadan)
+      // ============================================================
+      let rmActiveSubtab = "imsakiyah";
+      let rmQadrNight = "common";
+      let rmWirdDay = 1;
+      let rmTasbihMode = "zahra";
+      let rmTasbihStage = 0;
+      let rmTasbihCount = 0;
+      let rmDuaFontPx = 21;
+      let rmDuaCurrentText = "";
+      let rmBannerTimer = null;
+
+      const RM_FITRAH_PRESETS = {
+        wheat: { label: "طحين / حنطة", rate: 2000 },
+        rice: { label: "تمن (أرز)", rate: 4500 },
+        dates: { label: "تمر", rate: 6000 },
+        custom: { label: "مبلغ مخصص", rate: 3000 }
+      };
+
+      const RM_DAY_ADHKAR = [
+        { day: "الأحد", text: "يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", target: 100 },
+        { day: "الاثنين", text: "يَا قَاضِيَ الْحَاجَاتِ", target: 100 },
+        { day: "الثلاثاء", text: "يَا أَرْحَمَ الرَّاحِمِينَ", target: 100 },
+        { day: "الأربعاء", text: "يَا حَيُّ يَا قَيُّومُ", target: 100 },
+        { day: "الخميس", text: "لَا إِلَٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ", target: 100 },
+        { day: "الجمعة", text: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ", target: 100 },
+        { day: "السبت", text: "يَا رَبَّ الْعَالَمِينَ", target: 100 }
+      ];
+
+      const RM_ZAHRA_STAGES = [
+        { text: "اللهُ أَكْبَرُ", target: 34, label: "المرحلة 1 من 3 • الله أكبر (34)" },
+        { text: "الْحَمْدُ لِلَّهِ", target: 33, label: "المرحلة 2 من 3 • الحمد لله (33)" },
+        { text: "سُبْحَانَ اللهِ", target: 33, label: "المرحلة 3 من 3 • سبحان الله (33)" }
+      ];
+
+      const RM_QADR_DEEDS = {
+        common: {
+          title: "الأعمال المشتركة لليالي القدر الثلاث",
+          items: [
+            { id: "c_ghusl", title: "الغسل عند غروب الشمس", note: "الأفضل أن يكون مقارناً للغروب لتصلي العشاء به" },
+            { id: "c_2rak", title: "صلاة ركعتين", note: "تقرأ في كل ركعة الحمد مرة والتوحيد 7 مرات" },
+            { id: "c_istighfar", title: "استغفر الله وأتوب إليه (70 مرة)", note: "بعد الفراغ من الركعتين مباشرةً" },
+            { id: "c_open_quran", title: "دعاء نشر المصحف الشريف", note: "تفتح المصحف وتضعه بين يديك وتدعو", duaId: "quran_open" },
+            { id: "c_head_quran", title: "دعاء وضع المصحف على الرأس", note: "مع القسم بأسماء المعصومين (ع) عشراً عشراً", duaId: "quran_head" },
+            { id: "c_ziyara", title: "زيارة الإمام الحسين (ع)", note: "ولو عن بُعد بالتوجه نحو كربلاء المقدسة" },
+            { id: "c_jawshan", title: "دعاء الجوشن الكبير", note: "100 فصل من أسماء الله الحسنى", duaId: "jawshan" },
+            { id: "c_ihya", title: "إحياء الليلة بالعبادة والدعاء والتفكّر", note: "أو طلب المغفرة والعافية والرزق الحلال" }
+          ]
+        },
+        "19": {
+          title: "الأعمال الخاصة بليلة 19 (ضربة الإمام علي ع)",
+          items: [
+            { id: "n19_istighfar", title: "أستغفر الله ربي وأتوب إليه (100 مرة)", note: "الإكثار من الاستغفار والتوبة" },
+            { id: "n19_laana", title: "اللهم العن قتلة أمير المؤمنين (100 مرة)", note: "مواساة لأهل البيت (ع)" },
+            { id: "n19_dua", title: "قراءة دعاء «اللهم اجعل فيما تقضي وتقدر»", note: "في مفاتيح الجنان من أعمال ليلة 19" },
+            { id: "n19_hamza", title: "قراءة دعاء أبي حمزة الثمالي في السحر", note: "أو ما تيسّر منه", duaId: "abi_hamza" }
+          ]
+        },
+        "21": {
+          title: "الأعمال الخاصة بليلة 21 (شهادة الإمام علي ع)",
+          items: [
+            { id: "n21_iftitah", title: "قراءة دعاء الافتتاح", note: "يُستحب كل ليلة من رمضان", duaId: "iftitah" },
+            { id: "n21_qadr_1000", title: "إحياء الليلة ومواساة أهل البيت (ع)", note: "ليلُ استشهاد أمير المؤمنين علي بن أبي طالب (ع)" },
+            { id: "n21_dua_sahar", title: "دعاء البهاء في وقت السحر", note: "قبل أذان الفجر", duaId: "bahaa" },
+            { id: "n21_hamza", title: "قراءة دعاء أبي حمزة الثمالي", note: "مروي عن الإمام السجاد (ع)", duaId: "abi_hamza" }
+          ]
+        },
+        "23": {
+          title: "الأعمال الخاصة بليلة 23 (ليلة القدر الكبرى)",
+          items: [
+            { id: "n23_ankabut", title: "قراءة سورة العنكبوت", note: "تفتح مباشرةً في المصحف الشريف", page: 397 },
+            { id: "n23_rum", title: "قراءة سورة الروم", note: "تفتح مباشرةً في المصحف الشريف", page: 405 },
+            { id: "n23_dukhan", title: "قراءة سورة الدخان", note: "تفتح مباشرةً في المصحف الشريف", page: 496 },
+            { id: "n23_qadr_1000", title: "قراءة سورة القدر (1000 مرة إن أمكن)", note: "أو ما يتيسّر للمؤمن", page: 598 },
+            { id: "n23_faraj", title: "ترديد دعاء الفرج: اللهم كن لوليك الحجة ابن الحسن...", note: "قائماً وقاعداً وفي كل حال" },
+            { id: "n23_mujir", title: "قراءة دعاء المجير أو الجوشن الكبير", note: "من أعظم أدعية المغفرة", duaId: "jawshan" },
+            { id: "n23_ghusl2", title: "غسل آخر في آخر الليل (إن تيسّر)", note: "يُستحب إتيانه في الليلة الثالثة والعشرين" }
+          ]
+        }
+      };
+
+      function ensureRamadanState() {
+        if (!state.ramadan || typeof state.ramadan !== "object") state.ramadan = {};
+        const r = state.ramadan;
+        if (!["auto", "on", "off"].includes(r.bannerMode)) r.bannerMode = "auto";
+        if (typeof r.alertPreIftar !== "boolean") r.alertPreIftar = false;
+        if (typeof r.alertSuhoor !== "boolean") r.alertSuhoor = false;
+        if (!r.qadrChecks || typeof r.qadrChecks !== "object") r.qadrChecks = {};
+        if (![1, 2, 3].includes(Number(r.khatmaGoal))) r.khatmaGoal = 1;
+        if (!r.wirdChecks || typeof r.wirdChecks !== "object") r.wirdChecks = {};
+        if (!isFinite(Number(r.fastOwed)) || Number(r.fastOwed) < 0) r.fastOwed = 0;
+        if (!isFinite(Number(r.fastDone)) || Number(r.fastDone) < 0) r.fastDone = 0;
+        if (typeof r.fastDedication !== "string") r.fastDedication = "";
+        if (!isFinite(Number(r.tasbihTotal)) || Number(r.tasbihTotal) < 0) r.tasbihTotal = 0;
+        if (typeof r.tasbihVibrate !== "boolean") r.tasbihVibrate = true;
+        if (!RM_FITRAH_PRESETS[r.fitrahType]) r.fitrahType = "wheat";
+        if (!isFinite(Number(r.fitrahCount)) || Number(r.fitrahCount) < 1) r.fitrahCount = 4;
+        if (!isFinite(Number(r.fitrahRate)) || Number(r.fitrahRate) < 0) r.fitrahRate = 2000;
+        return r;
+      }
+
+      function getTargetRamadanDays() {
+        const ps = getPrayerSettings();
+        const cityNow = getCityNowParts(ps.tz);
+        const hNow = gregorianToHijri(cityNow.dateObj);
+        const targetYear = hNow.month <= 9 ? hNow.year : hNow.year + 1;
+        const days = getHijriMonthDays(targetYear, 9);
+        return { hNow, targetYear, days, inRamadan: hNow.month === 9 };
+      }
+
+      function fmtCountdownHMS(totalSec) {
+        totalSec = Math.max(0, Math.floor(totalSec));
+        const d = Math.floor(totalSec / 86400);
+        const h = Math.floor((totalSec % 86400) / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return { d, h, m, s };
+      }
+
+      function updateRamadanCountdownAndBanner() {
+        const r = ensureRamadanState();
+        const ps = getPrayerSettings();
+        const cityNow = getCityNowParts(ps.tz);
+        const minsMap = getAdjustedPrayerMinutes(cityNow.dateObj);
+        const { hNow, targetYear, days, inRamadan } = getTargetRamadanDays();
+
+        // Subtle header banner visibility
+        const banner = document.getElementById("ramadan-header-banner");
+        const bannerModeSel = document.getElementById("rm-banner-mode");
+        if (bannerModeSel && bannerModeSel.value !== r.bannerMode) bannerModeSel.value = r.bannerMode;
+
+        const showBanner = r.bannerMode === "on" || (r.bannerMode === "auto" && inRamadan);
+        if (banner) {
+          banner.classList.toggle("hidden", !showBanner);
+          if (showBanner) {
+            const ht = document.getElementById("rm-header-title");
+            const hs = document.getElementById("rm-header-sub");
+            if (inRamadan) {
+              ht.textContent = `رمضان مبارك • اليوم ${hNow.day} رمضان ${hNow.year} هـ`;
+              const diffM = minsMap.maghrib * 60 - cityNow.secOfDay;
+              if (diffM > 0) {
+                const c = fmtCountdownHMS(diffM);
+                hs.textContent = `باقي للإفطار في ${ps.cityName}: ${c.h}س ${String(c.m).padStart(2, "0")}د`;
+              } else {
+                hs.textContent = `الإمساك غداً: ${formatMinutesAr12(minsMap.imsak)} • ${ps.cityName}`;
+              }
+            } else if (days.length > 0) {
+              const gStart = days[0].gDate;
+              const diffSec = Math.max(0, Math.floor((gStart.getTime() - cityNow.dateObj.getTime()) / 1000) - cityNow.secOfDay);
+              const c = fmtCountdownHMS(diffSec);
+              ht.textContent = `قرب شهر رمضان المبارك ${targetYear} هـ`;
+              hs.textContent = `متبقي تقريباً ${c.d} يوم • الإمساكية والأدعية جاهزة`;
+            }
+          }
+        }
+
+        // Update hero countdown card if elements exist
+        const badge = document.getElementById("rm-hero-badge");
+        const title = document.getElementById("rm-hero-title");
+        const cityEl = document.getElementById("rm-hero-city");
+        const imsakEl = document.getElementById("rm-today-imsak");
+        const iftarEl = document.getElementById("rm-today-iftar");
+        if (!badge) return;
+
+        cityEl.textContent = ps.cityName;
+        imsakEl.textContent = formatMinutesAr12(minsMap.imsak);
+        iftarEl.textContent = formatMinutesAr12(minsMap.maghrib);
+
+        const c1 = document.getElementById("rm-cd-1"), l1 = document.getElementById("rm-cd-1-lbl");
+        const c2 = document.getElementById("rm-cd-2"), l2 = document.getElementById("rm-cd-2-lbl");
+        const c3 = document.getElementById("rm-cd-3"), l3 = document.getElementById("rm-cd-3-lbl");
+        const c4 = document.getElementById("rm-cd-4"), l4 = document.getElementById("rm-cd-4-lbl");
+
+        if (inRamadan) {
+          badge.textContent = `اليوم ${hNow.day} رمضان ${hNow.year} هـ`;
+          const imsakSec = minsMap.imsak * 60;
+          const maghribSec = minsMap.maghrib * 60;
+          let targetLabel, remSec;
+          if (cityNow.secOfDay < imsakSec) {
+            targetLabel = "الوقت المتبقي حتى الإمساك";
+            remSec = imsakSec - cityNow.secOfDay;
+          } else if (cityNow.secOfDay < maghribSec) {
+            targetLabel = "الوقت المتبقي حتى الإفطار (المغرب)";
+            remSec = maghribSec - cityNow.secOfDay;
+          } else {
+            const tom = new Date(cityNow.dateObj.getFullYear(), cityNow.dateObj.getMonth(), cityNow.dateObj.getDate() + 1);
+            const tomMins = getAdjustedPrayerMinutes(tom);
+            targetLabel = "الوقت المتبقي حتى إمساك الغد";
+            remSec = (86400 - cityNow.secOfDay) + tomMins.imsak * 60;
+          }
+          title.textContent = targetLabel;
+          const c = fmtCountdownHMS(remSec);
+          c1.textContent = String(c.h).padStart(2, "0"); l1.textContent = "ساعة";
+          c2.textContent = String(c.m).padStart(2, "0"); l2.textContent = "دقيقة";
+          c3.textContent = String(c.s).padStart(2, "0"); l3.textContent = "ثانية";
+          c4.textContent = `${hNow.day}`; l4.textContent = "يوم رمضان";
+        } else {
+          badge.textContent = `شهر رمضان المبارك ${targetYear} هـ`;
+          title.textContent = "العدّاد التنازلي لحلول الشهر الفضيل";
+          if (days.length > 0) {
+            const gStart = days[0].gDate;
+            const startMs = Date.UTC(gStart.getFullYear(), gStart.getMonth(), gStart.getDate());
+            const nowShiftedMs = Date.now() + Number(ps.tz) * 3600000;
+            const remSec = Math.max(0, Math.floor((startMs - nowShiftedMs) / 1000));
+            const c = fmtCountdownHMS(remSec);
+            c1.textContent = c.d; l1.textContent = "يوم";
+            c2.textContent = String(c.h).padStart(2, "0"); l2.textContent = "ساعة";
+            c3.textContent = String(c.m).padStart(2, "0"); l3.textContent = "دقيقة";
+            c4.textContent = String(c.s).padStart(2, "0"); l4.textContent = "ثانية";
+          }
+        }
+      }
+
+      function renderRamadanImsakiyah() {
+        const r = ensureRamadanState();
+        const ps = getPrayerSettings();
+        const { hNow, targetYear, days, inRamadan } = getTargetRamadanDays();
+        document.getElementById("rm-alert-iftar").checked = r.alertPreIftar;
+        document.getElementById("rm-alert-suhoor").checked = r.alertSuhoor;
+        document.getElementById("rm-imsak-heading").textContent = `إمساكية شهر رمضان المبارك ${targetYear} هـ — ${ps.cityName}`;
+
+        const tbody = document.getElementById("rm-imsak-tbody");
+        if (!tbody) return;
+        const wkNames = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const rows = days.map(item => {
+          const g = item.gDate;
+          const m = getAdjustedPrayerMinutes(g);
+          const isToday = inRamadan && hNow.day === item.hDay;
+          const isQadr = item.hDay === 19 || item.hDay === 21 || item.hDay === 23;
+          const isHasan = item.hDay === 15;
+          const rowCls = isToday
+            ? "bg-[var(--primary)]/15 font-extrabold"
+            : isQadr
+              ? "soft-gold font-bold"
+              : isHasan
+                ? "soft-success font-semibold"
+                : "bg-[var(--card)]";
+          const tag = isQadr ? ' <span class="text-[9px] text-[#9b6a00]">★</span>' : isHasan ? ' <span class="text-[9px] text-[var(--success)]">✦</span>' : "";
+          const gLbl = `${g.getDate()}/${g.getMonth() + 1}`;
+          return `<tr class="${rowCls}">
+            <td class="py-2 px-1.5 whitespace-nowrap">${item.hDay}${tag}<div class="text-[9.5px] font-normal text-[var(--muted-foreground)]">${wkNames[g.getDay()]}</div></td>
+            <td class="py-2 px-1.5 whitespace-nowrap text-[var(--muted-foreground)]">${gLbl}</td>
+            <td class="py-2 px-1.5 whitespace-nowrap font-bold text-[var(--primary)]">${formatMinutesAr12(m.imsak)}</td>
+            <td class="py-2 px-1.5 whitespace-nowrap">${formatMinutesAr12(m.fajr)}</td>
+            <td class="py-2 px-1.5 whitespace-nowrap">${formatMinutesAr12(m.dhuhr)}</td>
+            <td class="py-2 px-1.5 whitespace-nowrap font-extrabold text-[#9b6a00]">${formatMinutesAr12(m.maghrib)}</td>
+            <td class="py-2 px-1.5 whitespace-nowrap text-[var(--muted-foreground)]">${formatMinutesAr12(m.midnight)}</td>
+          </tr>`;
+        });
+        tbody.innerHTML = rows.join("");
+      }
+
+      function exportRamadanIcs() {
+        const r = ensureRamadanState();
+        const ps = getPrayerSettings();
+        const { targetYear, days } = getTargetRamadanDays();
+        if (!days.length) return;
+        const doIftar = r.alertPreIftar || !r.alertSuhoor;
+        const doSuhoor = r.alertSuhoor;
+        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//salati-qada//Ramadan1448//AR", "CALSCALE:GREGORIAN"];
+        function fmtIcsLocal(dateObj, mins) {
+          const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, mins, 0);
+          return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
+        }
+        days.forEach(item => {
+          const m = getAdjustedPrayerMinutes(item.gDate);
+          if (doIftar) {
+            const st = m.maghrib - 10;
+            lines.push("BEGIN:VEVENT", `UID:salati-iftar-${targetYear}-${item.hDay}@salati`, `DTSTART:${fmtIcsLocal(item.gDate, st)}`, `DTEND:${fmtIcsLocal(item.gDate, m.maghrib)}`, `SUMMARY:قبل الإفطار — ${item.hDay} رمضان (${ps.cityName})`, "DESCRIPTION:وقت الدعاء والصدقة قبل أذان المغرب — تطبيق salati||صلاتي", "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY", "DESCRIPTION:باقي 10 دقائق على الإفطار", "END:VALARM", "END:VEVENT");
+          }
+          if (doSuhoor) {
+            const st = m.imsak - 45;
+            lines.push("BEGIN:VEVENT", `UID:salati-suhoor-${targetYear}-${item.hDay}@salati`, `DTSTART:${fmtIcsLocal(item.gDate, st)}`, `DTEND:${fmtIcsLocal(item.gDate, m.imsak)}`, `SUMMARY:وقت السحور — ${item.hDay} رمضان (${ps.cityName})`, "DESCRIPTION:وقت السحور ودعاء البهاء — تطبيق salati||صلاتي", "BEGIN:VALARM", "TRIGGER:-PT0M", "ACTION:DISPLAY", "DESCRIPTION:حان وقت السحور قبل الإمساك بـ 45 دقيقة", "END:VALARM", "END:VEVENT");
+          }
+        });
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `salati-ramadan-${targetYear}.ics`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast("تم تحميل إمساكية وتنبيهات رمضان (.ics) لهاتفك ✓");
+      }
+
+      function checkRamadanAlerts() {
+        const r = ensureRamadanState();
+        if (!r.alertPreIftar && !r.alertSuhoor) return;
+        const ps = getPrayerSettings();
+        const cityNow = getCityNowParts(ps.tz);
+        const minsMap = getAdjustedPrayerMinutes(cityNow.dateObj);
+        const nowMin = Math.floor(cityNow.secOfDay / 60);
+        let firedMap = {};
+        try { firedMap = JSON.parse(localStorage.getItem("salati_rm_fired_v1") || "{}") || {}; } catch (e) {}
+        let changed = false;
+
+        const jobs = [];
+        if (r.alertPreIftar) jobs.push({ key: "pre_iftar", min: minsMap.maghrib - 10, title: "باقي 10 دقائق على الإفطار", sub: `${ps.cityName} • وقت استجابة الدعاء والصدقة` });
+        if (r.alertSuhoor) jobs.push({ key: "suhoor", min: minsMap.imsak - 45, title: "تذكير وقت السحور", sub: `${ps.cityName} • باقي 45 دقيقة على الإمساك (${formatMinutesAr12(minsMap.imsak)})` });
+
+        jobs.forEach(j => {
+          const fk = `${cityNow.dateKey}_${j.key}`;
+          const diff = nowMin - j.min;
+          if (diff >= 0 && diff <= 2 && !firedMap[fk]) {
+            firedMap[fk] = Date.now();
+            changed = true;
+            showToast(`${j.title} — ${j.sub}`);
+            if ("Notification" in window && Notification.permission === "granted") {
+              try {
+                if (swRegistration && swRegistration.showNotification) {
+                  swRegistration.showNotification(j.title, { body: j.sub, icon: "./icons/icon-192.png", tag: fk });
+                } else {
+                  new Notification(j.title, { body: j.sub, icon: "./icons/icon-192.png" });
+                }
+              } catch (e) {}
+            }
+          }
+        });
+        if (changed) {
+          try { localStorage.setItem("salati_rm_fired_v1", JSON.stringify(firedMap)); } catch (e) {}
+        }
+      }
+
+      function openDuaReader(title, subtitle, text) {
+        if (!text) { showToast("تعذّر تحميل نص الدعاء، أعد فتح التطبيق بعد الاتصال بالإنترنت"); return; }
+        rmDuaCurrentText = text;
+        document.getElementById("dua-reader-title").textContent = title;
+        document.getElementById("dua-reader-sub").textContent = subtitle || "مفاتيح الجنان • بدون إنترنت";
+        const body = document.getElementById("dua-reader-body");
+        body.textContent = text;
+        body.style.fontSize = rmDuaFontPx + "px";
+        const m = document.getElementById("dua-reader-modal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+        body.parentElement.scrollTop = 0;
+      }
+
+      function openDuaById(id) {
+        const data = window.RAMADAN_DATA;
+        if (!data || !Array.isArray(data.duas)) return;
+        const d = data.duas.find(x => x.id === id);
+        if (d) openDuaReader(d.title, d.subtitle, d.text);
+      }
+
+      function renderRamadanDuas() {
+        const data = window.RAMADAN_DATA;
+        const sel = document.getElementById("rm-daily-dua-select");
+        const prev = document.getElementById("rm-daily-dua-preview");
+        const grid = document.getElementById("rm-major-duas-grid");
+        if (!data || !sel || !prev || !grid) return;
+
+        if (!sel.options.length) {
+          for (let d = 1; d <= 30; d++) {
+            const opt = document.createElement("option");
+            opt.value = String(d);
+            opt.textContent = `دعاء اليوم ${d} من رمضان`;
+            sel.appendChild(opt);
+          }
+          const { hNow, inRamadan } = getTargetRamadanDays();
+          sel.value = inRamadan ? String(Math.min(30, Math.max(1, hNow.day))) : "1";
+        }
+        const dayKey = sel.value || "1";
+        prev.textContent = (data.daily && data.daily[dayKey]) || "—";
+
+        grid.innerHTML = (data.duas || []).map(d => `
+          <button type="button" data-open-dua="${d.id}" class="btn-press text-right p-3.5 rounded-2xl bg-[var(--content)] border border-[var(--border)] hover:border-[var(--gold)] transition-colors space-y-1">
+            <div class="text-xs sm:text-sm font-extrabold text-[var(--primary)]">${d.title}</div>
+            <div class="text-[10.5px] text-[var(--muted-foreground)] leading-relaxed">${d.subtitle}</div>
+          </button>
+        `).join("");
+      }
+
+      function renderRamadanQadr() {
+        const r = ensureRamadanState();
+        const cfg = RM_QADR_DEEDS[rmQadrNight] || RM_QADR_DEEDS.common;
+        document.querySelectorAll(".rm-qadr-night-btn").forEach(btn => {
+          const active = btn.dataset.qadrNight === rmQadrNight;
+          btn.classList.toggle("bg-[var(--primary)]", active);
+          btn.classList.toggle("text-[var(--primary-foreground)]", active);
+          btn.classList.toggle("border-[var(--primary)]", active);
+          btn.classList.toggle("bg-[var(--content)]", !active);
+          btn.classList.toggle("text-[var(--foreground)]", !active);
+          btn.classList.toggle("border-[var(--border)]", !active);
+        });
+        const checks = r.qadrChecks[rmQadrNight] || {};
+        const doneCount = cfg.items.filter(i => !!checks[i.id]).length;
+        const pct = cfg.items.length ? Math.round((doneCount / cfg.items.length) * 100) : 0;
+        document.getElementById("rm-qadr-progress-label").textContent = cfg.title;
+        document.getElementById("rm-qadr-progress-count").textContent = `${doneCount} / ${cfg.items.length} (${pct}%)`;
+        document.getElementById("rm-qadr-progress-bar").style.width = `${pct}%`;
+
+        document.getElementById("rm-qadr-list").innerHTML = cfg.items.map(it => {
+          const done = !!checks[it.id];
+          const actionBtn = it.duaId
+            ? `<button type="button" data-qadr-dua="${it.duaId}" class="btn-press px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-[10.5px] font-bold shrink-0">فتح الدعاء</button>`
+            : it.page
+              ? `<button type="button" data-qadr-page="${it.page}" class="btn-press px-2.5 py-1 rounded-lg soft-gold border border-[var(--gold-border)] text-[var(--foreground)] text-[10.5px] font-bold shrink-0">المصحف (ص ${it.page})</button>`
+              : "";
+          return `<div class="flex items-start justify-between gap-2 p-3 rounded-2xl border ${done ? "soft-success border-[var(--success)]/35" : "bg-[var(--content)] border-[var(--border)]"}">
+            <label class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" data-qadr-check="${it.id}" ${done ? "checked" : ""} class="mt-1 w-4 h-4 accent-[#0b5d44] shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold ${done ? "line-through opacity-75" : "text-[var(--foreground)]"}">${it.title}</div>
+                <div class="text-[10.5px] text-[var(--muted-foreground)]">${it.note}</div>
+              </div>
+            </label>
+            ${actionBtn}
+          </div>`;
+        }).join("");
+      }
+
+      function renderRamadanWird() {
+        const r = ensureRamadanState();
+        const goal = Number(r.khatmaGoal) || 1;
+        document.querySelectorAll(".rm-khatma-goal-btn").forEach(btn => {
+          const active = Number(btn.dataset.rmKhatma) === goal;
+          btn.classList.toggle("bg-[var(--primary)]", active);
+          btn.classList.toggle("text-[var(--primary-foreground)]", active);
+          btn.classList.toggle("border-[var(--primary)]", active);
+          btn.classList.toggle("bg-[var(--content)]", !active);
+          btn.classList.toggle("text-[var(--foreground)]", !active);
+          btn.classList.toggle("border-[var(--border)]", !active);
+        });
+
+        const totalSlots = 30 * 5;
+        let checkedTotal = 0;
+        for (let d = 1; d <= 30; d++) {
+          const dm = r.wirdChecks[d] || {};
+          for (let s = 0; s < 5; s++) if (dm[s]) checkedTotal++;
+        }
+        const completedDays = Math.floor(checkedTotal / 5);
+        const pct = Math.round((checkedTotal / totalSlots) * 100);
+        document.getElementById("rm-wird-total-lbl").textContent = `${completedDays} / 30 يوماً (${pct}%)`;
+        document.getElementById("rm-wird-total-bar").style.width = `${pct}%`;
+
+        document.getElementById("rm-wird-day-title").textContent = `اليوم ${rmWirdDay} من رمضان`;
+
+        // Calculate exact page span for the day (split evenly across 5 daily prayers)
+        const juzStarts = MUSHAF_META.js;
+        const startJuzIdx = (rmWirdDay - 1) * goal;
+        const endJuzIdx = rmWirdDay * goal;
+        const dayStartPage = juzStarts[Math.min(29, startJuzIdx % 30)];
+        const totalPages = goal * 20;
+        const slotsLabels = ["بعد صلاة الفجر", "بعد صلاة الظهر", "بعد صلاة العصر", "بعد صلاة المغرب", "بعد صلاة العشاء"];
+        const dayMap = r.wirdChecks[rmWirdDay] || {};
+        const perSlot = Math.max(1, Math.round(totalPages / 5));
+
+        document.getElementById("rm-wird-slots").innerHTML = slotsLabels.map((lbl, idx) => {
+          const sPage = Math.min(604, ((dayStartPage - 1 + idx * perSlot) % 604) + 1);
+          const ePage = idx === 4
+            ? Math.min(604, ((dayStartPage - 1 + totalPages - 1) % 604) + 1)
+            : Math.min(604, ((sPage - 1 + perSlot - 1) % 604) + 1);
+          const done = !!dayMap[idx];
+          const khatmaHint = goal > 1 ? ` (الجزء ${(startJuzIdx % 30) + 1}${endJuzIdx - startJuzIdx > 1 ? `–${((endJuzIdx - 1) % 30) + 1}` : ""})` : ` (الجزء ${(startJuzIdx % 30) + 1})`;
+          return `<div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${done ? "soft-success border-[var(--success)]/35" : "bg-[var(--content)] border-[var(--border)]"}">
+            <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" data-wird-slot="${idx}" ${done ? "checked" : ""} class="w-4 h-4 accent-[#0b5d44] shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold ${done ? "line-through opacity-75" : "text-[var(--foreground)]"}">${lbl}</div>
+                <div class="text-[10.5px] text-[var(--muted-foreground)] tabular-nums">من ص ${sPage} إلى ص ${ePage}${idx === 0 ? khatmaHint : ""}</div>
+              </div>
+            </label>
+            <button type="button" data-wird-page="${sPage}" class="btn-press px-2.5 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-[10.5px] font-bold shrink-0">اقرأ الآن</button>
+          </div>`;
+        }).join("");
+      }
+
+      function renderRamadanFasting() {
+        const r = ensureRamadanState();
+        const owed = Math.max(0, Math.round(Number(r.fastOwed) || 0));
+        const done = Math.max(0, Math.round(Number(r.fastDone) || 0));
+        const rem = Math.max(0, owed - done);
+        const pct = owed > 0 ? Math.min(100, Math.round((done / owed) * 100)) : 0;
+        document.getElementById("rm-fast-owed").textContent = owed;
+        document.getElementById("rm-fast-done").textContent = done;
+        document.getElementById("rm-fast-rem").textContent = rem;
+        document.getElementById("rm-fast-bar").style.width = `${pct}%`;
+        const owedInp = document.getElementById("rm-fast-owed-input");
+        if (document.activeElement !== owedInp) owedInp.value = owed;
+        const dedInp = document.getElementById("rm-fast-dedication");
+        if (document.activeElement !== dedInp) dedInp.value = r.fastDedication;
+      }
+
+      function getTasbihConfig() {
+        if (rmTasbihMode === "zahra") {
+          const st = RM_ZAHRA_STAGES[rmTasbihStage] || RM_ZAHRA_STAGES[0];
+          return { phrase: st.text, target: st.target, stage: st.label };
+        }
+        if (rmTasbihMode === "day") {
+          const info = RM_DAY_ADHKAR[new Date().getDay()];
+          return { phrase: info.text, target: info.target, stage: `ذكر يوم ${info.day} • 100 مرة` };
+        }
+        if (rmTasbihMode === "istighfar") {
+          return { phrase: "أَسْتَغْفِرُ اللهَ رَبِّي وَأَتُوبُ إِلَيْهِ", target: 100, stage: "الاستغفار والتوبة • 100 مرة" };
+        }
+        if (rmTasbihMode === "salawat") {
+          return { phrase: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ", target: 100, stage: "الصلاة على محمد وآل محمد • 100 مرة" };
+        }
+        return { phrase: "تسبيح حر", target: 0, stage: "عدّاد مفتوح بلا حد" };
+      }
+
+      function renderRamadanTasbih() {
+        const r = ensureRamadanState();
+        document.querySelectorAll(".rm-tasbih-mode-btn").forEach(btn => {
+          const active = btn.dataset.tasbihMode === rmTasbihMode;
+          btn.classList.toggle("bg-[var(--primary)]", active);
+          btn.classList.toggle("text-[var(--primary-foreground)]", active);
+          btn.classList.toggle("border-[var(--primary)]", active);
+          btn.classList.toggle("bg-[var(--content)]", !active);
+          btn.classList.toggle("text-[var(--foreground)]", !active);
+          btn.classList.toggle("border-[var(--border)]", !active);
+        });
+        const cfg = getTasbihConfig();
+        document.getElementById("rm-tasbih-phrase").textContent = cfg.phrase;
+        document.getElementById("rm-tasbih-stage").textContent = cfg.stage;
+        document.getElementById("rm-tasbih-count").textContent = rmTasbihCount;
+        document.getElementById("rm-tasbih-target").textContent = cfg.target > 0 ? `/ ${cfg.target}` : "مفتوح";
+        document.getElementById("rm-tasbih-vibrate").checked = r.tasbihVibrate;
+        document.getElementById("rm-tasbih-total").textContent = Number(r.tasbihTotal || 0).toLocaleString("ar-IQ");
+      }
+
+      function renderRamadanZakat() {
+        const r = ensureRamadanState();
+        document.querySelectorAll(".rm-fitrah-btn").forEach(btn => {
+          const active = btn.dataset.fitrahType === r.fitrahType;
+          btn.classList.toggle("bg-[var(--primary)]", active);
+          btn.classList.toggle("text-[var(--primary-foreground)]", active);
+          btn.classList.toggle("border-[var(--primary)]", active);
+          btn.classList.toggle("bg-[var(--content)]", !active);
+          btn.classList.toggle("text-[var(--foreground)]", !active);
+          btn.classList.toggle("border-[var(--border)]", !active);
+        });
+        const cnt = Math.max(1, Math.round(Number(r.fitrahCount) || 1));
+        const rate = Math.max(0, Math.round(Number(r.fitrahRate) || 0));
+        const total = cnt * rate;
+        document.getElementById("rm-zakat-count").value = cnt;
+        document.getElementById("rm-zakat-rate").value = rate;
+        document.getElementById("rm-zakat-total").textContent = `${total.toLocaleString("en-US")} د.ع`;
+        document.getElementById("rm-zakat-sub").textContent = `${cnt} أفراد × ${rate.toLocaleString("en-US")} د.ع (${RM_FITRAH_PRESETS[r.fitrahType].label})`;
+      }
+
+      function switchRamadanSubtab(sub) {
+        rmActiveSubtab = sub;
+        document.querySelectorAll(".rm-subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.rmTab === sub));
+        document.querySelectorAll(".rm-panel").forEach(p => p.classList.toggle("hidden", p.id !== `rm-panel-${sub}`));
+        if (sub === "imsakiyah") renderRamadanImsakiyah();
+        else if (sub === "duas") renderRamadanDuas();
+        else if (sub === "qadr") renderRamadanQadr();
+        else if (sub === "wird") renderRamadanWird();
+        else if (sub === "fasting") renderRamadanFasting();
+        else if (sub === "tasbih") renderRamadanTasbih();
+        else if (sub === "zakat") renderRamadanZakat();
+      }
+
+      function renderRamadanTab() {
+        updateRamadanCountdownAndBanner();
+        switchRamadanSubtab(rmActiveSubtab);
+      }
+
+      function initRamadanModule() {
+        const r = ensureRamadanState();
+        const { hNow, inRamadan } = getTargetRamadanDays();
+        rmWirdDay = inRamadan ? Math.min(30, Math.max(1, hNow.day)) : 1;
+
+        document.getElementById("btn-rm-header-open")?.addEventListener("click", () => switchTab("ramadan"));
+        document.getElementById("rm-banner-mode")?.addEventListener("change", (e) => {
+          r.bannerMode = e.target.value;
+          saveState();
+          updateRamadanCountdownAndBanner();
+        });
+        document.querySelectorAll(".rm-subtab-btn").forEach(btn => {
+          btn.addEventListener("click", () => switchRamadanSubtab(btn.dataset.rmTab));
+        });
+
+        // Imsakiyah & alarms
+        document.getElementById("rm-alert-iftar")?.addEventListener("change", async (e) => {
+          r.alertPreIftar = e.target.checked;
+          if (e.target.checked && "Notification" in window && Notification.permission === "default") {
+            try { await Notification.requestPermission(); } catch (err) {}
+          }
+          saveState();
+          showToast(e.target.checked ? "تم تفعيل منبّه ما قبل الإفطار (10 دقائق) ✓" : "تم إيقاف منبّه ما قبل الإفطار");
+        });
+        document.getElementById("rm-alert-suhoor")?.addEventListener("change", async (e) => {
+          r.alertSuhoor = e.target.checked;
+          if (e.target.checked && "Notification" in window && Notification.permission === "default") {
+            try { await Notification.requestPermission(); } catch (err) {}
+          }
+          saveState();
+          showToast(e.target.checked ? "تم تفعيل منبّه السحور (45 دقيقة قبل الإمساك) ✓" : "تم إيقاف منبّه السحور");
+        });
+        document.getElementById("btn-rm-export-ics")?.addEventListener("click", exportRamadanIcs);
+        document.getElementById("btn-rm-print-imsak")?.addEventListener("click", () => window.print());
+        document.getElementById("btn-rm-share-imsak")?.addEventListener("click", () => {
+          const ps = getPrayerSettings();
+          const cityNow = getCityNowParts(ps.tz);
+          const m = getAdjustedPrayerMinutes(cityNow.dateObj);
+          const txt = `مواقيت الصيام اليوم (${ps.cityName}):\n• الإمساك: ${formatMinutesAr12(m.imsak)}\n• الفجر: ${formatMinutesAr12(m.fajr)}\n• الظهر: ${formatMinutesAr12(m.dhuhr)}\n• الإفطار (المغرب): ${formatMinutesAr12(m.maghrib)}\n• منتصف الليل الشرعي: ${formatMinutesAr12(m.midnight)}\n\nتطبيق salati||صلاتي`;
+          if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+          else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+        });
+
+        // Duas
+        document.getElementById("rm-daily-dua-select")?.addEventListener("change", renderRamadanDuas);
+        document.getElementById("btn-rm-daily-open")?.addEventListener("click", () => {
+          const d = document.getElementById("rm-daily-dua-select").value || "1";
+          const txt = window.RAMADAN_DATA && window.RAMADAN_DATA.daily && window.RAMADAN_DATA.daily[d];
+          openDuaReader(`دعاء اليوم ${d} من رمضان`, "مفاتيح الجنان • بدون إنترنت", txt);
+        });
+        document.getElementById("btn-rm-daily-copy")?.addEventListener("click", () => {
+          const d = document.getElementById("rm-daily-dua-select").value || "1";
+          const txt = window.RAMADAN_DATA && window.RAMADAN_DATA.daily && window.RAMADAN_DATA.daily[d];
+          if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("تم نسخ دعاء اليوم ✓")).catch(() => {});
+        });
+        document.getElementById("rm-major-duas-grid")?.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-open-dua]");
+          if (b) openDuaById(b.dataset.openDua);
+        });
+
+        // Dua Reader modal controls
+        document.getElementById("btn-dua-close")?.addEventListener("click", () => {
+          const m = document.getElementById("dua-reader-modal");
+          m.classList.add("hidden"); m.classList.remove("flex");
+        });
+        document.getElementById("dua-reader-modal")?.addEventListener("click", (e) => {
+          if (e.target.id === "dua-reader-modal") { e.target.classList.add("hidden"); e.target.classList.remove("flex"); }
+        });
+        document.getElementById("btn-dua-font-plus")?.addEventListener("click", () => {
+          rmDuaFontPx = Math.min(34, rmDuaFontPx + 2);
+          document.getElementById("dua-reader-body").style.fontSize = rmDuaFontPx + "px";
+        });
+        document.getElementById("btn-dua-font-minus")?.addEventListener("click", () => {
+          rmDuaFontPx = Math.max(15, rmDuaFontPx - 2);
+          document.getElementById("dua-reader-body").style.fontSize = rmDuaFontPx + "px";
+        });
+        document.getElementById("btn-dua-night")?.addEventListener("click", () => {
+          const m = document.getElementById("dua-reader-modal");
+          const isNight = m.classList.toggle("dua-night");
+          document.getElementById("btn-dua-night").textContent = isNight ? "نهاري" : "ليلي";
+        });
+        document.getElementById("btn-dua-copy")?.addEventListener("click", () => {
+          if (rmDuaCurrentText && navigator.clipboard) navigator.clipboard.writeText(rmDuaCurrentText).then(() => showToast("تم نسخ الدعاء كاملاً ✓")).catch(() => {});
+        });
+
+        // Laylat al-Qadr
+        document.querySelectorAll(".rm-qadr-night-btn").forEach(btn => {
+          btn.addEventListener("click", () => { rmQadrNight = btn.dataset.qadrNight; renderRamadanQadr(); });
+        });
+        document.getElementById("rm-qadr-list")?.addEventListener("change", (e) => {
+          const id = e.target.dataset.qadrCheck;
+          if (!id) return;
+          if (!r.qadrChecks[rmQadrNight]) r.qadrChecks[rmQadrNight] = {};
+          r.qadrChecks[rmQadrNight][id] = e.target.checked;
+          saveState();
+          renderRamadanQadr();
+        });
+        document.getElementById("rm-qadr-list")?.addEventListener("click", (e) => {
+          const db = e.target.closest("[data-qadr-dua]");
+          if (db) { openDuaById(db.dataset.qadrDua); return; }
+          const pb = e.target.closest("[data-qadr-page]");
+          if (pb) { openMushafFullscreen(parseInt(pb.dataset.qadrPage, 10), false); }
+        });
+        document.getElementById("btn-rm-qadr-reset")?.addEventListener("click", () => {
+          r.qadrChecks[rmQadrNight] = {};
+          saveState();
+          renderRamadanQadr();
+          showToast("تم تصفير قائمة الليلة");
+        });
+
+        // Khatma Wird
+        document.querySelectorAll(".rm-khatma-goal-btn").forEach(btn => {
+          btn.addEventListener("click", () => { r.khatmaGoal = Number(btn.dataset.rmKhatma) || 1; saveState(); renderRamadanWird(); });
+        });
+        document.getElementById("btn-rm-wird-prev")?.addEventListener("click", () => { rmWirdDay = rmWirdDay > 1 ? rmWirdDay - 1 : 30; renderRamadanWird(); });
+        document.getElementById("btn-rm-wird-next")?.addEventListener("click", () => { rmWirdDay = rmWirdDay < 30 ? rmWirdDay + 1 : 1; renderRamadanWird(); });
+        document.getElementById("rm-wird-slots")?.addEventListener("change", (e) => {
+          const s = e.target.dataset.wirdSlot;
+          if (s === undefined) return;
+          if (!r.wirdChecks[rmWirdDay]) r.wirdChecks[rmWirdDay] = {};
+          r.wirdChecks[rmWirdDay][s] = e.target.checked;
+          saveState();
+          renderRamadanWird();
+        });
+        document.getElementById("rm-wird-slots")?.addEventListener("click", (e) => {
+          const pb = e.target.closest("[data-wird-page]");
+          if (pb) openMushafFullscreen(parseInt(pb.dataset.wirdPage, 10), false);
+        });
+
+        // Qada Fasting
+        document.getElementById("btn-rm-fast-add")?.addEventListener("click", () => {
+          r.fastDone = (Number(r.fastDone) || 0) + 1;
+          saveState();
+          renderRamadanFasting();
+          showToast("تقبّل الله! تم تسجيل قضاء يوم صيام ✓");
+        });
+        document.getElementById("btn-rm-fast-undo")?.addEventListener("click", () => {
+          r.fastDone = Math.max(0, (Number(r.fastDone) || 0) - 1);
+          saveState();
+          renderRamadanFasting();
+        });
+        document.getElementById("btn-rm-fast-save")?.addEventListener("click", () => {
+          const v = Math.max(0, Math.min(5000, Math.round(Number(document.getElementById("rm-fast-owed-input").value) || 0)));
+          r.fastOwed = v;
+          saveState();
+          renderRamadanFasting();
+          showToast("تم حفظ أيام الصيام المطلوبة ✓");
+        });
+        document.getElementById("rm-fast-dedication")?.addEventListener("input", (e) => {
+          r.fastDedication = String(e.target.value || "").slice(0, 80);
+          saveState();
+        });
+        document.getElementById("btn-rm-fast-share")?.addEventListener("click", () => {
+          const rem = Math.max(0, (Number(r.fastOwed) || 0) - (Number(r.fastDone) || 0));
+          const ded = r.fastDedication ? `\nالنيّة: ${r.fastDedication}` : "";
+          const txt = `تقرير قضاء الصيام${ded}\n• المطلوب: ${r.fastOwed} يوم\n• المنجز: ${r.fastDone} يوم\n• المتبقي: ${rem} يوم\n\nتطبيق salati||صلاتي`;
+          if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+          else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+        });
+
+        // Smart Tasbih
+        document.querySelectorAll(".rm-tasbih-mode-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            rmTasbihMode = btn.dataset.tasbihMode;
+            rmTasbihStage = 0;
+            rmTasbihCount = 0;
+            renderRamadanTasbih();
+          });
+        });
+        document.getElementById("tasbih-tap-btn")?.addEventListener("click", () => {
+          const cfg = getTasbihConfig();
+          rmTasbihCount++;
+          r.tasbihTotal = (Number(r.tasbihTotal) || 0) + 1;
+          if (r.tasbihVibrate && navigator.vibrate) try { navigator.vibrate(16); } catch (e) {}
+          if (rmTasbihMode === "zahra" && rmTasbihCount >= cfg.target) {
+            if (rmTasbihStage < 2) {
+              rmTasbihStage++;
+              rmTasbihCount = 0;
+              if (r.tasbihVibrate && navigator.vibrate) try { navigator.vibrate([35, 45, 35]); } catch (e) {}
+              showToast(`انتهت المرحلة — التالي: ${RM_ZAHRA_STAGES[rmTasbihStage].text}`);
+            } else {
+              rmTasbihStage = 0;
+              rmTasbihCount = 0;
+              if (r.tasbihVibrate && navigator.vibrate) try { navigator.vibrate([60, 40, 60]); } catch (e) {}
+              showToast("تقبّل الله! اكتملت تسبيحة الزهراء (ع) ✓");
+            }
+          } else if (rmTasbihMode !== "free" && cfg.target > 0 && rmTasbihCount === cfg.target) {
+            if (r.tasbihVibrate && navigator.vibrate) try { navigator.vibrate([50, 40, 50]); } catch (e) {}
+            showToast(`تقبّل الله! أتممت ${cfg.target} تسبيحة ✓`);
+          }
+          saveState();
+          renderRamadanTasbih();
+        });
+        document.getElementById("btn-rm-tasbih-reset")?.addEventListener("click", () => {
+          rmTasbihStage = 0;
+          rmTasbihCount = 0;
+          renderRamadanTasbih();
+        });
+        document.getElementById("rm-tasbih-vibrate")?.addEventListener("change", (e) => {
+          r.tasbihVibrate = e.target.checked;
+          saveState();
+        });
+
+        // Zakat al-Fitrah
+        document.querySelectorAll(".rm-fitrah-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const t = btn.dataset.fitrahType;
+            r.fitrahType = t;
+            r.fitrahRate = RM_FITRAH_PRESETS[t].rate;
+            saveState();
+            renderRamadanZakat();
+          });
+        });
+        document.getElementById("btn-rm-zakat-minus")?.addEventListener("click", () => {
+          r.fitrahCount = Math.max(1, (Number(r.fitrahCount) || 1) - 1);
+          saveState(); renderRamadanZakat();
+        });
+        document.getElementById("btn-rm-zakat-plus")?.addEventListener("click", () => {
+          r.fitrahCount = Math.min(100, (Number(r.fitrahCount) || 1) + 1);
+          saveState(); renderRamadanZakat();
+        });
+        document.getElementById("rm-zakat-count")?.addEventListener("input", (e) => {
+          r.fitrahCount = Math.max(1, Math.min(100, Math.round(Number(e.target.value) || 1)));
+          saveState(); renderRamadanZakat();
+        });
+        document.getElementById("rm-zakat-rate")?.addEventListener("input", (e) => {
+          r.fitrahRate = Math.max(0, Math.round(Number(e.target.value) || 0));
+          saveState(); renderRamadanZakat();
+        });
+        document.getElementById("btn-rm-zakat-share")?.addEventListener("click", () => {
+          const total = (Number(r.fitrahCount) || 1) * (Number(r.fitrahRate) || 0);
+          const txt = `حساب زكاة الفطرة:\n• الصنف: ${RM_FITRAH_PRESETS[r.fitrahType].label}\n• عدد الأفراد: ${r.fitrahCount}\n• مقدار الفرد: ${Number(r.fitrahRate).toLocaleString("en-US")} د.ع\n• الإجمالي: ${total.toLocaleString("en-US")} د.ع\n\nتطبيق salati||صلاتي`;
+          if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+          else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
+        });
+
+        updateRamadanCountdownAndBanner();
+        if (rmBannerTimer) clearInterval(rmBannerTimer);
+        rmBannerTimer = setInterval(updateRamadanCountdownAndBanner, 1000);
+        setInterval(checkRamadanAlerts, 15000);
+        checkRamadanAlerts();
+      }
+
       // Boot
             syncThemeSwitchUI();
       syncAlarmSummary();
@@ -10277,6 +11538,7 @@
       initAnnouncements();
       checkIncomingKhatmaUrl();
       renderHijriTodayChip();
+      initRamadanModule();
     })();
   </script>
 </body>
