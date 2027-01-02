@@ -993,7 +993,7 @@
       transform: translateX(-50%);
       z-index: 98;
       padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: 14px;
       background: rgba(14, 24, 20, 0.92);
       color: #ffe388;
       border: 1px solid rgba(245, 197, 66, 0.65);
@@ -1001,10 +1001,11 @@
       font-weight: 700;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
       pointer-events: none;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.45;
       max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      width: max-content;
     }
 
     /* Translucent Floating Top Strip (matching ref_app_3.jpg) */
@@ -8134,31 +8135,34 @@
       }
 
       // Razor-sharp 1260x2038 authentic Madani Mushaf pages (transparent jet-black ink on warm ivory paper, Zero Ads)
+      // All 15 Sajdah pages use bundled same-origin PNGs with the Sajdah line positioned UNDER the Sajdah word (Iraqi/Shia Mushaf convention)
       function mushafPageUrlPrimary(pageNum) {
-        return `https://files.quran.app/hafs/madani/width_1260/page${String(pageNum).padStart(3, "0")}.png`;
+        const padded = String(pageNum).padStart(3, "0");
+        if (SAJDAH_PAGES_SHIA[pageNum]) return `./quran_sajdah/page${padded}.png`;
+        return `https://files.quran.app/hafs/madani/width_1260/page${padded}.png`;
       }
       function mushafPageUrlFallback(pageNum) {
-        return `https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/ayat/hafs/${pageNum}.png`;
+        return `https://files.quran.app/hafs/madani/width_1260/page${String(pageNum).padStart(3, "0")}.png`;
       }
 
       // 15 Quran Sajdah pages per Shia Jafari classification (4 obligatory + 11 recommended)
-      // Visually verified on files.quran.app width_1260 PNGs (overline sits above the Sajdah phrase + ۩ Mihrab at verse end)
+      // Visually verified 15/15: horizontal Sajdah line moved cleanly UNDER each prostration phrase + ۩ Mihrab at verse end
       const SAJDAH_PAGES_SHIA = {
-        416: { type: "obligatory", label: "۩ سجدة واجبة — السجدة ١٥", info: "موضع السجدة الواجبة (الخط فوق الكلمة): خَرُّواْ سُجَّدًا — سورة السجدة آية ١٥" },
-        480: { type: "obligatory", label: "۩ سجدة واجبة — فصّلت ٣٧–٣٨", info: "موضع السجدة الواجبة (الخط فوق الكلمة): وَٱسۡجُدُواْ لِلَّهِ — سورة فصّلت آية ٣٧–٣٨" },
-        528: { type: "obligatory", label: "۩ سجدة واجبة — النجم ٦٢", info: "موضع السجدة الواجبة (الخط فوق الكلمة): فَٱسۡجُدُواْ لِلَّهِ — سورة النجم آية ٦٢" },
-        597: { type: "obligatory", label: "۩ سجدة واجبة — العلق ١٩", info: "موضع السجدة الواجبة (الخط فوق الكلمة): وَٱسۡجُدۡ — سورة العلق آية ١٩" },
-        176: { type: "recommended", label: "۩ سجدة مستحبة — الأعراف ٢٠٦", info: "سجدة مستحبة (الخط فوق الكلمة): وَلَهُۥ يَسۡجُدُونَ — سورة الأعراف آية ٢٠٦" },
-        251: { type: "recommended", label: "۩ سجدة مستحبة — الرعد ١٥", info: "سجدة مستحبة (الخط فوق الكلمة): وَلِلَّهِ يَسۡجُدُ — سورة الرعد آية ١٥" },
-        272: { type: "recommended", label: "۩ سجدة مستحبة — النحل ٤٩–٥٠", info: "سجدة مستحبة (الخط فوق الكلمة): وَلِلَّهِ يَسۡجُدُ — سورة النحل آية ٤٩–٥٠" },
-        293: { type: "recommended", label: "۩ سجدة مستحبة — الإسراء ١٠٧–١٠٩", info: "سجدة مستحبة (الخط فوق الكلمة): يَخِرُّونَ لِلۡأَذۡقَانِ سُجَّدًا — سورة الإسراء آية ١٠٧–١٠٩" },
-        309: { type: "recommended", label: "۩ سجدة مستحبة — مريم ٥٨", info: "سجدة مستحبة (الخط فوق الكلمة): خَرُّواْ سُجَّدًا — سورة مريم آية ٥٨" },
-        334: { type: "recommended", label: "۩ سجدة مستحبة — الحج ١٨", info: "سجدة مستحبة (الخط فوق الكلمة): يَسۡجُدُ لَهُۥ — سورة الحج آية ١٨" },
-        341: { type: "recommended", label: "۩ سجدة مستحبة — الحج ٧٧", info: "سجدة مستحبة (الخط فوق الكلمة): ٱرۡكَعُواْ وَٱسۡجُدُواْ — سورة الحج آية ٧٧" },
-        365: { type: "recommended", label: "۩ سجدة مستحبة — الفرقان ٦٠", info: "سجدة مستحبة (الخط فوق الكلمة): ٱسۡجُدُواْ لِلرَّحۡمَٰنِ — سورة الفرقان آية ٦٠" },
-        379: { type: "recommended", label: "۩ سجدة مستحبة — النمل ٢٥–٢٦", info: "سجدة مستحبة (الخط فوق الكلمة): أَلَّا يَسۡجُدُواْ لِلَّهِ — سورة النمل آية ٢٥–٢٦" },
-        454: { type: "recommended", label: "۩ سجدة مستحبة — ص ٢٤", info: "سجدة مستحبة (الخط فوق الكلمة): وَخَرَّ رَاكِعًا — سورة ص آية ٢٤" },
-        589: { type: "recommended", label: "۩ سجدة مستحبة — الانشقاق ٢١", info: "سجدة مستحبة (الخط فوق الكلمة): لَا يَسۡجُدُونَ — سورة الانشقاق آية ٢١" }
+        416: { type: "obligatory", label: "۩ سجدة واجبة — السجدة ١٥", info: "موضع السجدة الواجبة (الخط تحت الكلمة): خَرُّواْ سُجَّدًا — سورة السجدة آية ١٥" },
+        480: { type: "obligatory", label: "۩ سجدة واجبة — فصّلت ٣٧–٣٨", info: "موضع السجدة الواجبة (الخط تحت الكلمة): وَٱسۡجُدُواْ لِلَّهِ — سورة فصّلت آية ٣٧–٣٨" },
+        528: { type: "obligatory", label: "۩ سجدة واجبة — النجم ٦٢", info: "موضع السجدة الواجبة (الخط تحت الكلمة): فَٱسۡجُدُواْ لِلَّهِ — سورة النجم آية ٦٢" },
+        597: { type: "obligatory", label: "۩ سجدة واجبة — العلق ١٩", info: "موضع السجدة الواجبة (الخط تحت الكلمة): وَٱسۡجُدۡ — سورة العلق آية ١٩" },
+        176: { type: "recommended", label: "۩ سجدة مستحبة — الأعراف ٢٠٦", info: "سجدة مستحبة (الخط تحت الكلمة): وَلَهُۥ يَسۡجُدُونَ — سورة الأعراف آية ٢٠٦" },
+        251: { type: "recommended", label: "۩ سجدة مستحبة — الرعد ١٥", info: "سجدة مستحبة (الخط تحت الكلمة): وَلِلَّهِ يَسۡجُدُ — سورة الرعد آية ١٥" },
+        272: { type: "recommended", label: "۩ سجدة مستحبة — النحل ٤٩–٥٠", info: "سجدة مستحبة (الخط تحت الكلمة): وَلِلَّهِ يَسۡجُدُ — سورة النحل آية ٤٩–٥٠" },
+        293: { type: "recommended", label: "۩ سجدة مستحبة — الإسراء ١٠٧–١٠٩", info: "سجدة مستحبة (الخط تحت الكلمة): يَخِرُّونَ لِلۡأَذۡقَانِ سُجَّدًا — سورة الإسراء آية ١٠٧–١٠٩" },
+        309: { type: "recommended", label: "۩ سجدة مستحبة — مريم ٥٨", info: "سجدة مستحبة (الخط تحت الكلمة): خَرُّواْ سُجَّدًا — سورة مريم آية ٥٨" },
+        334: { type: "recommended", label: "۩ سجدة مستحبة — الحج ١٨", info: "سجدة مستحبة (الخط تحت الكلمة): يَسۡجُدُ لَهُۥ — سورة الحج آية ١٨" },
+        341: { type: "recommended", label: "۩ سجدة مستحبة — الحج ٧٧", info: "سجدة مستحبة (الخط تحت الكلمة): ٱرۡكَعُواْ وَٱسۡجُدُواْ — سورة الحج آية ٧٧" },
+        365: { type: "recommended", label: "۩ سجدة مستحبة — الفرقان ٦٠", info: "سجدة مستحبة (الخط تحت الكلمة): ٱسۡجُدُواْ لِلرَّحۡمَٰنِ — سورة الفرقان آية ٦٠" },
+        379: { type: "recommended", label: "۩ سجدة مستحبة — النمل ٢٥–٢٦", info: "سجدة مستحبة (الخط تحت الكلمة): أَلَّا يَسۡجُدُواْ لِلَّهِ — سورة النمل آية ٢٥–٢٦" },
+        454: { type: "recommended", label: "۩ سجدة مستحبة — ص ٢٤", info: "سجدة مستحبة (الخط تحت الكلمة): وَخَرَّ رَاكِعًا — سورة ص آية ٢٤" },
+        589: { type: "recommended", label: "۩ سجدة مستحبة — الانشقاق ٢١", info: "سجدة مستحبة (الخط تحت الكلمة): لَا يَسۡجُدُونَ — سورة الانشقاق آية ٢١" }
       };
 
       // Exact [page, centerY%] for all 114 Surah banner strips on 1260x2038 Madani pages
