@@ -8142,22 +8142,23 @@
       }
 
       // 15 Quran Sajdah pages per Shia Jafari classification (4 obligatory + 11 recommended)
+      // Visually verified on files.quran.app width_1260 PNGs (overline sits above the Sajdah phrase + ۩ Mihrab at verse end)
       const SAJDAH_PAGES_SHIA = {
-        416: { type: "obligatory", label: "۩ سجدة واجبة — سورة السجدة ١٥" },
-        480: { type: "obligatory", label: "۩ سجدة واجبة — سورة فصّلت ٣٧" },
-        528: { type: "obligatory", label: "۩ سجدة واجبة — سورة النجم ٦٢" },
-        597: { type: "obligatory", label: "۩ سجدة واجبة — سورة العلق ١٩" },
-        176: { type: "recommended", label: "۩ سجدة مستحبة" },
-        251: { type: "recommended", label: "۩ سجدة مستحبة" },
-        272: { type: "recommended", label: "۩ سجدة مستحبة" },
-        293: { type: "recommended", label: "۩ سجدة مستحبة" },
-        309: { type: "recommended", label: "۩ سجدة مستحبة" },
-        334: { type: "recommended", label: "۩ سجدة مستحبة" },
-        341: { type: "recommended", label: "۩ سجدة مستحبة" },
-        365: { type: "recommended", label: "۩ سجدة مستحبة" },
-        379: { type: "recommended", label: "۩ سجدة مستحبة" },
-        454: { type: "recommended", label: "۩ سجدة مستحبة" },
-        589: { type: "recommended", label: "۩ سجدة مستحبة" }
+        416: { type: "obligatory", label: "۩ سجدة واجبة — السجدة ١٥", info: "موضع السجدة الواجبة (الخط فوق الكلمة): خَرُّواْ سُجَّدًا — سورة السجدة آية ١٥" },
+        480: { type: "obligatory", label: "۩ سجدة واجبة — فصّلت ٣٧–٣٨", info: "موضع السجدة الواجبة (الخط فوق الكلمة): وَٱسۡجُدُواْ لِلَّهِ — سورة فصّلت آية ٣٧–٣٨" },
+        528: { type: "obligatory", label: "۩ سجدة واجبة — النجم ٦٢", info: "موضع السجدة الواجبة (الخط فوق الكلمة): فَٱسۡجُدُواْ لِلَّهِ — سورة النجم آية ٦٢" },
+        597: { type: "obligatory", label: "۩ سجدة واجبة — العلق ١٩", info: "موضع السجدة الواجبة (الخط فوق الكلمة): وَٱسۡجُدۡ — سورة العلق آية ١٩" },
+        176: { type: "recommended", label: "۩ سجدة مستحبة — الأعراف ٢٠٦", info: "سجدة مستحبة (الخط فوق الكلمة): وَلَهُۥ يَسۡجُدُونَ — سورة الأعراف آية ٢٠٦" },
+        251: { type: "recommended", label: "۩ سجدة مستحبة — الرعد ١٥", info: "سجدة مستحبة (الخط فوق الكلمة): وَلِلَّهِ يَسۡجُدُ — سورة الرعد آية ١٥" },
+        272: { type: "recommended", label: "۩ سجدة مستحبة — النحل ٤٩–٥٠", info: "سجدة مستحبة (الخط فوق الكلمة): وَلِلَّهِ يَسۡجُدُ — سورة النحل آية ٤٩–٥٠" },
+        293: { type: "recommended", label: "۩ سجدة مستحبة — الإسراء ١٠٧–١٠٩", info: "سجدة مستحبة (الخط فوق الكلمة): يَخِرُّونَ لِلۡأَذۡقَانِ سُجَّدًا — سورة الإسراء آية ١٠٧–١٠٩" },
+        309: { type: "recommended", label: "۩ سجدة مستحبة — مريم ٥٨", info: "سجدة مستحبة (الخط فوق الكلمة): خَرُّواْ سُجَّدًا — سورة مريم آية ٥٨" },
+        334: { type: "recommended", label: "۩ سجدة مستحبة — الحج ١٨", info: "سجدة مستحبة (الخط فوق الكلمة): يَسۡجُدُ لَهُۥ — سورة الحج آية ١٨" },
+        341: { type: "recommended", label: "۩ سجدة مستحبة — الحج ٧٧", info: "سجدة مستحبة (الخط فوق الكلمة): ٱرۡكَعُواْ وَٱسۡجُدُواْ — سورة الحج آية ٧٧" },
+        365: { type: "recommended", label: "۩ سجدة مستحبة — الفرقان ٦٠", info: "سجدة مستحبة (الخط فوق الكلمة): ٱسۡجُدُواْ لِلرَّحۡمَٰنِ — سورة الفرقان آية ٦٠" },
+        379: { type: "recommended", label: "۩ سجدة مستحبة — النمل ٢٥–٢٦", info: "سجدة مستحبة (الخط فوق الكلمة): أَلَّا يَسۡجُدُواْ لِلَّهِ — سورة النمل آية ٢٥–٢٦" },
+        454: { type: "recommended", label: "۩ سجدة مستحبة — ص ٢٤", info: "سجدة مستحبة (الخط فوق الكلمة): وَخَرَّ رَاكِعًا — سورة ص آية ٢٤" },
+        589: { type: "recommended", label: "۩ سجدة مستحبة — الانشقاق ٢١", info: "سجدة مستحبة (الخط فوق الكلمة): لَا يَسۡجُدُونَ — سورة الانشقاق آية ٢١" }
       };
 
       // Exact [page, centerY%] for all 114 Surah banner strips on 1260x2038 Madani pages
@@ -8219,10 +8220,58 @@
       let mushafSearchIndex = null;
       let mushafSearchLoading = false;
 
+      const mushafDecodedCache = new Map();
+      let mushafReqToken = 0;
+      let mushafSpinnerTimer = null;
+
+      function fetchDecodedMushafPage(pNum) {
+        const existing = mushafDecodedCache.get(pNum);
+        if (existing) {
+          // Refresh LRU order
+          mushafDecodedCache.delete(pNum);
+          mushafDecodedCache.set(pNum, existing);
+          return existing.promise;
+        }
+        const promise = new Promise((resolve, reject) => {
+          const primaryUrl = mushafPageUrlPrimary(pNum);
+          const fallbackUrl = mushafPageUrlFallback(pNum);
+          const tryLoad = (url, usedFallback) => {
+            const im = new Image();
+            im.decoding = "async";
+            im.src = url;
+            const done = () => resolve({ url, usedFallback, img: im });
+            const fail = () => {
+              if (!usedFallback) tryLoad(fallbackUrl, true);
+              else reject(new Error("Page load failed"));
+            };
+            if (im.decode) {
+              im.decode().then(done).catch(() => {
+                if (im.complete && im.naturalWidth > 0) done();
+                else {
+                  im.onload = done;
+                  im.onerror = fail;
+                }
+              });
+            } else {
+              im.onload = done;
+              im.onerror = fail;
+            }
+          };
+          tryLoad(primaryUrl, false);
+        });
+        const entry = { promise, ready: false, result: null };
+        promise.then(res => { entry.ready = true; entry.result = res; }).catch(() => { mushafDecodedCache.delete(pNum); });
+        mushafDecodedCache.set(pNum, entry);
+        if (mushafDecodedCache.size > 24) {
+          const oldest = mushafDecodedCache.keys().next().value;
+          mushafDecodedCache.delete(oldest);
+        }
+        return promise;
+      }
+
       function preloadMushafPage(pNum) {
         if (pNum < 1 || pNum > 604) return;
-        const img = new Image();
-        img.src = mushafPageUrlPrimary(pNum);
+        fetchDecodedMushafPage(pNum).catch(() => {});
       }
 
       function normalizeArabicSearch(s) {
@@ -8388,9 +8437,14 @@
           const sj = SAJDAH_PAGES_SHIA[p];
           if (sj) {
             sb.textContent = sj.label;
+            sb.title = sj.info;
+            sb.style.pointerEvents = "auto";
+            sb.style.cursor = "pointer";
+            sb.onclick = (ev) => { ev.stopPropagation(); showMushafToast(sj.info, 4200); };
             sb.className = sj.type === "obligatory" ? "sajdah-obligatory" : "sajdah-recommended";
           } else {
             sb.textContent = "";
+            sb.onclick = null;
             sb.className = "hidden";
           }
         }
@@ -8400,42 +8454,53 @@
         const loading = document.getElementById("mushaf-loading");
         const errBox = document.getElementById("mushaf-error");
         errBox.classList.add("hidden");
-        loading.classList.remove("hidden");
 
-        let usedFallback = false;
-        renderMushafBannerOverlays(p, false);
-        img.onload = () => {
+        const token = ++mushafReqToken;
+        clearTimeout(mushafSpinnerTimer);
+        const cachedEntry = mushafDecodedCache.get(p);
+
+        const applyResult = (res) => {
+          if (token !== mushafReqToken) return;
+          clearTimeout(mushafSpinnerTimer);
           loading.classList.add("hidden");
-          renderMushafBannerOverlays(p, usedFallback);
-          if (frame) { frame.style.opacity = "1"; frame.style.transform = "translateX(0px)"; }
-        };
-        img.onerror = () => {
-          if (!usedFallback) {
-            usedFallback = true;
-            renderMushafBannerOverlays(p, true);
-            img.src = mushafPageUrlFallback(p);
+          errBox.classList.add("hidden");
+          if (slideDir && frame) {
+            frame.classList.add("dragging");
+            frame.style.opacity = "1";
+            frame.style.transform = `translateX(${slideDir > 0 ? "-22px" : "22px"})`;
+            if (img.getAttribute("src") !== res.url) img.src = res.url;
+            renderMushafBannerOverlays(p, res.usedFallback);
+            // Force reflow then smoothly glide into place with zero opacity dip
+            void frame.offsetWidth;
+            frame.classList.remove("dragging");
+            frame.style.transform = "translateX(0px)";
           } else {
-            loading.classList.add("hidden");
-            errBox.classList.remove("hidden");
+            if (img.getAttribute("src") !== res.url) img.src = res.url;
+            renderMushafBannerOverlays(p, res.usedFallback);
+            if (frame) { frame.style.opacity = "1"; frame.style.transform = "translateX(0px)"; }
           }
         };
 
-        if (slideDir && frame) {
-          frame.classList.add("dragging");
-          frame.style.opacity = "0.25";
-          frame.style.transform = `translateX(${slideDir > 0 ? "-34px" : "34px"})`;
-          requestAnimationFrame(() => {
-            frame.classList.remove("dragging");
-            img.src = mushafPageUrlPrimary(p);
-          });
+        if (cachedEntry && cachedEntry.ready && cachedEntry.result) {
+          applyResult(cachedEntry.result);
         } else {
-          img.src = mushafPageUrlPrimary(p);
+          // Keep current page visible cleanly; only show spinner if network takes >220ms
+          mushafSpinnerTimer = setTimeout(() => {
+            if (token === mushafReqToken) loading.classList.remove("hidden");
+          }, 220);
+          fetchDecodedMushafPage(p).then(applyResult).catch(() => {
+            if (token !== mushafReqToken) return;
+            clearTimeout(mushafSpinnerTimer);
+            loading.classList.add("hidden");
+            errBox.classList.remove("hidden");
+          });
         }
 
         updateMushafRibbonVisual(null, false);
         preloadMushafPage(p + 1);
         preloadMushafPage(p + 2);
         preloadMushafPage(p - 1);
+        preloadMushafPage(p - 2);
 
         // Notify Juz / Hizb start (matching id1164088669)
         if (p === 604) {
@@ -8522,7 +8587,7 @@
         let startX = 0, startY = 0, dx = 0, active = false, moved = false;
 
         stage.addEventListener("pointerdown", (e) => {
-          if (e.target.closest("button")) return;
+          if (e.target.closest("button, #mushaf-sajdah-badge")) return;
           active = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
           frame.classList.add("dragging");
           try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -8535,7 +8600,6 @@
             moved = true;
             const damped = Math.max(-140, Math.min(140, dx * 0.65));
             frame.style.transform = `translateX(${damped}px)`;
-            frame.style.opacity = String(Math.max(0.55, 1 - Math.abs(damped) / 280));
           }
         });
         const endSwipe = (e) => {
