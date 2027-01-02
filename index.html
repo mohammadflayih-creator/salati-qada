@@ -2972,6 +2972,32 @@
     </div>
   </div>
 
+  <!-- Smart QR Install Guide Modal (triggered automatically via ?install=1) -->
+  <div id="install-guide-modal" class="hidden fixed inset-0 z-[105] modal-backdrop items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="install-guide-title">
+    <div class="w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-[var(--gold-border)] bg-[var(--card)] fade-in">
+      <!-- Royal Emerald & Gold Header -->
+      <div class="relative px-5 pt-6 pb-5 text-center" style="background: linear-gradient(155deg, #0b5d44 0%, #073e2d 100%);">
+        <button type="button" id="btn-install-guide-x" class="btn-press absolute top-3 left-3 p-1.5 rounded-full bg-white/15 text-white hover:bg-white/25" aria-label="إغلاق">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <img src="./icons/apple-touch-icon.png" alt="أيقونة salati||صلاتي" class="w-16 h-16 mx-auto rounded-2xl shadow-lg border-2 border-[#f5c542]/80 object-cover" />
+        <h3 id="install-guide-title" class="mt-3 text-base font-extrabold text-white">تثبيت تطبيق <span dir="ltr" class="text-[#ffe388]">salati||صلاتي</span></h3>
+        <p class="mt-1 text-[11px] text-[#d5efe5]">أضفه إلى شاشة هاتفك الرئيسية مجاناً وافتحه بلمسة واحدة</p>
+      </div>
+
+      <!-- Dynamic Device-Specific Body -->
+      <div id="install-guide-body" class="p-4 space-y-3 text-xs text-[var(--foreground)]"></div>
+
+      <!-- Footer -->
+      <div class="px-4 pb-4 pt-1 flex flex-col gap-2">
+        <button type="button" id="btn-install-guide-continue" class="btn-press w-full py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] hover:border-[var(--primary)]">
+          متابعة إلى التطبيق
+        </button>
+        <p class="text-center text-[10px] text-[var(--muted-foreground)]">powered by دار الفواطم للقرآن الكريم</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Firebase SDK v10 (compat) for Cloud Accounts & Firestore Sync -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -7293,27 +7319,207 @@
       });
       document.getElementById("btn-today-verse-modal").addEventListener("click", () => openDailyModal(true));
 
-      // PWA Install Prompt
+      // PWA Install Prompt & Smart QR Install Guide (?install=1)
       let deferredInstallPrompt = null;
       const btnInstallHeader = document.getElementById("btn-install-pwa");
       const btnInstallSupport = document.getElementById("btn-install-pwa-support");
+
+      function isRunningStandalone() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      }
+
+      function detectInstallEnv() {
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        const isAndroid = /Android/i.test(ua);
+        const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Telegram|Twitter|MicroMessenger|Snapchat|TikTok|BytedanceWebview|Line\//i.test(ua);
+        const isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+        return { isIOS, isAndroid, isInApp, isSafari, standalone: isRunningStandalone() };
+      }
+
+      function wantsInstallGuide() {
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          return sp.get("install") === "1" && !isRunningStandalone();
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getCleanAppUrl() {
+        return `${window.location.origin}${window.location.pathname}`;
+      }
+
+      function renderInstallGuideBody() {
+        const body = document.getElementById("install-guide-body");
+        if (!body) return;
+        const env = detectInstallEnv();
+
+        if (env.standalone) {
+          body.innerHTML = `
+            <div class="rounded-2xl p-4 text-center soft-primary border border-[var(--primary)]/30 space-y-1.5">
+              <div class="text-2xl">✅</div>
+              <div class="font-extrabold text-[var(--primary)] text-sm">التطبيق مثبّت على جهازك بالفعل!</div>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">يمكنك البدء مباشرةً بمتابعة صلواتك القضاء، القرآن الكريم، ومواقيت الصلاة.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (env.isInApp) {
+          body.innerHTML = `
+            <div class="rounded-2xl p-3.5 border border-[var(--gold-border)] soft-gold space-y-2">
+              <div class="font-extrabold text-[var(--foreground)] text-xs flex items-center gap-1.5">
+                <span>⚠️</span><span>أنت تفتح الرابط من داخل تطبيق مراسلة</span>
+              </div>
+              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+                للتثبيت الصحيح على الشاشة الرئيسية:
+                اضغط على قائمة <strong class="text-[var(--foreground)]">(⋮ أو ⋯)</strong> في أعلى الشاشة واختر
+                <strong class="text-[var(--foreground)]">«فتح في المتصفح»</strong> (${env.isIOS ? "Safari" : "Chrome"}).
+              </p>
+            </div>
+            <button type="button" id="btn-install-copy-url" class="btn-press w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span>📋</span><span>نسخ رابط التطبيق لفتحه بالمتصفح</span>
+            </button>
+          `;
+          const copyBtn = document.getElementById("btn-install-copy-url");
+          if (copyBtn) copyBtn.addEventListener("click", copyAppUrlForInstall);
+          return;
+        }
+
+        if (deferredInstallPrompt) {
+          body.innerHTML = `
+            <div class="rounded-2xl p-3 bg-[var(--content)] border border-[var(--border)] text-[11px] text-[var(--muted-foreground)] leading-relaxed text-center">
+              اضغط الزر بالأسفل ليظهر تطبيق <strong class="text-[var(--foreground)]" dir="ltr">salati||صلاتي</strong> مباشرةً بين تطبيقات جهازك ويعمل حتى بدون إنترنت.
+            </div>
+            <button type="button" id="btn-install-guide-action" class="btn-press w-full py-3 rounded-2xl text-sm font-extrabold shadow-lg flex items-center justify-center gap-2 text-[#072a1f]" style="background: linear-gradient(135deg, #f7d560 0%, #e0ab20 100%);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تثبيت التطبيق الآن</span>
+            </button>
+          `;
+          const act = document.getElementById("btn-install-guide-action");
+          if (act) act.addEventListener("click", triggerPwaInstall);
+          return;
+        }
+
+        if (env.isIOS) {
+          body.innerHTML = `
+            <div class="text-center text-[11px] text-[var(--muted-foreground)] font-semibold">
+              التثبيت على <strong class="text-[var(--foreground)]">آيفون / آيباد (Safari)</strong> بخطوتين فقط:
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+                <div class="w-9 h-9 rounded-xl soft-primary text-[var(--primary)] flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </div>
+                <div class="leading-relaxed">
+                  <div class="font-extrabold text-[var(--foreground)]">1. اضغط زر المشاركة</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">الموجود أسفل شاشة Safari</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+                <div class="w-9 h-9 rounded-xl soft-gold text-[#8a6500] flex items-center justify-center shrink-0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </div>
+                <div class="leading-relaxed">
+                  <div class="font-extrabold text-[var(--foreground)]">2. اختر «إضافة إلى الشاشة الرئيسية»</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">ثم اضغط «إضافة» بالأعلى</div>
+                </div>
+              </div>
+            </div>
+            ${!env.isSafari ? `<p class="text-[10.5px] text-[#9b6a00] text-center font-semibold">ملاحظة: يفضّل فتح الرابط عبر متصفح Safari على آيفون.</p>` : ""}
+          `;
+          return;
+        }
+
+        body.innerHTML = `
+          <div class="text-center text-[11px] text-[var(--muted-foreground)] font-semibold">
+            لتثبيت التطبيق على <strong class="text-[var(--foreground)]">أندرويد (Chrome)</strong> أو الكمبيوتر:
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="w-9 h-9 rounded-xl soft-primary text-[var(--primary)] font-extrabold flex items-center justify-center shrink-0 text-lg">⋮</div>
+              <div class="leading-relaxed">
+                <div class="font-extrabold text-[var(--foreground)]">1. افتح قائمة المتصفح</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">النقاط الثلاث في زاوية Chrome</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-[var(--content)] border border-[var(--border)]">
+              <div class="w-9 h-9 rounded-xl soft-gold text-[#8a6500] flex items-center justify-center shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <div class="leading-relaxed">
+                <div class="font-extrabold text-[var(--foreground)]">2. اختر «تثبيت التطبيق»</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">أو «إضافة إلى الشاشة الرئيسية»</div>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="btn-install-copy-url" class="btn-press w-full py-2 rounded-xl card-surface text-[11px] font-bold text-[var(--primary)]">
+            نسخ رابط التطبيق
+          </button>
+        `;
+        const copyBtn = document.getElementById("btn-install-copy-url");
+        if (copyBtn) copyBtn.addEventListener("click", copyAppUrlForInstall);
+      }
+
+      function copyAppUrlForInstall() {
+        const url = getCleanAppUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            showToast("تم نسخ الرابط! الصقه في Chrome أو Safari ✓");
+          }).catch(() => {
+            prompt("انسخ رابط التطبيق:", url);
+          });
+        } else {
+          prompt("انسخ رابط التطبيق:", url);
+        }
+      }
+
+      function openInstallGuideModal() {
+        renderInstallGuideBody();
+        const m = document.getElementById("install-guide-modal");
+        if (!m) return;
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+
+      function closeInstallGuideModal() {
+        const m = document.getElementById("install-guide-modal");
+        if (m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          if (sp.has("install")) {
+            sp.delete("install");
+            const qs = sp.toString();
+            window.history.replaceState({}, "", `${window.location.pathname}${qs ? "?" + qs : ""}${window.location.hash || ""}`);
+          }
+        } catch (e) {}
+      }
+
+      const btnIgX = document.getElementById("btn-install-guide-x");
+      const btnIgContinue = document.getElementById("btn-install-guide-continue");
+      if (btnIgX) btnIgX.addEventListener("click", closeInstallGuideModal);
+      if (btnIgContinue) btnIgContinue.addEventListener("click", closeInstallGuideModal);
 
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
         if (btnInstallHeader) { btnInstallHeader.classList.remove("hidden"); btnInstallHeader.classList.add("flex"); }
         if (btnInstallSupport) { btnInstallSupport.classList.remove("hidden"); }
+        const igModal = document.getElementById("install-guide-modal");
+        if (igModal && !igModal.classList.contains("hidden")) renderInstallGuideBody();
       });
 
       async function triggerPwaInstall() {
         if (!deferredInstallPrompt) {
-          openSupportModal();
+          openInstallGuideModal();
           return;
         }
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === "accepted") {
           showToast("شكراً لتثبيت تطبيق salati||صلاتي!");
+          closeInstallGuideModal();
         }
         deferredInstallPrompt = null;
         if (btnInstallHeader) { btnInstallHeader.classList.add("hidden"); btnInstallHeader.classList.remove("flex"); }
@@ -7327,6 +7533,7 @@
         deferredInstallPrompt = null;
         if (btnInstallHeader) { btnInstallHeader.classList.add("hidden"); btnInstallHeader.classList.remove("flex"); }
         if (btnInstallSupport) { btnInstallSupport.classList.add("hidden"); }
+        closeInstallGuideModal();
       });
 
       // Register Service Worker for offline PWA support
@@ -7348,6 +7555,7 @@
           closeModal("alarm-modal");
           closeModal("support-modal");
           closeModal("auth-modal");
+          closeInstallGuideModal();
         }
       });
 
@@ -7362,7 +7570,7 @@
         if (activeTab === "log") renderLog();
       });
 
-      // Splash Screen + Automatic Rotating Verse / Hadith Popup on Open
+      // Splash Screen + Automatic Rotating Verse / Hadith Popup (or Smart QR Install Guide on ?install=1)
       let splashDismissed = false;
       function dismissSplash() {
         if (splashDismissed) return;
@@ -7372,7 +7580,10 @@
           splash.classList.add("splash-hide");
           setTimeout(() => { splash.style.display = "none"; }, 550);
         }
-        setTimeout(() => openDailyModal(true), 360);
+        setTimeout(() => {
+          if (wantsInstallGuide()) openInstallGuideModal();
+          else openDailyModal(true);
+        }, 360);
       }
 
       const splashEl = document.getElementById("splash-screen");
@@ -7382,11 +7593,14 @@
       }
 
       // Allow tapping modal backdrop to close cleanly on mobile
-      ["daily-modal", "alarm-modal", "support-modal", "auth-modal", "restore-modal", "edit-modal", "confirm-modal", "campaign-modal", "campaign-share-modal"].forEach(id => {
+      ["daily-modal", "alarm-modal", "support-modal", "auth-modal", "restore-modal", "edit-modal", "confirm-modal", "campaign-modal", "campaign-share-modal", "install-guide-modal"].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
           el.addEventListener("click", (ev) => {
-            if (ev.target === el) closeModal(id);
+            if (ev.target === el) {
+              if (id === "install-guide-modal") closeInstallGuideModal();
+              else closeModal(id);
+            }
           });
         }
       });
