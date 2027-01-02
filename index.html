@@ -690,15 +690,15 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background-color: #fbf5e6;
-      color: #11221b;
+      background-color: #fbf4e1;
+      color: #181410;
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
     }
     #mushaf-fullscreen.mushaf-night {
-      background-color: #000000;
-      color: #f5edd8;
+      background-color: #090a0b;
+      color: #f3ead4;
     }
 
     .mushaf-paper {
@@ -706,13 +706,14 @@
       width: 100%;
       height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #fcf6e8;
-      padding: max(2px, env(safe-area-inset-top)) max(2px, env(safe-area-inset-right)) max(2px, env(safe-area-inset-bottom)) max(2px, env(safe-area-inset-left));
+      background: radial-gradient(circle at center, #fdf8ea 0%, #f7eed6 100%);
+      padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
     }
     #mushaf-fullscreen.mushaf-night .mushaf-paper {
-      background-color: #000000;
+      background: #090a0b;
     }
 
     .mushaf-stage {
@@ -720,30 +721,94 @@
       width: 100%;
       height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       touch-action: pan-y;
     }
 
-    .mushaf-page-img {
-      width: 100%;
-      height: 100%;
+    #mushaf-page-frame {
+      position: relative;
+      aspect-ratio: 1260 / 2038;
+      width: min(100%, calc((100dvh - 58px) * 1260 / 2038));
       max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      object-position: center center;
-      display: block;
-      pointer-events: none;
-      filter: sepia(0.08) contrast(1.03);
+      max-height: calc(100% - 48px);
+      container-type: inline-size;
       will-change: transform, opacity;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     }
-    .mushaf-page-img.dragging {
+    #mushaf-page-frame.dragging {
       transition: none;
     }
+
+    .mushaf-page-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      filter: contrast(1.12);
+      image-rendering: -webkit-optimize-contrast;
+    }
     #mushaf-fullscreen.mushaf-night .mushaf-page-img {
-      filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(1.08);
+      filter: invert(0.93) sepia(0.08) contrast(1.12);
+    }
+
+    #mushaf-banner-overlays {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .mushaf-banner-badge {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 7.4cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.05;
+      color: #1a1510;
+      font-family: 'Amiri', 'Tajawal', serif;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-banner-badge {
+      color: #efe5ce;
+    }
+    .mushaf-banner-badge .mb-lbl {
+      font-size: 1.65cqw;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .mushaf-banner-badge .mb-num {
+      font-size: 2.35cqw;
+      font-weight: 700;
+      margin-top: 0.15cqw;
+    }
+
+    .mushaf-margin-strip {
+      width: min(100%, calc((100dvh - 58px) * 1260 / 2038));
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 10px;
+      font-family: 'Amiri', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5c4928;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+    .mushaf-margin-bottom {
+      justify-content: center;
+      font-size: 14px;
+      padding-top: 2px;
+      padding-bottom: 1px;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-margin-strip {
+      color: #c5b48e;
     }
 
     /* Screen brightness dimmer overlay (matching id1164088669) */
@@ -2519,15 +2584,26 @@
   <div id="mushaf-fullscreen" class="hidden" role="dialog" aria-modal="true" aria-label="المصحف الشريف">
     <div class="mushaf-paper">
       <div id="mushaf-stage" class="mushaf-stage">
-        <div id="mushaf-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-bold text-[#046e50] pointer-events-none">
+        <div id="mushaf-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-bold text-[#046e50] pointer-events-none z-10">
           <span class="w-7 h-7 rounded-full border-2 border-[#d49416] border-t-transparent animate-spin"></span>
           <span>جاري فتح صفحة المصحف...</span>
         </div>
-        <div id="mushaf-error" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-6 text-center text-xs font-semibold text-[#b91c1c]">
+        <div id="mushaf-error" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-6 text-center text-xs font-semibold text-[#b91c1c] z-10">
           <div>تعذّر تحميل صفحة المصحف — تحقق من اتصال الإنترنت وحاول مجدداً.</div>
           <button type="button" id="btn-mushaf-retry" class="btn-press px-4 py-2 rounded-xl bg-[#046e50] text-white font-bold">إعادة المحاولة</button>
         </div>
-        <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من القرآن الكريم" draggable="false" />
+        <div id="mushaf-margin-top" class="mushaf-margin-strip" style="justify-content: center; gap: 10px;">
+          <span id="mushaf-margin-juz"></span>
+          <span>•</span>
+          <span id="mushaf-margin-surah"></span>
+        </div>
+        <div id="mushaf-page-frame">
+          <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من القرآن الكريم" draggable="false" />
+          <div id="mushaf-banner-overlays" aria-hidden="true"></div>
+        </div>
+        <div id="mushaf-margin-bottom" class="mushaf-margin-strip mushaf-margin-bottom">
+          <span id="mushaf-margin-page"></span>
+        </div>
       </div>
     </div>
 
@@ -7941,12 +8017,43 @@
         return qp;
       }
 
-      // Authentic high-res printed paper Mushaf pages (matching id1164088669, CORS *, Zero Ads)
+      // Razor-sharp 1260x2038 authentic Madani Mushaf pages (transparent jet-black ink on warm ivory paper, Zero Ads)
       function mushafPageUrlPrimary(pageNum) {
-        return `https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/hafs/${pageNum}.png`;
+        return `https://files.quran.app/hafs/madani/width_1260/page${String(pageNum).padStart(3, "0")}.png`;
       }
       function mushafPageUrlFallback(pageNum) {
-        return `https://files.quran.app/hafs/madani/width_1024/page${String(pageNum).padStart(3, "0")}.png`;
+        return `https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/hafs/${pageNum}.png`;
+      }
+
+      // Exact [page, centerY%] for all 114 Surah banner strips on 1260x2038 Madani pages
+      // Constant medallion X centers: right ("ترتيبها") = 76.39%, left ("آياتها") = 23.13%
+      const MUSHAF_BANNERS_114 = [[1,3.85],[2,3.85],[50,3.9],[76,95.66],[106,37.22],[128,4.15],[151,4.15],[177,4.2],[187,3.85],[207,95.61],[221,44.04],[235,57.09],[249,3.85],[255,17.84],[262,4.15],[267,43.2],[282,3.85],[293,63.47],[305,3.85],[312,30.2],[322,4.2],[331,95.51],[341,95.85],[349,95.76],[359,69.31],[366,95.51],[376,95.56],[385,49.58],[396,49.88],[404,63.47],[411,3.85],[414,95.61],[417,95.66],[428,4.2],[434,50.07],[440,23.38],[445,95.41],[452,95.76],[458,23.58],[467,16.85],[477,3.85],[483,3.85],[489,30.64],[496,3.85],[498,95.26],[502,43.06],[506,95.02],[511,3.85],[515,43.65],[518,3.85],[520,75.74],[523,49.78],[525,96.1],[528,56.65],[531,30.2],[534,43.3],[537,69.46],[542,3.85],[545,43.11],[548,95.71],[551,43.35],[553,3.85],[554,43.2],[555,95.46],[557,95.9],[560,4.05],[562,3.85],[564,36.78],[566,57.09],[568,56.4],[570,30.2],[572,3.85],[574,3.85],[575,49.73],[577,36.53],[578,56.5],[580,43.35],[582,3.95],[583,49.73],[584,95.36],[586,4.29],[586,95.66],[587,68.47],[589,10.67],[590,3.85],[590,95.22],[591,48.9],[592,17.05],[593,3.9],[594,23.77],[594,95.56],[595,55.42],[596,23.77],[596,69.46],[597,4.15],[597,43.3],[598,3.85],[598,36.48],[599,16.9],[599,62.59],[600,10.67],[600,62.88],[601,3.85],[601,29.96],[601,69.11],[602,4.29],[602,36.92],[602,76.08],[603,3.9],[603,36.53],[603,69.16],[604,3.85],[604,29.96],[604,62.59]];
+
+      function toArabicIndic(n) {
+        return String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+      }
+
+      function renderMushafBannerOverlays(pageNum, hide) {
+        const wrap = document.getElementById("mushaf-banner-overlays");
+        if (!wrap) return;
+        if (hide) { wrap.innerHTML = ""; return; }
+        const hits = [];
+        for (let i = 0; i < MUSHAF_BANNERS_114.length; i++) {
+          if (MUSHAF_BANNERS_114[i][0] === pageNum) {
+            const s = QURAN_SURAHS[i];
+            if (s) hits.push({ sNum: s[0], ayahs: s[3], cy: MUSHAF_BANNERS_114[i][1] });
+          }
+        }
+        wrap.innerHTML = hits.map(h => `
+          <div class="mushaf-banner-badge" style="left: 76.39%; top: ${h.cy}%;">
+            <span class="mb-lbl">ترتيبها</span>
+            <span class="mb-num">${toArabicIndic(h.sNum)}</span>
+          </div>
+          <div class="mushaf-banner-badge" style="left: 23.13%; top: ${h.cy}%;">
+            <span class="mb-lbl">آياتها</span>
+            <span class="mb-num">${toArabicIndic(h.ayahs)}</span>
+          </div>
+        `).join("");
       }
 
       function getJuzForPage(pageNum) {
@@ -8134,7 +8241,14 @@
         document.getElementById("mushaf-top-info").textContent = String(p);
         document.getElementById("mushaf-side-icon").textContent = (p % 2 === 1) ? "يمين" : "شمال";
         document.getElementById("mushaf-top-juz").textContent = `ج ${juz} • ح ${hizb}`;
+        const mj = document.getElementById("mushaf-margin-juz");
+        const ms = document.getElementById("mushaf-margin-surah");
+        const mp = document.getElementById("mushaf-margin-page");
+        if (mj) mj.textContent = JUZ_NAMES_AR[juz] || `الجزء ${juz}`;
+        if (ms) ms.textContent = surah[1];
+        if (mp) mp.textContent = toArabicIndic(p);
 
+        const frame = document.getElementById("mushaf-page-frame");
         const img = document.getElementById("mushaf-page-img");
         const loading = document.getElementById("mushaf-loading");
         const errBox = document.getElementById("mushaf-error");
@@ -8142,14 +8256,16 @@
         loading.classList.remove("hidden");
 
         let usedFallback = false;
+        renderMushafBannerOverlays(p, false);
         img.onload = () => {
           loading.classList.add("hidden");
-          img.style.opacity = "1";
-          img.style.transform = "translateX(0px)";
+          renderMushafBannerOverlays(p, usedFallback);
+          if (frame) { frame.style.opacity = "1"; frame.style.transform = "translateX(0px)"; }
         };
         img.onerror = () => {
           if (!usedFallback) {
             usedFallback = true;
+            renderMushafBannerOverlays(p, true);
             img.src = mushafPageUrlFallback(p);
           } else {
             loading.classList.add("hidden");
@@ -8157,12 +8273,12 @@
           }
         };
 
-        if (slideDir) {
-          img.classList.add("dragging");
-          img.style.opacity = "0.25";
-          img.style.transform = `translateX(${slideDir > 0 ? "-34px" : "34px"})`;
+        if (slideDir && frame) {
+          frame.classList.add("dragging");
+          frame.style.opacity = "0.25";
+          frame.style.transform = `translateX(${slideDir > 0 ? "-34px" : "34px"})`;
           requestAnimationFrame(() => {
-            img.classList.remove("dragging");
+            frame.classList.remove("dragging");
             img.src = mushafPageUrlPrimary(p);
           });
         } else {
@@ -8255,13 +8371,13 @@
       // ---- SIDE-SWIPE RTL BOOK TURNING + CENTER TAP TO TOGGLE CHROME ----
       (function setupMushafSwipe() {
         const stage = document.getElementById("mushaf-stage");
-        const img = document.getElementById("mushaf-page-img");
+        const frame = document.getElementById("mushaf-page-frame");
         let startX = 0, startY = 0, dx = 0, active = false, moved = false;
 
         stage.addEventListener("pointerdown", (e) => {
           if (e.target.closest("button")) return;
           active = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
-          img.classList.add("dragging");
+          frame.classList.add("dragging");
           try { stage.setPointerCapture(e.pointerId); } catch (err) {}
         });
         stage.addEventListener("pointermove", (e) => {
@@ -8271,16 +8387,16 @@
           if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
             moved = true;
             const damped = Math.max(-140, Math.min(140, dx * 0.65));
-            img.style.transform = `translateX(${damped}px)`;
-            img.style.opacity = String(Math.max(0.55, 1 - Math.abs(damped) / 280));
+            frame.style.transform = `translateX(${damped}px)`;
+            frame.style.opacity = String(Math.max(0.55, 1 - Math.abs(damped) / 280));
           }
         });
         const endSwipe = (e) => {
           if (!active) return;
           active = false;
-          img.classList.remove("dragging");
-          img.style.transform = "translateX(0px)";
-          img.style.opacity = "1";
+          frame.classList.remove("dragging");
+          frame.style.transform = "translateX(0px)";
+          frame.style.opacity = "1";
           if (moved && Math.abs(dx) > 48) {
             if (dx > 0 && mushafCurrentPage < 604) showMushafPage(mushafCurrentPage + 1, 1);
             else if (dx < 0 && mushafCurrentPage > 1) showMushafPage(mushafCurrentPage - 1, -1);
