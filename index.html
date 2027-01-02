@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>salati||صلاتي — متتبع قضاء الصلوات الفائتة</title>
   <meta name="description" content="salati||صلاتي — تطبيق متكامل لتنظيم ومتابعة قضاء الصلوات الفائتة وحملات القضاء الجماعية، صدقة جارية لروح المرحومة الشابة فواطم ميثم صبيح — دار الفواطم للقرآن الكريم." />
   <meta name="theme-color" id="meta-theme-color" content="#046e50" />
@@ -1145,9 +1145,57 @@
       #rm-imsakiyah-print-wrap, #rm-imsakiyah-print-wrap * { visibility: visible !important; }
       #rm-imsakiyah-print-wrap { position: fixed; inset: 0; padding: 14px; background: #fff !important; color: #000 !important; overflow: visible !important; }
     }
+
+    /* Pull-to-Refresh Indicator */
+    #ptr-indicator {
+      position: fixed;
+      top: max(8px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -90px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0b5d44 0%, #073e2d 100%);
+      color: #ffe388;
+      border: 1.5px solid rgba(245, 197, 66, 0.78);
+      box-shadow: 0 12px 28px rgba(6, 62, 44, 0.35);
+      font-size: 12px;
+      font-weight: 800;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(.22,.68,0,1.2), opacity 0.18s ease;
+    }
+    #ptr-indicator.ptr-dragging { transition: none; }
+    #ptr-indicator svg { transition: transform 0.12s linear; }
+    #ptr-indicator.ptr-spinning svg { animation: ptrSpin 0.75s linear infinite; }
+    @keyframes ptrSpin { to { transform: rotate(360deg); } }
+
+    /* Prevent accidental double-tap zoom across the app (keeps scrolling & Mushaf ribbon intact) */
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, label, summary, input, select, textarea, [role="button"], .btn-press, .nav-tab, .rm-subtab-btn, .card-surface, #tasbih-tap-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #tasbih-tap-btn, button {
+      -webkit-user-select: none;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <!-- Pull-to-Refresh Floating Pill -->
+  <div id="ptr-indicator" aria-hidden="true">
+    <svg id="ptr-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/>
+    </svg>
+    <span id="ptr-label">اسحب للأسفل للتحديث</span>
+  </div>
   <!-- In-App Adhan Alert Banner (shown when a prayer alarm triggers) -->
   <div id="adhan-alert-banner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[105] w-[92vw] max-w-md islamic-hero rounded-2xl p-4 shadow-2xl border-2 border-[#f5cf60] flex items-center justify-between gap-3">
     <div class="min-w-0">
@@ -3577,6 +3625,342 @@
           text: "﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾",
           source: "سورة الرعد • الآية 28",
           reflection: "اجعل صلواتك وقفةً يوميةً مع الطمأنينة والسكينة في زحام الحياة."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾",
+          source: "سورة البَقَرَةِ • الآية 152",
+          reflection: "الذكر باب القرب الإلهي؛ كلما ذكرت الله سبحانه زاد قلبك سكينةً وبركةً."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾",
+          source: "سورة البَقَرَةِ • الآية 153",
+          reflection: "الصلاة والصبر جناحا المؤمن في كل شدة وعملٍ صالحٍ مستمر."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ﴾",
+          source: "سورة البَقَرَةِ • الآية 186",
+          reflection: "الدعاء لا يُردّ حين يكون القلب صادقاً؛ فربّك أقرب إليك مما تظن."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَمِنْهُمْ مَنْ يَقُولُ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ﴾",
+          source: "سورة البَقَرَةِ • الآية 201",
+          reflection: "اجمع بين صلاح دنياك وآخرتك بدعاء قرآني جامعٍ بعد كل صلاة."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ﴾",
+          source: "سورة آلِ عِمۡرَانَ • الآية 139",
+          reflection: "لا تضعف ولا تحزن؛ فالثبات على طريق الطاعة يرفعك عند الله درجات."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿الَّذِينَ قَالَ لَهُمُ النَّاسُ إِنَّ النَّاسَ قَدْ جَمَعُوا لَكُمْ فَاخْشَوْهُمْ فَزَادَهُمْ إِيمَانًا وَقَالُوا حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ﴾",
+          source: "سورة آلِ عِمۡرَانَ • الآية 173",
+          reflection: "حين تثقل عليك الأمور، ردّد بيقين: حسبنا الله ونعم الوكيل."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿مَا يَفْعَلُ اللَّهُ بِعَذَابِكُمْ إِنْ شَكَرْتُمْ وَآمَنْتُمْ ۚ وَكَانَ اللَّهُ شَاكِرًا عَلِيمًا﴾",
+          source: "سورة النِّسَاءِ • الآية 147",
+          reflection: "شكر النعم والإيمان يحوّل البلاء إلى مغفرة ورضا وسعة قلب."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا وَادْعُوهُ خَوْفًا وَطَمَعًا ۚ إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِنَ الْمُحْسِنِينَ﴾",
+          source: "سورة الأَعۡرَافِ • الآية 56",
+          reflection: "اربط رجاءك برحمة الله الواسعة؛ فهي قريبة من كل ساعٍ للخير والإحسان."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾",
+          source: "سورة التَّوۡبَةِ • الآية 51",
+          reflection: "كل ما قدّره الله لك خير؛ فاقبل عليه بقلب راضٍ ونفس مطمئنة."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿يَا بَنِيَّ اذْهَبُوا فَتَحَسَّسُوا مِنْ يُوسُفَ وَأَخِيهِ وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ ۖ إِنَّهُ لَا يَيْأَسُ مِنْ رَوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ﴾",
+          source: "سورة يُوسُفَ • الآية 87",
+          reflection: "اليأس ليس من صفة المؤمن؛ فرج الله يأتي في اللحظة التي يختارها بلطفه."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ﴾",
+          source: "سورة إِبۡرَاهِيمَ • الآية 7",
+          reflection: "كلما شكرت الله على توفيقك اليوم، زادك قدرةً وبركةً في وقتك وعملك."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُمْ بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ﴾",
+          source: "سورة النَّحۡلِ • الآية 97",
+          reflection: "العمل الصالح مع الإيمان يثمر حياةً طيبةً وسعادةً حقيقية في القلب."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿أَقِمِ الصَّلَاةَ لِدُلُوكِ الشَّمْسِ إِلَىٰ غَسَقِ اللَّيْلِ وَقُرْآنَ الْفَجْرِ ۖ إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا﴾",
+          source: "سورة الإِسۡرَاءِ • الآية 78",
+          reflection: "حافظ على صلاة الفجر ووقتها؛ فإنها بداية نور اليوم كله."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِذْ أَوَى الْفِتْيَةُ إِلَى الْكَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا﴾",
+          source: "سورة الكَهۡفِ • الآية 10",
+          reflection: "هذا الدعاء القرآني يفتح لك أبواب الرحمة والرشد في كل أمر صعب."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾",
+          source: "سورة طه • الآية 14",
+          reflection: "أصل الصلاة أن يبقى القلب متصلاً بالله في زحام الدنيا."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿قَالَ لَا تَخَافَا ۖ إِنَّنِي مَعَكُمَا أَسْمَعُ وَأَرَىٰ﴾",
+          source: "سورة طه • الآية 46",
+          reflection: "لا تخف من طول الطريق؛ فالله يسمعك ويرى جهدك ويؤيدك بلطفه."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿فَاصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا ۖ وَمِنْ آنَاءِ اللَّيْلِ فَسَبِّحْ وَأَطْرَافَ النَّهَارِ لَعَلَّكَ تَرْضَىٰ﴾",
+          source: "سورة طه • الآية 130",
+          reflection: "اصبر وثابر وسبّح قبل الطلوع والغروب لتسكن روحك وترضى."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَذَا النُّونِ إِذْ ذَهَبَ مُغَاضِبًا فَظَنَّ أَنْ لَنْ نَقْدِرَ عَلَيْهِ فَنَادَىٰ فِي الظُّلُمَاتِ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ﴾",
+          source: "سورة الأَنبِيَاءِ • الآية 87",
+          reflection: "نداء يونس (ع) مفتاح الفرج في كل كربة وضيق."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ﴾",
+          source: "سورة المُؤۡمِنُونَ • الآية 1",
+          reflection: "الفلاح يبدأ حين يكون القلب حاضراً خاشعاً في الصلاة."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِلَّا مَنْ تَابَ وَآمَنَ وَعَمِلَ عَمَلًا صَالِحًا فَأُولَٰئِكَ يُبَدِّلُ اللَّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ ۗ وَكَانَ اللَّهُ غَفُورًا رَحِيمًا﴾",
+          source: "سورة الفُرۡقَانِ • الآية 70",
+          reflection: "التوبة الصادقة تمحو الماضي وتبدّل السيئات حسنات بكرم الله."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ﴾",
+          source: "سورة العَنكَبُوتِ • الآية 45",
+          reflection: "كل صلاة تقيمها بإخلاص تقوّي قلبك وتبعدك عن كل ما يثقله."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ﴾",
+          source: "سورة العَنكَبُوتِ • الآية 69",
+          reflection: "من جاهد نفسه على الطاعة فتح الله له أبواب التوفيق والهداية."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا﴾",
+          source: "سورة الأَحۡزَابِ • الآية 41",
+          reflection: "اجعل لسانك رطباً بذكر الله في كل حين؛ فهو زاد الروح الدائم."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿مَا يَفْتَحِ اللَّهُ لِلنَّاسِ مِنْ رَحْمَةٍ فَلَا مُمْسِكَ لَهَا ۖ وَمَا يُمْسِكْ فَلَا مُرْسِلَ لَهُ مِنْ بَعْدِهِ ۚ وَهُوَ الْعَزِيزُ الْحَكِيمُ﴾",
+          source: "سورة فَاطِرٍ • الآية 2",
+          reflection: "لا يستطيع أحد أن يمنع ما أراد الله فتحه لك من خير ورزق وتوفيق."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ۚ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ﴾",
+          source: "سورة غَافِرٍ • الآية 60",
+          reflection: "وعدٌ إلهيٌّ صريح بالإجابة لكل من دعا بقلب حاضر."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا تَتَنَزَّلُ عَلَيْهِمُ الْمَلَائِكَةُ أَلَّا تَخَافُوا وَلَا تَحْزَنُوا وَأَبْشِرُوا بِالْجَنَّةِ الَّتِي كُنْتُمْ تُوعَدُونَ﴾",
+          source: "سورة فُصِّلَتۡ • الآية 30",
+          reflection: "الاستقامة على الصلاة والعمل الصالح تمنحك الطمأنينة وتبعد عنك الخوف."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَعْفُو عَنِ السَّيِّئَاتِ وَيَعْلَمُ مَا تَفْعَلُونَ﴾",
+          source: "سورة الشُّورَىٰ • الآية 25",
+          reflection: "باب التوبة مفتوح دائماً؛ والله يفرح برجوع العبد إليه."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ تَنْصُرُوا اللَّهَ يَنْصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ﴾",
+          source: "سورة مُحَمَّدٍ • الآية 7",
+          reflection: "انصر دينك بالتزامك وصلاتك، يثبّت الله أقدامك على الحق."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَلَقَدْ خَلَقْنَا الْإِنْسَانَ وَنَعْلَمُ مَا تُوَسْوِسُ بِهِ نَفْسُهُ ۖ وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ﴾",
+          source: "سورة قٓ • الآية 16",
+          reflection: "الله أقرب إليك من نفسك، يعلم جهدك الخفي ومجاهدتك بصمت."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ﴾",
+          source: "سورة النَّجۡمِ • الآية 39",
+          reflection: "كل دقيقة تبذلها في قضاء صلاتك أو قراءة كتاب الله محفوظة لك."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا﴾",
+          source: "سورة الطَّلَاقِ • الآية 3",
+          reflection: "من توكل على الله كفاه همّه وبارك له في وقته ورزقه."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ﴾",
+          source: "سورة المُلۡكِ • الآية 2",
+          reflection: "العبرة ليست بكثرة العمل فقط، بل بإتقانه وإخلاصه لله تعالى."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾",
+          source: "سورة الضُّحَىٰ • الآية 5",
+          reflection: "سيعطيك ربّك من فضله ما يرضي قلبك وينسيك تعب الانتظار."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ﴾",
+          source: "سورة الزَّلۡزَلَةِ • الآية 7",
+          reflection: "لا تستصغر ركعةً أو تسبيحةً أو صدقة؛ فكل ذرّة خير تُرى وتُكافأ."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾",
+          source: "سورة ٱلْفَاتِحَةِ • الآية 5",
+          reflection: "جوهر العلاقة مع الله: عبادةٌ صادقةٌ واستعانةٌ كاملةٌ به في كل أمر."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾",
+          source: "سورة الحِجۡرِ • الآية 9",
+          reflection: "القرآن محفوظٌ بعناية الله، وقراءته حفظٌ للقلب ونورٌ للدرب."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿سَلَامٌ قَوْلًا مِنْ رَبٍّ رَحِيمٍ﴾",
+          source: "سورة يسٓ • الآية 58",
+          reflection: "سلامٌ من ربٍّ رحيمٍ؛ أعظم بشارةٍ ينتظرها المؤمن الصابر."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ﴾",
+          source: "سورة الرَّحۡمَٰن • الآية 60",
+          reflection: "ما تزرعه اليوم من صلاةٍ وقرآنٍ وصدقة يعود إليك إحساناً وبركة."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿وَإِلَىٰ رَبِّكَ فَارْغَبْ﴾",
+          source: "سورة الشَّرۡحِ • الآية 8",
+          reflection: "اجعل رغبتك وتعلّق قلبك بالله وحده، تجد الراحة في كل حال."
+        },
+        {
+          type: "آية كريمة",
+          text: "﴿إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾",
+          source: "سورة العَصۡرِ • الآية 3",
+          reflection: "الوقت رأس مال المؤمن؛ استثمره بالإيمان والعمل الصالح والصبر."
+        },
+        {
+          type: "حديث شريف",
+          text: "«الصَّلَاةُ مِيزَانُ الْأَعْمَالِ، فَمَنْ قُبِلَتْ مِنْهُ قُبِلَ مَا سِوَاهَا»",
+          source: "عن أهل البيت (ع)",
+          reflection: "كلما أصلحت صلاتك وأدّيت ما عليك منها استقام سائر عملك."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«مَنْ أَصْلَحَ فِيمَا بَيْنَهُ وَبَيْنَ اللَّهِ، أَصْلَحَ اللَّهُ فِيمَا بَيْنَهُ وَبَيْنَ النَّاسِ»",
+          source: "الإمام علي (ع) • نهج البلاغة",
+          reflection: "ابدأ يومك بإصلاح علاقتك مع الله، تنفتح أمامك أبواب الخير والسكينة."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«أَكْثِرْ مِنْ تِلاوَةِ الْقُرْآنِ، فَإِنَّ الْقُرْآنَ رَبِيعُ الْقُلُوبِ»",
+          source: "روي عن النبي (ص) وأهل بيته (ع)",
+          reflection: "صفحة واحدة كل يوم تحيي القلب وتُبعد عنه القسوة والقلق."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«الدُّعَاءُ سِلَاحُ الْمُؤْمِنِ، وَعَمُودُ الدِّينِ، وَنُورُ السَّمَاوَاتِ وَالْأَرْضِ»",
+          source: "رسول الله (ص) • الكافي",
+          reflection: "لا تبخل على نفسك وأحبّتك بدقائق دعاءٍ صادقة بعد كل صلاة."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«مَنْ صَامَ يَوْماً لِلَّهِ، بَاعَدَ اللَّهُ وَجْهَهُ عَنِ النَّارِ»",
+          source: "حديث نبوي شريف",
+          reflection: "كل يوم صيام تقضيه أو تصومه قربةً إلى الله أثره عظيمٌ في الآخرة."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«صَلاةُ الْمُسْلِمِ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ تَمْحُو الذُّنُوبَ وَتُرْفَعُ بِهَا الدَّرَجَاتُ»",
+          source: "مأثور عن أهل البيت (ع)",
+          reflection: "زيّن أوقات فراغك بالصلاة على محمد وآل محمد."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«قَلِيلٌ تَدُومُ عَلَيْهِ خَيْرٌ مِنْ كَثِيرٍ مَمْلُولٍ»",
+          source: "الإمام علي (ع) • نهج البلاغة",
+          reflection: "الاستمرار على يوم قضاء واحد يومياً أبقى وأعظم أثراً من الاندفاع المؤقت."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«إِنَّ لِلَّهِ فِي كُلِّ نَفَسٍ نِعْمَةً، فَاشْكُرُوهُ بِالطَّاعَةِ»",
+          source: "تأمل إيماني",
+          reflection: "القُدرة على الوقوف بين يدي الله اليوم نعمة تستحق الحمد والثبات."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«إِذَا أَرَدْتَ أَنْ يُخَفَّفَ عَنْكَ هَمُّ الدُّنْيَا، فَفِرَّ إِلَى اللَّهِ بِرَكْعَتَيْنِ»",
+          source: "وصية إيمانية",
+          reflection: "الوضوء والصلاة أسرع طريق لراحة القلب وتصفية الذهن."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«الصَّدَقَةُ تَدْفَعُ الْبَلَاءَ، وَتَزِيدُ فِي الرِّزْقِ، وَتُنَوِّرُ الْقَبْرَ»",
+          source: "حديث شريف",
+          reflection: "لا تنسَ صدقةً ولو يسيرة، وقراءة الفاتحة لمن تحب من الراحلين."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«لَا تُؤَخِّرْ عَمَلَ الْيَوْمِ لِلْغَدِ؛ فَالْعُمُرُ أَقْصَرُ مِنْ أَنْ يُؤَجَّلَ فِيهِ الْخَيْرُ»",
+          source: "موعظة مأثورة",
+          reflection: "صلاة واحدة تؤديها الآن خيرٌ من نيةٍ تؤجّلها إلى الغد."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«الِاسْتِغْفَارُ مِمَّا يَمْحُو الذُّنُوبَ وَيَفْتَحُ أَبْوَابَ الْفَرَجِ وَالرِّزْقِ»",
+          source: "مأثور عن أهل البيت (ع)",
+          reflection: "اجعل الاستغفار رفيقك في السير والانتظار وعقب كل فريضة."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«خَيْرُ النَّاسِ مَنْ نَفَعَ النَّاسَ»",
+          source: "حديث نبوي شريف",
+          reflection: "مشاركتك هذا التطبيق أو الانضمام لحملة قضاء صدقة جارية عظيمة الأجر."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«بِرُّ الْوَالِدَيْنِ وَإِهْدَاءُ الثَّوَابِ لَهُمَا مِنْ أَبْرَكِ الْأَعْمَالِ»",
+          source: "وصية إيمانية",
+          reflection: "أهدِ ثواب ركعاتك أو صفحات قرآنك اليوم لوالديك وأحبتك الراحلين."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«الْقَلْبُ إِذَا صَفَا بِالذِّكْرِ، سَهُلَتْ عَلَيْهِ الطَّاعَةُ»",
+          source: "تأمل إيماني",
+          reflection: "ابدأ بتسبيحة الزهراء (ع) قبل البدء بجدولك اليومي."
+        },
+        {
+          type: "حكمة مأثورة",
+          text: "«اغْتَنِمْ فُرَصَةَ الصِّحَّةِ وَالْفَرَاغِ قَبْلَ انْشِغَالِ الْأَيَّامِ»",
+          source: "الإمام علي (ع) • بتصرّف",
+          reflection: "كل دقيقةٍ تُقضى في طاعة الله اليوم كنزٌ يبقى لك في الآخرة."
         }
       ];
 
@@ -4625,20 +5009,42 @@
         `;
       }
 
-      // DAILY VERSE / HADITH ROTATION (rotates on every reload)
+      // DAILY VERSE / HADITH ROTATION (Fisher-Yates non-repeating shuffle bag — 70 unique messages)
+      const MSG_BAG_KEY = "salati_msg_bag_v2";
+      const MSG_LAST_KEY = "salati_msg_last_v2";
+      function buildShuffledBag(len, avoidFirst) {
+        const arr = [];
+        for (let i = 0; i < len; i++) arr.push(i);
+        for (let i = len - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        if (len > 1 && avoidFirst !== undefined && arr[0] === avoidFirst) {
+          const sw = 1 + Math.floor(Math.random() * (len - 1));
+          const tmp = arr[0]; arr[0] = arr[sw]; arr[sw] = tmp;
+        }
+        return arr;
+      }
       function getRotatedMessageIndex() {
+        const len = DAILY_MESSAGES.length;
+        if (!len) return 0;
         try {
-          const raw = localStorage.getItem(VERSE_IDX_KEY);
-          if (raw === null) {
-            localStorage.setItem(VERSE_IDX_KEY, "0");
-            return 0;
+          let last = parseInt(localStorage.getItem(MSG_LAST_KEY) || "-1", 10);
+          if (!Number.isFinite(last)) last = -1;
+          let bag = JSON.parse(localStorage.getItem(MSG_BAG_KEY) || "[]");
+          if (!Array.isArray(bag) || bag.length === 0) {
+            bag = buildShuffledBag(len, last);
+          } else {
+            bag = bag.filter(i => Number.isInteger(i) && i >= 0 && i < len);
+            if (!bag.length) bag = buildShuffledBag(len, last);
           }
-          const prev = parseInt(raw, 10);
-          const next = Number.isFinite(prev) ? (prev + 1) % DAILY_MESSAGES.length : 0;
+          const next = bag.shift();
+          localStorage.setItem(MSG_BAG_KEY, JSON.stringify(bag));
+          localStorage.setItem(MSG_LAST_KEY, String(next));
           localStorage.setItem(VERSE_IDX_KEY, String(next));
           return next;
         } catch (e) {
-          return 0;
+          return Math.floor(Math.random() * len);
         }
       }
 
@@ -6204,8 +6610,7 @@
       // Daily Verse / Hadith listeners
       document.getElementById("btn-open-daily").addEventListener("click", () => openDailyModal(true));
       document.getElementById("btn-daily-next").addEventListener("click", () => {
-        dailyMsgIndex = (dailyMsgIndex + 1) % DAILY_MESSAGES.length;
-        try { localStorage.setItem(VERSE_IDX_KEY, String(dailyMsgIndex)); } catch (e) {}
+        dailyMsgIndex = getRotatedMessageIndex();
         renderDailyMessage(dailyMsgIndex);
       });
 
@@ -7771,8 +8176,7 @@
 
       // Inline verse banner buttons
       document.getElementById("btn-today-verse-next").addEventListener("click", () => {
-        dailyMsgIndex = (dailyMsgIndex + 1) % DAILY_MESSAGES.length;
-        try { localStorage.setItem(VERSE_IDX_KEY, String(dailyMsgIndex)); } catch (e) {}
+        dailyMsgIndex = getRotatedMessageIndex();
         renderDailyMessage(dailyMsgIndex);
       });
       document.getElementById("btn-today-verse-modal").addEventListener("click", () => openDailyModal(true));
@@ -11524,6 +11928,113 @@
         checkRamadanAlerts();
       }
 
+      // ============================================================
+      // PULL-TO-REFRESH (safe with Mushaf ribbon, Dua reader & modals)
+      // ============================================================
+      function initPullToRefresh() {
+        const ind = document.getElementById("ptr-indicator");
+        const icon = document.getElementById("ptr-icon");
+        const label = document.getElementById("ptr-label");
+        if (!ind || !icon || !label) return;
+        let startY = 0;
+        let startX = 0;
+        let pulling = false;
+        let armed = false;
+        let refreshing = false;
+        const THRESHOLD = 62;
+
+        function canStartPTR(target) {
+          if (refreshing || window.scrollY > 1) return false;
+          const mushaf = document.getElementById("mushaf-fullscreen");
+          if (mushaf && !mushaf.classList.contains("hidden")) return false;
+          const dua = document.getElementById("dua-reader-modal");
+          if (dua && !dua.classList.contains("hidden")) return false;
+          if (document.querySelector(".modal-backdrop:not(.hidden)")) return false;
+          if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true'], .overflow-x-auto")) return false;
+          return true;
+        }
+
+        function resetIndicator() {
+          ind.classList.remove("ptr-dragging", "ptr-spinning");
+          ind.style.transform = "translate(-50%, -90px)";
+          ind.style.opacity = "0";
+          icon.style.transform = "rotate(0deg)";
+          label.textContent = "اسحب للأسفل للتحديث";
+        }
+
+        document.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1 || !canStartPTR(e.target)) { pulling = false; return; }
+          startY = e.touches[0].clientY;
+          startX = e.touches[0].clientX;
+          pulling = true;
+          armed = false;
+        }, { passive: true });
+
+        document.addEventListener("touchmove", (e) => {
+          if (!pulling || refreshing) return;
+          if (window.scrollY > 2) { pulling = false; resetIndicator(); return; }
+          const dy = e.touches[0].clientY - startY;
+          const dx = Math.abs(e.touches[0].clientX - startX);
+          if (dy <= 6 || dx > dy * 0.9) return;
+          const pull = Math.min(96, (dy - 6) * 0.48);
+          if (pull < 10) return;
+          ind.classList.add("ptr-dragging");
+          ind.style.opacity = String(Math.min(1, pull / 42));
+          ind.style.transform = `translate(-50%, ${Math.round(pull - 40)}px)`;
+          icon.style.transform = `rotate(${Math.round(pull * 4.2)}deg)`;
+          const ready = pull >= THRESHOLD;
+          if (ready !== armed) {
+            armed = ready;
+            label.textContent = ready ? "اترك الآن للتحديث" : "اسحب للأسفل للتحديث";
+            if (ready && navigator.vibrate) try { navigator.vibrate(14); } catch (err) {}
+          }
+        }, { passive: true });
+
+        async function runRefresh() {
+          refreshing = true;
+          ind.classList.remove("ptr-dragging");
+          ind.classList.add("ptr-spinning");
+          ind.style.opacity = "1";
+          ind.style.transform = "translate(-50%, 16px)";
+          label.textContent = "جارٍ تحديث التطبيق...";
+
+          if (!navigator.onLine) {
+            dailyMsgIndex = getRotatedMessageIndex();
+            renderDailyMessage(dailyMsgIndex);
+            if (typeof updateRamadanCountdownAndBanner === "function") updateRamadanCountdownAndBanner();
+            if (typeof renderPrayerTimesTab === "function") renderPrayerTimesTab();
+            setTimeout(() => {
+              refreshing = false;
+              resetIndicator();
+              showToast("تم تحديث البيانات محلياً (بدون إنترنت) ✓");
+            }, 600);
+            return;
+          }
+
+          try {
+            if (swRegistration && swRegistration.update) {
+              await Promise.race([swRegistration.update(), new Promise(r => setTimeout(r, 900))]);
+            }
+          } catch (err) {}
+          setTimeout(() => {
+            window.location.reload();
+          }, 350);
+        }
+
+        document.addEventListener("touchend", () => {
+          if (!pulling || refreshing) { pulling = false; return; }
+          const wasArmed = armed;
+          pulling = false;
+          armed = false;
+          if (wasArmed) runRefresh();
+          else resetIndicator();
+        }, { passive: true });
+
+        document.addEventListener("touchcancel", () => {
+          if (!refreshing) { pulling = false; armed = false; resetIndicator(); }
+        }, { passive: true });
+      }
+
       // Boot
             syncThemeSwitchUI();
       syncAlarmSummary();
@@ -11539,6 +12050,8 @@
       checkIncomingKhatmaUrl();
       renderHijriTodayChip();
       initRamadanModule();
+      initPullToRefresh();
+      document.addEventListener("dblclick", (e) => { e.preventDefault(); }, { passive: false });
     })();
   </script>
 </body>

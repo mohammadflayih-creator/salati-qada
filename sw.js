@@ -1,4 +1,4 @@
-const CACHE_NAME = "salati-qada-v29";
+const CACHE_NAME = "salati-qada-v30";
 const AUDIO_CACHE = "salati-adhan-audio-v1";
 const APP_SHELL = [
   "./",
