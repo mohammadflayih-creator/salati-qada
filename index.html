@@ -690,14 +690,14 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background-color: #fbf4e1;
+      background: linear-gradient(160deg, #033d2c 0%, #05523b 50%, #022a1e 100%);
       color: #181410;
       user-select: none;
       -webkit-user-select: none;
       overflow: hidden;
     }
     #mushaf-fullscreen.mushaf-night {
-      background-color: #090a0b;
+      background: #060908;
       color: #f3ead4;
     }
 
@@ -709,11 +709,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #fdf8ea 0%, #f7eed6 100%);
-      padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
-    }
-    #mushaf-fullscreen.mushaf-night .mushaf-paper {
-      background: #090a0b;
+      padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     }
 
     .mushaf-stage {
@@ -728,30 +724,86 @@
       touch-action: pan-y;
     }
 
-    #mushaf-page-frame {
+    /* Royal Emerald & Gold Illuminated Mushaf Outer Frame */
+    #mushaf-book-frame {
       position: relative;
-      aspect-ratio: 1260 / 2038;
-      width: min(100%, calc((100dvh - 58px) * 1260 / 2038));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, calc((100dvh - 20px) * 1260 / 2038 + 26px));
       max-width: 100%;
-      max-height: calc(100% - 48px);
-      container-type: inline-size;
+      max-height: 100%;
+      padding: 8px;
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(45deg, rgba(245, 197, 66, 0.14) 0px, rgba(245, 197, 66, 0.14) 3px, transparent 3px, transparent 9px),
+        linear-gradient(145deg, #05694b 0%, #034532 52%, #067352 100%);
+      border: 2px solid #e5bd55;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1.5px rgba(245, 212, 114, 0.55);
       will-change: transform, opacity;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
     }
-    #mushaf-page-frame.dragging {
+    #mushaf-book-frame.dragging {
       transition: none;
     }
+    #mushaf-fullscreen.mushaf-night #mushaf-book-frame {
+      background: linear-gradient(145deg, #0c261d 0%, #071712 100%);
+      border-color: rgba(229, 189, 85, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(229, 189, 85, 0.25);
+    }
 
+    .mushaf-inner-sheet {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: radial-gradient(circle at center, #fffdf7 0%, #fbf3df 100%);
+      border-radius: 8px;
+      border: 1.5px solid #c99d36;
+      box-shadow: inset 0 0 0 2px #046044, inset 0 0 0 3px #e3be60;
+      padding: 6px 6px 4px 6px;
+    }
+    #mushaf-fullscreen.mushaf-night .mushaf-inner-sheet {
+      background: #0d0f10;
+      border-color: rgba(201, 157, 54, 0.5);
+      box-shadow: inset 0 0 0 1.5px rgba(10, 82, 58, 0.7), inset 0 0 0 2.5px rgba(227, 190, 96, 0.3);
+    }
+
+    /* Decorative Gold Rosette Corners */
+    .mushaf-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .mushaf-corner.tl { top: 2px; left: 2px; }
+    .mushaf-corner.tr { top: 2px; right: 2px; transform: scaleX(-1); }
+    .mushaf-corner.bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+    .mushaf-corner.br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
+
+    #mushaf-page-frame {
+      position: relative;
+      aspect-ratio: 1260 / 2038;
+      width: min(100%, calc((100dvh - 86px) * 1260 / 2038));
+      max-width: 100%;
+      container-type: inline-size;
+    }
+
+    /* Zero contrast/threshold clipping so every thin Quranic mark, kasrah, madd, waqf, and Sajdah line renders identically to the official printed Mushaf */
     .mushaf-page-img {
       width: 100%;
       height: 100%;
       display: block;
       pointer-events: none;
-      filter: contrast(1.12);
-      image-rendering: -webkit-optimize-contrast;
+      filter: none;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-page-img {
-      filter: invert(0.93) sepia(0.08) contrast(1.12);
+      filter: invert(0.93) sepia(0.06);
     }
 
     #mushaf-banner-overlays {
@@ -788,27 +840,66 @@
     }
 
     .mushaf-margin-strip {
-      width: min(100%, calc((100dvh - 58px) * 1260 / 2038));
-      max-width: 100%;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 10px;
+      padding: 1px 14px 3px 14px;
       font-family: 'Amiri', serif;
       font-size: 13px;
       font-weight: 700;
-      color: #5c4928;
+      color: #045a40;
       pointer-events: none;
       flex-shrink: 0;
     }
     .mushaf-margin-bottom {
       justify-content: center;
-      font-size: 14px;
-      padding-top: 2px;
-      padding-bottom: 1px;
+      gap: 8px;
+      font-size: 13.5px;
+      padding: 2px 10px 1px 10px;
+    }
+    #mushaf-margin-page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #c99d36;
+      background: linear-gradient(180deg, #fffdf4 0%, #f4e6be 100%);
+      color: #045a40;
+      font-size: 13px;
+      line-height: 1.45;
     }
     #mushaf-fullscreen.mushaf-night .mushaf-margin-strip {
-      color: #c5b48e;
+      color: #e4c97c;
+    }
+    #mushaf-fullscreen.mushaf-night #mushaf-margin-page-pill {
+      background: #102a21;
+      border-color: rgba(227, 190, 96, 0.55);
+      color: #f5df9f;
+    }
+
+    /* Shia Sajdah Margin Notice Pill */
+    #mushaf-sajdah-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    #mushaf-sajdah-badge.sajdah-obligatory {
+      background: #991b1b;
+      color: #fff6d6;
+      border: 1px solid #f5c542;
+    }
+    #mushaf-sajdah-badge.sajdah-recommended {
+      background: #046e50;
+      color: #ffe89e;
+      border: 1px solid #e0ba56;
     }
 
     /* Screen brightness dimmer overlay (matching id1164088669) */
@@ -2584,25 +2675,50 @@
   <div id="mushaf-fullscreen" class="hidden" role="dialog" aria-modal="true" aria-label="المصحف الشريف">
     <div class="mushaf-paper">
       <div id="mushaf-stage" class="mushaf-stage">
-        <div id="mushaf-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-bold text-[#046e50] pointer-events-none z-10">
-          <span class="w-7 h-7 rounded-full border-2 border-[#d49416] border-t-transparent animate-spin"></span>
+        <div id="mushaf-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-bold text-[#ffe89e] pointer-events-none z-20">
+          <span class="w-7 h-7 rounded-full border-2 border-[#f5c542] border-t-transparent animate-spin"></span>
           <span>جاري فتح صفحة المصحف...</span>
         </div>
-        <div id="mushaf-error" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-6 text-center text-xs font-semibold text-[#b91c1c] z-10">
+        <div id="mushaf-error" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2.5 p-6 text-center text-xs font-semibold text-[#ffe89e] z-20">
           <div>تعذّر تحميل صفحة المصحف — تحقق من اتصال الإنترنت وحاول مجدداً.</div>
-          <button type="button" id="btn-mushaf-retry" class="btn-press px-4 py-2 rounded-xl bg-[#046e50] text-white font-bold">إعادة المحاولة</button>
+          <button type="button" id="btn-mushaf-retry" class="btn-press px-4 py-2 rounded-xl bg-[#f5c542] text-[#043d2c] font-bold">إعادة المحاولة</button>
         </div>
-        <div id="mushaf-margin-top" class="mushaf-margin-strip" style="justify-content: center; gap: 10px;">
-          <span id="mushaf-margin-juz"></span>
-          <span>•</span>
-          <span id="mushaf-margin-surah"></span>
-        </div>
-        <div id="mushaf-page-frame">
-          <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من القرآن الكريم" draggable="false" />
-          <div id="mushaf-banner-overlays" aria-hidden="true"></div>
-        </div>
-        <div id="mushaf-margin-bottom" class="mushaf-margin-strip mushaf-margin-bottom">
-          <span id="mushaf-margin-page"></span>
+        <div id="mushaf-book-frame">
+          <div class="mushaf-inner-sheet">
+            <svg class="mushaf-corner tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 20V6a4 4 0 0 1 4-4h14" stroke="#c99d36" stroke-width="1.8"/>
+              <path d="M6 16V9a3 3 0 0 1 3-3h7" stroke="#046e50" stroke-width="1.4"/>
+              <polygon points="8,3 11,8 8,13 5,8" fill="#e5bd55" stroke="#045a40" stroke-width="0.9" transform="translate(-1,-1) scale(0.85)"/>
+            </svg>
+            <svg class="mushaf-corner tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 20V6a4 4 0 0 1 4-4h14" stroke="#c99d36" stroke-width="1.8"/>
+              <path d="M6 16V9a3 3 0 0 1 3-3h7" stroke="#046e50" stroke-width="1.4"/>
+              <polygon points="8,3 11,8 8,13 5,8" fill="#e5bd55" stroke="#045a40" stroke-width="0.9" transform="translate(-1,-1) scale(0.85)"/>
+            </svg>
+            <svg class="mushaf-corner bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 20V6a4 4 0 0 1 4-4h14" stroke="#c99d36" stroke-width="1.8"/>
+              <path d="M6 16V9a3 3 0 0 1 3-3h7" stroke="#046e50" stroke-width="1.4"/>
+              <polygon points="8,3 11,8 8,13 5,8" fill="#e5bd55" stroke="#045a40" stroke-width="0.9" transform="translate(-1,-1) scale(0.85)"/>
+            </svg>
+            <svg class="mushaf-corner br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 20V6a4 4 0 0 1 4-4h14" stroke="#c99d36" stroke-width="1.8"/>
+              <path d="M6 16V9a3 3 0 0 1 3-3h7" stroke="#046e50" stroke-width="1.4"/>
+              <polygon points="8,3 11,8 8,13 5,8" fill="#e5bd55" stroke="#045a40" stroke-width="0.9" transform="translate(-1,-1) scale(0.85)"/>
+            </svg>
+            <div id="mushaf-margin-top" class="mushaf-margin-strip" style="justify-content: center; gap: 10px;">
+              <span id="mushaf-margin-juz"></span>
+              <span style="color:#c99d36;">❖</span>
+              <span id="mushaf-margin-surah"></span>
+            </div>
+            <div id="mushaf-page-frame">
+              <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من القرآن الكريم" draggable="false" />
+              <div id="mushaf-banner-overlays" aria-hidden="true"></div>
+            </div>
+            <div id="mushaf-margin-bottom" class="mushaf-margin-strip mushaf-margin-bottom">
+              <span id="mushaf-margin-page-pill"><span id="mushaf-margin-page"></span></span>
+              <span id="mushaf-sajdah-badge" class="hidden"></span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -8022,8 +8138,27 @@
         return `https://files.quran.app/hafs/madani/width_1260/page${String(pageNum).padStart(3, "0")}.png`;
       }
       function mushafPageUrlFallback(pageNum) {
-        return `https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/hafs/${pageNum}.png`;
+        return `https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/ayat/hafs/${pageNum}.png`;
       }
+
+      // 15 Quran Sajdah pages per Shia Jafari classification (4 obligatory + 11 recommended)
+      const SAJDAH_PAGES_SHIA = {
+        416: { type: "obligatory", label: "۩ سجدة واجبة — سورة السجدة ١٥" },
+        480: { type: "obligatory", label: "۩ سجدة واجبة — سورة فصّلت ٣٧" },
+        528: { type: "obligatory", label: "۩ سجدة واجبة — سورة النجم ٦٢" },
+        597: { type: "obligatory", label: "۩ سجدة واجبة — سورة العلق ١٩" },
+        176: { type: "recommended", label: "۩ سجدة مستحبة" },
+        251: { type: "recommended", label: "۩ سجدة مستحبة" },
+        272: { type: "recommended", label: "۩ سجدة مستحبة" },
+        293: { type: "recommended", label: "۩ سجدة مستحبة" },
+        309: { type: "recommended", label: "۩ سجدة مستحبة" },
+        334: { type: "recommended", label: "۩ سجدة مستحبة" },
+        341: { type: "recommended", label: "۩ سجدة مستحبة" },
+        365: { type: "recommended", label: "۩ سجدة مستحبة" },
+        379: { type: "recommended", label: "۩ سجدة مستحبة" },
+        454: { type: "recommended", label: "۩ سجدة مستحبة" },
+        589: { type: "recommended", label: "۩ سجدة مستحبة" }
+      };
 
       // Exact [page, centerY%] for all 114 Surah banner strips on 1260x2038 Madani pages
       // Constant medallion X centers: right ("ترتيبها") = 76.39%, left ("آياتها") = 23.13%
@@ -8248,7 +8383,19 @@
         if (ms) ms.textContent = surah[1];
         if (mp) mp.textContent = toArabicIndic(p);
 
-        const frame = document.getElementById("mushaf-page-frame");
+        const sb = document.getElementById("mushaf-sajdah-badge");
+        if (sb) {
+          const sj = SAJDAH_PAGES_SHIA[p];
+          if (sj) {
+            sb.textContent = sj.label;
+            sb.className = sj.type === "obligatory" ? "sajdah-obligatory" : "sajdah-recommended";
+          } else {
+            sb.textContent = "";
+            sb.className = "hidden";
+          }
+        }
+
+        const frame = document.getElementById("mushaf-book-frame");
         const img = document.getElementById("mushaf-page-img");
         const loading = document.getElementById("mushaf-loading");
         const errBox = document.getElementById("mushaf-error");
@@ -8371,7 +8518,7 @@
       // ---- SIDE-SWIPE RTL BOOK TURNING + CENTER TAP TO TOGGLE CHROME ----
       (function setupMushafSwipe() {
         const stage = document.getElementById("mushaf-stage");
-        const frame = document.getElementById("mushaf-page-frame");
+        const frame = document.getElementById("mushaf-book-frame");
         let startX = 0, startY = 0, dx = 0, active = false, moved = false;
 
         stage.addEventListener("pointerdown", (e) => {
